@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPS Sport Day Krungthonburi — Menu 6: Medal Summary & Procurement Report</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SweetAlert2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 48%, #eef6ff 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .glass-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-700">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="glass-nav sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+               onerror="this.onerror=null; this.src='IPS logo.png';"
+               alt="IPS Logo"
+               class="w-11 h-11 rounded-2xl object-contain bg-white p-0.5 shadow-md border border-slate-200/80">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent">IPS Sport Day Krungthonburi</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 6</span>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-none">Medal Summary & Physical Procurement Report</p>
+          </div>
+        </a>
+
+        <!-- Multi-Page Navigation (All 7 Menus) -->
+        <nav class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80 overflow-x-auto max-w-full">
+          <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition whitespace-nowrap">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="sports.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition whitespace-nowrap">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+            <span>Sport List</span>
+          </a>
+          <a href="register.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-sky-600 hover:bg-white/70 transition whitespace-nowrap">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Registration</span>
+          </a>
+          <a href="schedule.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-purple-600 hover:bg-white/70 transition whitespace-nowrap">
+            <i data-lucide="git-fork" class="w-4 h-4"></i>
+            <span>Schedule & Bracket</span>
+          </a>
+          <a href="results.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-amber-600 hover:bg-white/70 transition whitespace-nowrap">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Results</span>
+          </a>
+          <a href="medals.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-md whitespace-nowrap">
+            <i data-lucide="medal" class="w-4 h-4"></i>
+            <span>Medals</span>
+          </a>
+          <a href="awards.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-600 hover:bg-white/70 transition whitespace-nowrap">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Medal Ceremony</span>
+          </a>
+        </nav>
+
+        <!-- Export & Print Actions -->
+        <div class="flex items-center gap-2">
+          <button onclick="window.exportProcurementCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export CSV</span>
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Header Banner -->
+    <div class="glass-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2">
+          <i data-lucide="medal" class="w-6 h-6 text-amber-500"></i>
+          <span>Medal Summary & Physical Procurement Breakdown</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Dual medal tracking: (1) <strong>Event Medals</strong> per sport for House Standings, and (2) <strong>Physical Medals to Order</strong> separated by Gold, Silver & Bronze for purchasing.
+        </p>
+      </div>
+    </div>
+
+    <!-- Physical Procurement Grand Totals KPI Cards -->
+    <section id="procurement-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- Section 1: Official IPS House Standings (Event Medals) -->
+    <section class="glass-card rounded-2xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-800">1. Official IPS House Standings (Counted by Sport Event)</h2>
+          <p class="text-xs text-slate-500">1 Sport Event = 1 Gold (3 pts) / 1 Silver (2 pts) / 1–2 Bronze (1 pt)</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-400 bg-slate-50/70">
+              <th class="py-3 px-4">Rank</th>
+              <th class="py-3 px-4">IPS House</th>
+              <th class="py-3 px-4 text-center">🥇 Gold Events</th>
+              <th class="py-3 px-4 text-center">🥈 Silver Events</th>
+              <th class="py-3 px-4 text-center">🥉 Bronze Events</th>
+              <th class="py-3 px-4 text-center">Total Events Won</th>
+              <th class="py-3 px-4 text-right">Total Points</th>
+            </tr>
+          </thead>
+          <tbody id="house-standings-tbody" class="divide-y divide-slate-100 text-sm">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Physical Medals Procurement Breakdown Table -->
+    <section class="glass-card rounded-2xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-800">2. Physical Medals Procurement Breakdown by Sport</h2>
+          <p class="text-xs text-slate-500">Calculated from Main Players + Reserve Quota (if enabled per sport) × Award Ranks</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-400 bg-slate-50/70">
+              <th class="py-3 px-4">Sport Event</th>
+              <th class="py-3 px-4">Division / Year</th>
+              <th class="py-3 px-4">Quota Rule</th>
+              <th class="py-3 px-4 text-center">🥇 Gold Qty</th>
+              <th class="py-3 px-4 text-center">🥈 Silver Qty</th>
+              <th class="py-3 px-4 text-center">🥉 Bronze Qty</th>
+              <th class="py-3 px-4 text-right">Total Physical Medals</th>
+            </tr>
+          </thead>
+          <tbody id="procurement-tbody" class="divide-y divide-slate-100 text-sm">
+            <!-- Populated dynamically -->
+          </tbody>
+          <tfoot id="procurement-tfoot" class="bg-indigo-50/70 font-extrabold text-sm border-t-2 border-indigo-200">
+            <!-- Populated dynamically -->
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Firebase Modular SDK + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCfCRYcNj5kXG8Xfwyq6eU6TPIQBnRYkVM",
+      authDomain: "sportday-ips1.firebaseapp.com",
+      projectId: "sportday-ips1",
+      storageBucket: "sportday-ips1.firebasestorage.app",
+      messagingSenderId: "846806009232",
+      appId: "1:846806009232:web:54c269b1609e231bb19f15"
+    };
+
+    const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const PUBLIC_STATE_DOC = doc(db, "sportday_public", "ips_krungthonburi_state");
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        houses: [
+          { id: "h-red", code: "RED", explorer: "VASCO DA GAMA", fullName: "RED : VASCO DA GAMA", color: "#EF4444", gold: 2, silver: 1, bronze: 1 },
+          { id: "h-blue", code: "BLUE", explorer: "MARCO POLO", fullName: "BLUE : MARCO POLO", color: "#3B82F6", gold: 1, silver: 2, bronze: 1 },
+          { id: "h-green", code: "GREEN", explorer: "CHRISTOPHER COLUMBUS", fullName: "GREEN : CHRISTOPHER COLUMBUS", color: "#10B981", gold: 1, silver: 1, bronze: 2 },
+          { id: "h-yellow", code: "YELLOW", explorer: "AMERIGO VESPUCCI", fullName: "YELLOW : AMERIGO VESPUCCI", color: "#EAB308", gold: 1, silver: 1, bronze: 1 }
+        ],
+        sports: [],
+        registrations: []
+      };
+    }
+
+    let appState = loadLocalState();
+
+    async function initFirestoreSync() {
+      try {
+        await getDoc(PUBLIC_STATE_DOC);
+        onSnapshot(PUBLIC_STATE_DOC, (docSnap) => {
+          if (docSnap.exists()) {
+            const remote = docSnap.data();
+            if (remote.sports) appState.sports = remote.sports;
+            if (remote.houses) appState.houses = remote.houses;
+            if (remote.registrations) appState.registrations = remote.registrations;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            renderMedalsReport();
+          }
+        });
+      } catch (e) {}
+    }
+
+    function computeProcurementData() {
+      let totalGold = 0;
+      let totalSilver = 0;
+      let totalBronze = 0;
+
+      const rows = (appState.sports || []).map(sp => {
+        const perRank = sp.playersPerTeam + (sp.includeReserveMedals ? sp.reserves : 0);
+        const goldQty = perRank;
+        const silverQty = perRank;
+        const bronzeQty = perRank * (sp.bronzeCount || 1);
+        const subtotal = goldQty + silverQty + bronzeQty;
+
+        totalGold += goldQty;
+        totalSilver += silverQty;
+        totalBronze += bronzeQty;
+
+        return {
+          sport: sp,
+          ruleSummary: `${sp.playersPerTeam} Main${sp.includeReserveMedals ? ` + ${sp.reserves} Reserve` : " (No Reserves)"} • ${sp.bronzeCount || 1} Bronze Rank`,
+          goldQty,
+          silverQty,
+          bronzeQty,
+          subtotal
+        };
+      });
+
+      return {
+        rows,
+        totalGold,
+        totalSilver,
+        totalBronze,
+        grandTotal: totalGold + totalSilver + totalBronze
+      };
+    }
+
+    window.exportProcurementCsv = function() {
+      const data = computeProcurementData();
+      const lines = [
+        ["Sport Event", "Gender", "Year / Key Stage", "Quota Rule", "Gold Medals", "Silver Medals", "Bronze Medals", "Total Medals"].join(",")
+      ];
+
+      data.rows.forEach(r => {
+        lines.push([
+          `"${r.sport.name.replace(/"/g, '""')}"`,
+          `"${r.sport.sex}"`,
+          `"${r.sport.yearKeyStage}"`,
+          `"${r.ruleSummary}"`,
+          r.goldQty,
+          r.silverQty,
+          r.bronzeQty,
+          r.subtotal
+        ].join(","));
+      });
+
+      lines.push(["TOTAL PHYSICAL MEDALS TO ORDER", "", "", "", data.totalGold, data.totalSilver, data.totalBronze, data.grandTotal].join(","));
+
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "IPS_SportDay_Krungthonburi_Medals_Procurement.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    function renderMedalsReport() {
+      const proc = computeProcurementData();
+
+      // KPI Cards
+      document.getElementById("procurement-kpi-grid").innerHTML = `
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-amber-500">
+          <p class="text-xs font-bold uppercase text-amber-700">🥇 Gold Medals to Order</p>
+          <p class="text-3xl font-black text-amber-600 mt-1">${proc.totalGold}</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Physical 1st Place Medals</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-slate-400">
+          <p class="text-xs font-bold uppercase text-slate-600">🥈 Silver Medals to Order</p>
+          <p class="text-3xl font-black text-slate-700 mt-1">${proc.totalSilver}</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Physical 2nd Place Medals</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-orange-600">
+          <p class="text-xs font-bold uppercase text-orange-700">🥉 Bronze Medals to Order</p>
+          <p class="text-3xl font-black text-orange-700 mt-1">${proc.totalBronze}</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Physical 3rd Place Medals</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-indigo-600 bg-indigo-50/40">
+          <p class="text-xs font-bold uppercase text-indigo-700">Grand Total Medals Order</p>
+          <p class="text-3xl font-black text-indigo-700 mt-1">${proc.grandTotal}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Across ${proc.rows.length} Sport Events</p>
+        </div>
+      `;
+
+      // Section 1: House Standings
+      const rankedHouses = (appState.houses || []).map(h => ({
+        ...h,
+        totalEvents: h.gold + h.silver + h.bronze,
+        points: h.gold * 3 + h.silver * 2 + h.bronze * 1
+      })).sort((a, b) => b.points - a.points || b.gold - a.gold);
+
+      document.getElementById("house-standings-tbody").innerHTML = rankedHouses.map((h, idx) => `
+        <tr class="hover:bg-indigo-50/40 transition">
+          <td class="py-3.5 px-4 font-black text-slate-700">#${idx + 1}</td>
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background:${h.color}"></span>
+              <span class="font-extrabold text-slate-800">${h.fullName}</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-amber-600">${h.gold}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-slate-500">${h.silver}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-amber-700">${h.bronze}</td>
+          <td class="py-3.5 px-4 text-center font-bold text-slate-700">${h.totalEvents}</td>
+          <td class="py-3.5 px-4 text-right">
+            <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-black">${h.points} pts</span>
+          </td>
+        </tr>
+      `).join("");
+
+      // Section 2: Procurement Breakdown Table
+      document.getElementById("procurement-tbody").innerHTML = proc.rows.map(r => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3.5 px-4 font-bold text-slate-800">${r.sport.name}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-600">${r.sport.sex} • ${r.sport.yearKeyStage}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-500">${r.ruleSummary}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-amber-600">${r.goldQty}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-slate-500">${r.silverQty}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-amber-700">${r.bronzeQty}</td>
+          <td class="py-3.5 px-4 text-right font-black text-indigo-700">${r.subtotal}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400 text-xs">No sports configured yet.</td></tr>`;
+
+      document.getElementById("procurement-tfoot").innerHTML = `
+        <tr>
+          <td colspan="3" class="py-3.5 px-4 text-indigo-900">GRAND TOTAL PHYSICAL MEDALS TO ORDER</td>
+          <td class="py-3.5 px-4 text-center text-amber-700">🥇 ${proc.totalGold}</td>
+          <td class="py-3.5 px-4 text-center text-slate-700">🥈 ${proc.totalSilver}</td>
+          <td class="py-3.5 px-4 text-center text-orange-800">🥉 ${proc.totalBronze}</td>
+          <td class="py-3.5 px-4 text-right text-indigo-800">${proc.grandTotal} Medals</td>
+        </tr>
+      `;
+
+      lucide.createIcons();
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      renderMedalsReport();
+      await initFirestoreSync();
+    });
+  </script>
+</body>
+</html>
