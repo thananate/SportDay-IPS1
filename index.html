@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sport Day Pro — Dashboard & Public Portal (IPS)</title>
+  <title>IPS Sport Day Krungthonburi — Dashboard & Public Portal</title>
 
-  <!-- Google Fonts: Inter & Prompt -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,21 +24,41 @@
 
   <style>
     body {
-      font-family: 'Prompt', 'Inter', sans-serif;
+      font-family: 'Inter', sans-serif;
       background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 48%, #eef6ff 100%);
       min-height: 100vh;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.07), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
     }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    /* Smooth Marquee Ticker for Live Notice */
+    .marquee-wrapper {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      width: 100%;
+    }
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-content {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
   </style>
 </head>
@@ -48,17 +68,18 @@
   <header class="glass-nav sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between py-3 gap-3">
-        <!-- Brand Logo -->
+        <!-- Brand Logo (IPS logo.png from GitHub) -->
         <a href="index.html" class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
-            <i data-lucide="trophy" class="w-5 h-5"></i>
-          </div>
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+               onerror="this.onerror=null; this.src='IPS logo.png';"
+               alt="IPS Logo"
+               class="w-11 h-11 rounded-2xl object-contain bg-white p-0.5 shadow-md border border-slate-200/80">
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent">Sport Day Pro</span>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-100 text-indigo-700">@ips.ac.th</span>
+              <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent">IPS Sport Day Krungthonburi</span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">@ips.ac.th</span>
             </div>
-            <p class="text-[11px] text-slate-500 leading-none">School Sports Tournament & Public Portal</p>
+            <p class="text-[11px] text-slate-500 leading-none">Official House Standings, Live Results & Tournament Portal</p>
           </div>
         </a>
 
@@ -66,23 +87,26 @@
         <nav class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80 overflow-x-auto max-w-full">
           <a href="index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md whitespace-nowrap">
             <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            <span>Dashboard & เหรียญตามบ้าน</span>
+            <span>Dashboard</span>
           </a>
-          <a href="sports.html" id="nav-sports-link" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition whitespace-nowrap">
-            <i data-lucide="medal" class="w-4 h-4"></i>
-            <span>Menu 1: จัดการกีฬา</span>
+          <a href="sports.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition whitespace-nowrap">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+            <span>Sport List</span>
+          </a>
+          <a href="awards.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-600 hover:bg-white/70 transition whitespace-nowrap">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Medal Ceremony</span>
           </a>
         </nav>
 
         <!-- Google Workspace Auth & Google Sheet Staff Sync -->
         <div class="flex items-center gap-2">
-          <!-- Connection Status Pill -->
-          <span id="firebase-status-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-medium border border-slate-200">
+          <span id="firebase-status-pill" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-semibold border border-slate-200">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span>Connecting...</span>
           </span>
 
-          <button onclick="openGoogleSheetStaffModal()" title="จัดการรายชื่อครูจาก Google Sheet" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition shadow-sm">
+          <button onclick="window.openGoogleSheetStaffModal()" title="View & Sync Staff Directory from Google Sheet" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition shadow-sm">
             <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline">Staff Sheet</span>
           </button>
@@ -95,86 +119,113 @@
     </div>
   </header>
 
-  <!-- Live Announcement Banner -->
+  <!-- Live Notice Marquee Ticker -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-    <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 p-4 text-white shadow-lg shadow-indigo-500/20 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
+    <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 p-3 sm:px-4 text-white shadow-lg shadow-indigo-500/20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
           <i data-lucide="megaphone" class="w-4 h-4 text-amber-200"></i>
         </span>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] uppercase tracking-wider font-bold bg-white/20 px-2 py-0.5 rounded-md">Live Notice</span>
-            <span id="announcement-time" class="text-xs text-indigo-100">อัปเดตล่าสุด: วันนี้ 08:30 น.</span>
-          </div>
-          <p id="announcement-text" class="text-sm sm:text-base font-medium mt-0.5">ยินดีต้อนรับสู่งานกีฬาสีโรงเรียน IPS ประจำปี 2569! ผู้ปกครองสามารถติดตามผลคะแนนและตารางเหรียญตามบ้านได้แบบ Real-time</p>
+        <span class="text-[11px] uppercase tracking-wider font-extrabold bg-white/20 px-2.5 py-1 rounded-lg">Live Notice</span>
+      </div>
+
+      <!-- Scrolling Ticker Text -->
+      <div class="marquee-wrapper flex-1 min-w-0 py-1">
+        <div id="announcement-marquee" class="marquee-content text-sm sm:text-base font-semibold tracking-wide">
+          Welcome to IPS Sport Day Krungthonburi! Parents and students can follow live house standings, match schedules, and medal ceremony updates in real time.
         </div>
       </div>
-      <button id="edit-ann-btn" onclick="editAnnouncement()" class="hidden px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-semibold backdrop-blur-sm transition flex items-center gap-1.5">
-        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-        <span>แก้ไขประกาศ</span>
-      </button>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="announcement-time" class="hidden md:inline text-[11px] text-indigo-100">Updated: Today 08:30</span>
+        <button id="edit-ann-btn" onclick="window.editAnnouncement()" class="hidden px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold backdrop-blur-sm transition flex items-center gap-1.5">
+          <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+          <span>Edit Notice</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prominent Mode & Parent Access Banner -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 border border-indigo-100">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="users" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-800">Access Mode & Portal View</h2>
+            <span id="role-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+              Parent / Public Live Mode Active
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">Parents can view live house medals, match schedules, and medal ceremony progress with zero login required.</p>
+        </div>
+      </div>
+
+      <!-- Large Parent / Public Mode & Quick Staff Switch Buttons -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="window.activateParentPublicMode()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+          <i data-lucide="eye" class="w-4 h-4"></i>
+          <span>Parent / Public Live Mode</span>
+        </button>
+        <button onclick="window.triggerGoogleSignIn()" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border-2 border-indigo-200 font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Staff / Student Sign In</span>
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Quick Module Launcher Cards (Main Menu Hub) -->
+    <!-- Quick Module Launcher Cards -->
     <section>
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-          <i data-lucide="grid" class="w-4 h-4 text-indigo-600"></i>
-          <span>เมนูหลักระบบจัดการแข่งขันกีฬา (IPS Sport Day)</span>
-        </h2>
-        <span id="role-status-badge" class="text-xs font-medium px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200 shadow-sm">
-          โหมดผู้ปกครอง / Public (ดูได้ทันทีไม่ต้อง Login)
-        </span>
-      </div>
-
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <a href="sports.html" class="glass-card rounded-2xl p-4 hover:border-indigo-300 hover:-translate-y-0.5 transition group">
           <div class="flex items-center justify-between">
             <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
               <i data-lucide="trophy" class="w-5 h-5"></i>
             </div>
-            <span class="text-xs font-semibold text-indigo-600 flex items-center gap-1">ครูพละ / Admin <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+            <span class="text-xs font-bold text-indigo-600 flex items-center gap-1">PE / Admin <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
           </div>
           <h3 class="font-bold text-slate-800 mt-3">Menu 1: Sport List</h3>
-          <p class="text-xs text-slate-500 mt-0.5">สร้างกีฬา เพศ Year/KS กติกาเหรียญ และปุ่ม Assign กรรมการ</p>
+          <p class="text-xs text-slate-500 mt-0.5">Configure sports, gender, Year/KS, medal rules & assign referees</p>
         </a>
 
-        <div onclick="openGoogleSheetStaffModal()" class="cursor-pointer glass-card rounded-2xl p-4 hover:border-emerald-300 hover:-translate-y-0.5 transition group">
+        <div onclick="window.openGoogleSheetStaffModal()" class="cursor-pointer glass-card rounded-2xl p-4 hover:border-emerald-300 hover:-translate-y-0.5 transition group">
           <div class="flex items-center justify-between">
             <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
               <i data-lucide="sheet" class="w-5 h-5"></i>
             </div>
-            <span id="badge-staff-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">0 ครูใน Sheet</span>
+            <span id="badge-staff-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">0 Staff</span>
           </div>
-          <h3 class="font-bold text-slate-800 mt-3">ทำเนียบครู (Staff Sheet)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">ซิงก์อีเมลครูจาก Google Sheet เพื่อคัดกรองสิทธิ์และ Assign กรรมการ</p>
+          <h3 class="font-bold text-slate-800 mt-3">Staff Directory & Duties</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Sync staff emails & Column F Duty Assign from Google Sheet</p>
         </div>
 
-        <div onclick="showQuickSummaryModal('schedule')" class="cursor-pointer glass-card rounded-2xl p-4 hover:border-purple-300 hover:-translate-y-0.5 transition group">
+        <a href="awards.html" class="glass-card rounded-2xl p-4 hover:border-rose-300 hover:-translate-y-0.5 transition group">
           <div class="flex items-center justify-between">
-            <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
-              <i data-lucide="calendar-days" class="w-5 h-5"></i>
-            </div>
-            <span id="badge-matches" class="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700">Public View</span>
-          </div>
-          <h3 class="font-bold text-slate-800 mt-3">Menu 3-4: ตารางแข่งขัน</h3>
-          <p class="text-xs text-slate-500 mt-0.5">ดูวัน เวลา สนาม และรูปแบบการแข่งขันทั้งหมด</p>
-        </div>
-
-        <div onclick="showQuickSummaryModal('medals')" class="cursor-pointer glass-card rounded-2xl p-4 hover:border-amber-300 hover:-translate-y-0.5 transition group">
-          <div class="flex items-center justify-between">
-            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+            <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition">
               <i data-lucide="award" class="w-5 h-5"></i>
             </div>
-            <span id="badge-medals" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700">ตัวจริง+สำรอง</span>
+            <span id="badge-award-progress" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700">0 / 0 Awarded</span>
           </div>
-          <h3 class="font-bold text-slate-800 mt-3">Menu 7: สรุปเหรียญรางวัล</h3>
-          <p class="text-xs text-slate-500 mt-0.5">คำนวณเหรียญตามกติกาตัวจริงและตัวสำรองอัตโนมัติ</p>
+          <h3 class="font-bold text-slate-800 mt-3">Menu 7: Medal Ceremony</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Track Green (Awarded) vs Red (Pending) medal distribution by sport</p>
+        </a>
+
+        <div onclick="window.showQuickSummaryModal('medals')" class="cursor-pointer glass-card rounded-2xl p-4 hover:border-amber-300 hover:-translate-y-0.5 transition group">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700">Gold / Silver / Bronze</span>
+          </div>
+          <h3 class="font-bold text-slate-800 mt-3">Medal Procurement</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Physical medals to order separated by Gold, Silver & Bronze</p>
         </div>
       </div>
     </section>
@@ -188,8 +239,8 @@
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div class="glass-card rounded-2xl p-5 lg:col-span-2">
         <div class="mb-3">
-          <h3 class="font-bold text-slate-800">คะแนนสะสมและเหรียญรางวัลแยกตามบ้าน (House Standings)</h3>
-          <p class="text-xs text-slate-500">Gold = 3 คะแนน | Silver = 2 คะแนน | Bronze = 1 คะแนน</p>
+          <h3 class="font-bold text-slate-800">House Standings & Event Medals</h3>
+          <p class="text-xs text-slate-500">Counted per Sport Event (1 Event = 1 Gold / Silver / Bronze) • Gold = 3 pts | Silver = 2 pts | Bronze = 1 pt</p>
         </div>
         <div class="h-64">
           <canvas id="houseStandingsChart"></canvas>
@@ -198,8 +249,8 @@
 
       <div class="glass-card rounded-2xl p-5">
         <div class="mb-3">
-          <h3 class="font-bold text-slate-800">สัดส่วนชนิดกีฬาแยกตามเพศ / ประเภท</h3>
-          <p class="text-xs text-slate-500">Male / Female / Mixed</p>
+          <h3 class="font-bold text-slate-800">Sports Breakdown by Gender</h3>
+          <p class="text-xs text-slate-500">Male / Female / Mixed Divisions</p>
         </div>
         <div class="h-64 flex items-center justify-center">
           <canvas id="sportCategoryChart"></canvas>
@@ -207,26 +258,29 @@
       </div>
     </section>
 
-    <!-- House Leaderboard & Sports Schedule Summary -->
+    <!-- House Leaderboard & Active Sports Preview -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <!-- Leaderboard -->
       <div class="glass-card rounded-2xl p-5 lg:col-span-2">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-bold text-slate-800">ตารางอันดับคะแนนรวมตามบ้าน (House Medal Leaderboard)</h3>
-          <span class="text-xs font-semibold text-indigo-600 flex items-center gap-1">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Real-time
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-bold text-slate-800">Official IPS House Medal Leaderboard</h3>
+            <p class="text-[11px] text-slate-500">Ranked by Total Points & Event Gold Medals</p>
+          </div>
+          <span class="text-xs font-bold text-emerald-600 flex items-center gap-1.5 bg-emerald-50 px-2.5 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Standings
           </span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-400">
-                <th class="py-2.5 px-3">อันดับ</th>
-                <th class="py-2.5 px-3">บ้าน (House)</th>
+                <th class="py-2.5 px-3">Rank</th>
+                <th class="py-2.5 px-3">House Name</th>
                 <th class="py-2.5 px-3 text-center">🥇 Gold</th>
                 <th class="py-2.5 px-3 text-center">🥈 Silver</th>
                 <th class="py-2.5 px-3 text-center">🥉 Bronze</th>
-                <th class="py-2.5 px-3 text-right">คะแนนรวม</th>
+                <th class="py-2.5 px-3 text-right">Points</th>
               </tr>
             </thead>
             <tbody id="leaderboard-tbody" class="divide-y divide-slate-100 text-sm">
@@ -236,11 +290,11 @@
         </div>
       </div>
 
-      <!-- Active Sports List Preview -->
+      <!-- Active Sports List & Medal Award Status Preview -->
       <div class="glass-card rounded-2xl p-5">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="font-bold text-slate-800">รายการกีฬาที่เปิดแข่งขัน</h3>
-          <a href="sports.html" class="text-xs font-semibold text-indigo-600 hover:underline">จัดการทั้งหมด →</a>
+          <h3 class="font-bold text-slate-800">Events & Award Status</h3>
+          <a href="awards.html" class="text-xs font-bold text-indigo-600 hover:underline">Ceremony View →</a>
         </div>
         <div id="sports-preview-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
           <!-- Populated by JS -->
@@ -254,10 +308,10 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     /*************************************************************************
-     * 1. YOUR REAL FIREBASE CONFIG (sportday-ips1) & GOOGLE SHEET ID
+     * 1. FIREBASE CONFIG (sportday-ips1) & GOOGLE SHEET ID
      *************************************************************************/
     const firebaseConfig = {
       apiKey: "AIzaSyCfCRYcNj5kXG8Xfwyq6eU6TPIQBnRYkVM",
@@ -270,9 +324,8 @@
 
     const STAFF_SHEET_ID = "1jCi_4xsaysWc_v7aVP2CDCNtVYiRNyk8r8WBAWyQsKY";
     const STAFF_SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${STAFF_SHEET_ID}/gviz/tq?tqx=out:csv`;
-    const STORAGE_KEY = "sport_day_pro_ips_state_v1";
+    const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -283,52 +336,54 @@
     let standingsChart = null;
     let categoryChart = null;
 
-    // Default Fallback State (Used immediately before Firestore syncs or if offline)
+    // Official IPS Houses & Initial State
     const DEFAULT_STATE = {
       currentUser: null,
       googleSheetMeta: {
         sheetId: STAFF_SHEET_ID,
-        lastSynced: "ยังไม่เคยซิงก์",
+        lastSynced: "Not synced yet",
         syncSource: "Initial"
       },
       staffDirectory: [
-        { email: "admin.sports@ips.ac.th", name: "อ.สมเกียรติ บริหารงาน", department: "บริหารงานกีฬา", systemRole: "admin", isActive: true },
-        { email: "jaidee.somchai@ips.ac.th", name: "ครูสมชาย ใจดี", department: "พลศึกษา (PE)", systemRole: "pe_teacher", isActive: true },
-        { email: "rakdee.wipa@ips.ac.th", name: "ครูวิภา รักดี", department: "พลศึกษา (PE)", systemRole: "pe_teacher", isActive: true }
+        { email: "admin.sports@ips.ac.th", name: "Mr. Somkiat Sports Admin", department: "Sports Administration", systemRole: "admin", duty: "Tournament Director & Live Notice", isActive: true },
+        { email: "jaidee.somchai@ips.ac.th", name: "Mr. Somchai Jaidee", department: "Physical Education", systemRole: "pe_teacher", duty: "Head PE & Football Referee", isActive: true },
+        { email: "rakdee.wipa@ips.ac.th", name: "Ms. Wipa Rakdee", department: "Physical Education", systemRole: "pe_teacher", duty: "Medal Ceremony & Basketball", isActive: true }
       ],
       announcement: {
-        text: "ยินดีต้อนรับสู่งานกีฬาสีโรงเรียน IPS ประจำปี 2569! ผู้ปกครองสามารถติดตามผลคะแนนและตารางเหรียญตามบ้านได้แบบ Real-time",
-        updatedAt: "วันนี้ 08:30 น."
+        text: "Welcome to IPS Sport Day Krungthonburi! Track live scores for RED: VASCO DA GAMA, BLUE: MARCO POLO, GREEN: CHRISTOPHER COLUMBUS, and YELLOW: AMERIGO VESPUCCI in real time!",
+        updatedAt: "Today 08:30"
       },
       houses: [
-        { id: "h-red", name: "Red Phoenix", thaiName: "บ้านสีแดง (พญาเพลิง)", color: "#EF4444", gold: 2, silver: 1, bronze: 1 },
-        { id: "h-blue", name: "Blue Shark", thaiName: "บ้านสีฟ้า (ฉลามจ้าวสมุทร)", color: "#3B82F6", gold: 1, silver: 2, bronze: 1 },
-        { id: "h-yellow", name: "Yellow Tiger", thaiName: "บ้านสีเหลือง (พยัคฆ์คำราม)", color: "#EAB308", gold: 1, silver: 1, bronze: 2 },
-        { id: "h-green", name: "Green Dragon", thaiName: "บ้านสีเขียว (มังกรทะยานฟ้า)", color: "#10B981", gold: 1, silver: 1, bronze: 1 }
+        { id: "h-red", code: "RED", explorer: "VASCO DA GAMA", fullName: "RED : VASCO DA GAMA", color: "#EF4444", gold: 2, silver: 1, bronze: 1 },
+        { id: "h-blue", code: "BLUE", explorer: "MARCO POLO", fullName: "BLUE : MARCO POLO", color: "#3B82F6", gold: 1, silver: 2, bronze: 1 },
+        { id: "h-green", code: "GREEN", explorer: "CHRISTOPHER COLUMBUS", fullName: "GREEN : CHRISTOPHER COLUMBUS", color: "#10B981", gold: 1, silver: 1, bronze: 2 },
+        { id: "h-yellow", code: "YELLOW", explorer: "AMERIGO VESPUCCI", fullName: "YELLOW : AMERIGO VESPUCCI", color: "#EAB308", gold: 1, silver: 1, bronze: 1 }
       ],
       sports: [
         {
           id: "sp-football",
-          name: "Football",
+          name: "Football (11-a-side)",
           sex: "Male",
           yearKeyStage: "KS3 (Year 7-9)",
           playersPerTeam: 11,
           reserves: 5,
           includeReserveMedals: true,
           format: "Knockout",
-          venue: "Main Stadium (สนามฟุตบอล 1)",
+          venue: "Main Football Pitch",
           date: "2026-12-01",
           startTime: "09:00",
           endTime: "12:00",
-          status: "In Progress",
+          status: "Completed",
+          awardStatus: "Awarded",
+          awardedBy: "Ms. Wipa Rakdee",
+          awardedAt: "Today 12:15",
           color: "#10B981",
           bronzeCount: 1,
-          createdBy: "jaidee.somchai@ips.ac.th",
           assignments: [
-            { email: "jaidee.somchai@ips.ac.th", name: "ครูสมชาย ใจดี", duty: "หัวหน้าผู้ดูแลกีฬา (Head PE)" }
+            { email: "jaidee.somchai@ips.ac.th", name: "Mr. Somchai Jaidee", duty: "Head Referee" }
           ],
           bannerBase64: "",
-          rules: "แข่งขันครึ่งละ 25 นาที พัก 5 นาที เสมอยิงจุดโทษตัดสิน"
+          rules: "25 mins per half, 5 mins break. Penalty shootout if tied."
         },
         {
           id: "sp-basketball",
@@ -339,19 +394,21 @@
           reserves: 3,
           includeReserveMedals: true,
           format: "Knockout",
-          venue: "Indoor Gym A (โรงยิม 1)",
+          venue: "Indoor Gym A",
           date: "2026-12-01",
           startTime: "10:00",
           endTime: "13:00",
-          status: "Scheduled",
+          status: "In Progress",
+          awardStatus: "Pending",
+          awardedBy: "",
+          awardedAt: "",
           color: "#F97316",
           bronzeCount: 2,
-          createdBy: "rakdee.wipa@ips.ac.th",
           assignments: [
-            { email: "rakdee.wipa@ips.ac.th", name: "ครูวิภา รักดี", duty: "หัวหน้าผู้ดูแลกีฬา (Head PE)" }
+            { email: "rakdee.wipa@ips.ac.th", name: "Ms. Wipa Rakdee", duty: "Head Referee & Medal Ceremony" }
           ],
           bannerBase64: "",
-          rules: "กติกา FIBA 4 ควอเตอร์ ควอเตอร์ละ 8 นาที"
+          rules: "FIBA Rules, 4 quarters x 8 minutes."
         }
       ]
     };
@@ -373,7 +430,7 @@
     }
 
     /*************************************************************************
-     * 2. GOOGLE SHEET CSV FETCHER & PARSER (1jCi_4xsaysWc_v7aVP2CDCNtVYiRNyk8r8WBAWyQsKY)
+     * 2. GOOGLE SHEET CSV FETCHER & PARSER (INCLUDING COLUMN F DUTY)
      *************************************************************************/
     function parseCsvRows(csvText) {
       const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== "");
@@ -408,16 +465,19 @@
         const rows = parseCsvRows(csvText);
 
         if (rows.length < 2) {
-          throw new Error("ไม่พบข้อมูลแถวรายชื่อครูใน Google Sheet (กรุณาตรวจสอบแถวที่ 2 เป็นต้นไป)");
+          throw new Error("No staff rows found in Google Sheet (check Row 2 onwards).");
         }
 
-        // Map headers dynamically (email, full_name, department, system_role, is_active)
         const headers = rows[0].map(h => h.toLowerCase().trim());
         const emailIdx = headers.indexOf("email") !== -1 ? headers.indexOf("email") : 0;
         const nameIdx = headers.indexOf("full_name") !== -1 ? headers.indexOf("full_name") : 1;
         const deptIdx = headers.indexOf("department") !== -1 ? headers.indexOf("department") : 2;
         const roleIdx = headers.indexOf("system_role") !== -1 ? headers.indexOf("system_role") : 3;
         const activeIdx = headers.indexOf("is_active") !== -1 ? headers.indexOf("is_active") : 4;
+
+        // Column F (index 5) Duty Assign flexible header matching
+        let dutyIdx = headers.findIndex(h => ["duty", "duty_assign", "duty assign", "duties", "assigned_duty"].includes(h));
+        if (dutyIdx === -1 && rows[0].length > 5) dutyIdx = 5;
 
         const parsedStaff = [];
         for (let i = 1; i < rows.length; i++) {
@@ -430,12 +490,14 @@
 
           const rawRole = (r[roleIdx] || "teacher").toLowerCase().trim();
           const validRole = ["admin", "pe_teacher", "teacher"].includes(rawRole) ? rawRole : "teacher";
+          const dutyText = dutyIdx !== -1 && r[dutyIdx] ? r[dutyIdx].trim() : "General Official";
 
           parsedStaff.push({
             email,
             name: (r[nameIdx] || email.split("@")[0]).trim(),
-            department: (r[deptIdx] || "ทั่วไป").trim(),
+            department: (r[deptIdx] || "General").trim(),
             systemRole: validRole,
+            duty: dutyText,
             isActive: true
           });
         }
@@ -445,17 +507,17 @@
           const now = new Date();
           appState.googleSheetMeta = {
             sheetId: STAFF_SHEET_ID,
-            lastSynced: `วันนี้ ${now.toTimeString().slice(0, 5)} น.`,
+            lastSynced: `Today ${now.toTimeString().slice(0, 5)}`,
             syncSource: "Google Sheet Live"
           };
 
-          // Re-verify currently logged-in user role if needed
           if (appState.currentUser) {
             const matched = parsedStaff.find(s => s.email === appState.currentUser.email.toLowerCase());
             if (matched) {
               appState.currentUser.role = matched.systemRole;
               appState.currentUser.name = matched.name;
               appState.currentUser.department = matched.department;
+              appState.currentUser.duty = matched.duty;
             }
           }
 
@@ -468,7 +530,7 @@
               toast: true,
               position: "top-end",
               icon: "success",
-              title: `ซิงก์รายชื่อครูสำเร็จ (${parsedStaff.length} คน)`,
+              title: `Synced ${parsedStaff.length} staff members from Google Sheet!`,
               showConfirmButton: false,
               timer: 2200
             });
@@ -479,8 +541,8 @@
         if (showToast) {
           Swal.fire({
             icon: "warning",
-            title: "ไม่สามารถดึงข้อมูลจาก Google Sheet ได้",
-            html: `<p class="text-xs text-slate-600">${err.message}</p><p class="text-xs text-slate-500 mt-2">กรุณาตรวจสอบว่าใน Google Sheet ได้ตั้งค่าแชร์เป็น <strong>Anyone with the link (Viewer)</strong> และมีหัวคอลัมน์แถวที่ 1: <code>email, full_name, department, system_role, is_active</code></p>`
+            title: "Google Sheet Sync Issue",
+            html: `<p class="text-xs text-slate-600">${err.message}</p><p class="text-xs text-slate-500 mt-2">Ensure Google Sheet is shared as <strong>Anyone with the link (Viewer)</strong> with columns: <code>email, full_name, department, system_role, is_active, duty_assign</code></p>`
           });
         }
       }
@@ -489,12 +551,11 @@
     /*************************************************************************
      * 3. FIRESTORE REAL-TIME SYNC (sportday-ips1)
      *************************************************************************/
-    const PUBLIC_STATE_DOC = doc(db, "sportday_public", "main_state");
+    const PUBLIC_STATE_DOC = doc(db, "sportday_public", "ips_krungthonburi_state");
 
     async function initFirestoreSync() {
       const pill = document.getElementById("firebase-status-pill");
       try {
-        // Initial read or seed
         const snap = await getDoc(PUBLIC_STATE_DOC);
         if (!snap.exists()) {
           await setDoc(PUBLIC_STATE_DOC, {
@@ -506,12 +567,11 @@
           });
         }
 
-        // Real-time listener
         onSnapshot(PUBLIC_STATE_DOC, (docSnap) => {
           firebaseOnline = true;
           if (pill) {
             pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Firebase Live</span>`;
-            pill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200";
+            pill.className = "hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200";
           }
           if (docSnap.exists()) {
             const remote = docSnap.data();
@@ -523,12 +583,8 @@
             saveLocalState();
             renderDashboard();
           }
-        }, (err) => {
-          console.warn("Firestore listener error:", err);
-          setOfflinePill();
-        });
+        }, () => setOfflinePill());
       } catch (err) {
-        console.warn("Firestore init fallback to local mode:", err);
         setOfflinePill();
       }
     }
@@ -550,21 +606,18 @@
           staffDirectory: appState.staffDirectory,
           googleSheetMeta: appState.googleSheetMeta
         }, { merge: true });
-      } catch (e) {
-        console.warn("Firestore write skipped:", e.message);
-      }
+      } catch (e) {}
     }
 
     /*************************************************************************
-     * 4. GOOGLE WORKSPACE AUTHENTICATION (@ips.ac.th + STAFF SHEET + STUDENT PATTERN)
+     * 4. AUTHENTICATION & ROLE PERMISSIONS (@ips.ac.th)
      *************************************************************************/
     function classifyIpsAccount(email, displayName = "") {
       const cleanEmail = (email || "").trim().toLowerCase();
       if (!cleanEmail.endsWith("@ips.ac.th")) {
-        return { valid: false, reason: "กรุณาใช้อีเมล Google Workspace ของโรงเรียน (@ips.ac.th) เท่านั้น" };
+        return { valid: false, reason: "Only @ips.ac.th Google Workspace accounts are permitted." };
       }
 
-      // 1. Check Staff Directory from Google Sheet
       const staff = appState.staffDirectory.find(s => s.email.toLowerCase() === cleanEmail);
       if (staff) {
         return {
@@ -573,38 +626,59 @@
             email: staff.email,
             name: staff.name || displayName,
             department: staff.department,
-            role: staff.systemRole // 'admin' | 'pe_teacher' | 'teacher'
+            role: staff.systemRole,
+            duty: staff.duty || "General Official"
           }
         };
       }
 
-      // 2. Check Student Pattern: ชื่อ.ตัวอักษร3ตัวแรกของนามสกุล@ips.ac.th
       const studentRegex = /^[a-zA-Z]+\.[a-zA-Z]{3}@ips\.ac\.th$/i;
       if (studentRegex.test(cleanEmail)) {
         const firstName = cleanEmail.split("@")[0].split(".")[0];
-        const fallbackName = displayName || `นักเรียน ${firstName.charAt(0).toUpperCase() + firstName.slice(1)}`;
+        const fallbackName = displayName || `Student ${firstName.charAt(0).toUpperCase() + firstName.slice(1)}`;
         return {
           valid: true,
           user: {
             email: cleanEmail,
             name: fallbackName,
             department: "Student",
-            role: "student"
+            role: "student",
+            duty: "Athlete"
           }
         };
       }
 
       return {
         valid: false,
-        reason: "ไม่พบอีเมลนี้ใน Google Sheet รายชื่อครู (Staff_Directory) และไม่ตรงตามรูปแบบอีเมลนักเรียน (ชื่อ.อักษรนามสกุล3ตัว@ips.ac.th)"
+        reason: "Email not found in Staff Directory Google Sheet and does not match student format (firstname.sur@ips.ac.th)."
       };
     }
 
-    // Real Google OAuth Popup Sign-In
+    function canEditLiveNotice(user) {
+      if (!user) return false;
+      if (user.role === "admin" || user.role === "pe_teacher") return true;
+      const dutyStr = (user.duty || "").toLowerCase();
+      return dutyStr.includes("notice") || dutyStr.includes("announce") || dutyStr.includes("mc") || dutyStr.includes("media");
+    }
+
+    window.activateParentPublicMode = async function() {
+      try { await signOut(auth); } catch (e) {}
+      appState.currentUser = null;
+      saveLocalState();
+      renderDashboard();
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: "Switched to Parent / Public Live Mode",
+        showConfirmButton: false,
+        timer: 2000
+      });
+    };
+
     window.triggerGoogleSignIn = async function() {
-      // If opened directly via file:// protocol, Google Popup OAuth requires http/https, so offer clean fallback modal
       if (window.location.protocol === "file:") {
-        openFallbackEmailLoginModal("เนื่องจากเปิดไฟล์แบบ file:// บนเครื่องโดยตรง ระบบจึงเปิดโหมดจำลอง Google Sign-In ให้ทดสอบ (เมื่อรันผ่าน http://localhost หรือขึ้นเว็บจริง ปุ่มนี้จะเปิดหน้าต่าง Google Login อัตโนมัติ)");
+        openFallbackEmailLoginModal("Running via local file:// protocol. Select an @ips.ac.th account below to test role permissions (On http/https web hosting, Google Sign-In popup opens automatically).");
         return;
       }
 
@@ -615,24 +689,15 @@
 
         if (!check.valid) {
           await signOut(auth);
-          Swal.fire("ปฏิเสธการเข้าสู่ระบบ", check.reason, "error");
+          Swal.fire("Access Denied", check.reason, "error");
           return;
         }
 
         appState.currentUser = check.user;
         saveLocalState();
         renderDashboard();
-        Swal.fire({
-          toast: true,
-          position: "top-end",
-          icon: "success",
-          title: `ยินดีต้อนรับ ${check.user.name} (${check.user.role})`,
-          showConfirmButton: false,
-          timer: 2500
-        });
       } catch (err) {
-        console.warn("Google Popup Error:", err);
-        openFallbackEmailLoginModal(`ไม่สามารถเปิดหน้าต่าง Google Popup ได้ (${err.code || err.message}) สามารถเลือกบัญชีทดสอบด้านล่างเพื่อใช้งานต่อได้ทันที`);
+        openFallbackEmailLoginModal(`Google Popup unavailable (${err.code || err.message}). Choose an @ips.ac.th profile below to sign in:`);
       }
     };
 
@@ -641,26 +706,26 @@
         <button type="button" onclick="window.loginWithTestEmail('${st.email}')" class="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/60 transition text-left">
           <div>
             <p class="text-xs font-bold text-slate-800">${st.name}</p>
-            <p class="text-[11px] text-slate-500">${st.email} • ${st.department}</p>
+            <p class="text-[11px] text-slate-500">${st.email} • Duty: <strong class="text-indigo-600">${st.duty || "Official"}</strong></p>
           </div>
           <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-100 text-indigo-700">${st.systemRole}</span>
         </button>
       `).join("");
 
       Swal.fire({
-        title: "เข้าสู่ระบบด้วยบัญชี @ips.ac.th",
+        title: "Sign In with @ips.ac.th",
         html: `
           <div class="text-left space-y-3 text-xs">
             <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px]">${noticeMsg}</div>
-            <div class="space-y-1.5 max-h-44 overflow-y-auto pr-1">
-              <p class="font-bold text-slate-700">รายชื่อครูจาก Google Sheet:</p>
+            <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+              <p class="font-bold text-slate-700">Staff Directory (Synced from Google Sheet):</p>
               ${staffBtns}
             </div>
             <div class="pt-2 border-t border-slate-200">
-              <p class="font-bold text-slate-700 mb-1">ทดสอบบัญชีนักเรียน (ชื่อ.อักษรนามสกุล3ตัว@ips.ac.th):</p>
-              <button type="button" onclick="window.loginWithTestEmail('somchai.jai@ips.ac.th', 'เด็กชายสมชาย ใจดี')" class="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/60 transition text-left">
+              <p class="font-bold text-slate-700 mb-1">Student Account (firstname.sur@ips.ac.th):</p>
+              <button type="button" onclick="window.loginWithTestEmail('somchai.jai@ips.ac.th', 'Somchai Jaidee')" class="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/60 transition text-left">
                 <div>
-                  <p class="font-bold text-slate-800">เด็กชายสมชาย ใจดี (Student)</p>
+                  <p class="font-bold text-slate-800">Somchai Jaidee (Student)</p>
                   <p class="text-[11px] text-slate-500">somchai.jai@ips.ac.th</p>
                 </div>
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 text-sky-700">STUDENT</span>
@@ -670,31 +735,28 @@
         `,
         showConfirmButton: false,
         showCloseButton: true,
-        width: 520
+        width: 540
       });
     }
 
     window.loginWithTestEmail = function(email, name = "") {
       const check = classifyIpsAccount(email, name);
       if (!check.valid) {
-        Swal.fire("เข้าสู่ระบบไม่สำเร็จ", check.reason, "error");
+        Swal.fire("Sign In Failed", check.reason, "error");
         return;
       }
       appState.currentUser = check.user;
       saveLocalState();
       Swal.close();
       renderDashboard();
-      Swal.fire({ toast: true, position: "top-end", icon: "success", title: `เข้าสู่ระบบ: ${check.user.name}`, showConfirmButton: false, timer: 2000 });
+      Swal.fire({ toast: true, position: "top-end", icon: "success", title: `Signed in as ${check.user.name}`, showConfirmButton: false, timer: 2000 });
     };
 
     window.logoutUser = async function() {
-      try {
-        await signOut(auth);
-      } catch (e) {}
+      try { await signOut(auth); } catch (e) {}
       appState.currentUser = null;
       saveLocalState();
       renderDashboard();
-      Swal.fire({ toast: true, position: "top-end", icon: "info", title: "ออกจากระบบแล้ว (กลับสู่โหมด Public)", showConfirmButton: false, timer: 1800 });
     };
 
     onAuthStateChanged(auth, (user) => {
@@ -709,144 +771,180 @@
     });
 
     /*************************************************************************
-     * 5. GOOGLE SHEET STAFF MODAL & ACTIONS
+     * 5. GOOGLE SHEET STAFF MODAL (DISPLAYING COLUMN F DUTY ASSIGN)
      *************************************************************************/
     window.openGoogleSheetStaffModal = function() {
       const rowsHtml = appState.staffDirectory.map(st => `
         <tr class="border-b border-slate-100 text-xs">
           <td class="py-2 px-2 font-medium text-slate-800">${st.email}</td>
-          <td class="py-2 px-2">${st.name}</td>
+          <td class="py-2 px-2 font-semibold">${st.name}</td>
           <td class="py-2 px-2 text-slate-500">${st.department}</td>
           <td class="py-2 px-2">
             <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
               st.systemRole === "admin" ? "bg-purple-100 text-purple-700" :
-              st.systemRole === "pe_teacher" ? "bg-indigo-100 text-indigo-700" : "bg-emerald-100 text-emerald-700"
+              st.systemRole === "pe_teacher" ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-700"
             }">${st.systemRole}</span>
+          </td>
+          <td class="py-2 px-2">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">${st.duty || "General Official"}</span>
           </td>
         </tr>
       `).join("");
 
       Swal.fire({
-        title: "ทำเนียบรายชื่อครู (Google Sheet Sync)",
+        title: "Staff Directory & Duties (Google Sheet Sync)",
         html: `
           <div class="text-left space-y-3 text-xs">
             <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="font-bold text-emerald-800">Google Sheet ID: ${STAFF_SHEET_ID.slice(0, 14)}...</p>
-                <p class="text-[11px] text-emerald-700">สถานะ: ${appState.googleSheetMeta.syncSource} • ซิงก์ล่าสุด: ${appState.googleSheetMeta.lastSynced}</p>
+                <p class="font-bold text-emerald-800">Sheet ID: ${STAFF_SHEET_ID.slice(0, 16)}...</p>
+                <p class="text-[11px] text-emerald-700">Status: ${appState.googleSheetMeta.syncSource} • Last Synced: ${appState.googleSheetMeta.lastSynced}</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <a href="https://docs.google.com/spreadsheets/d/${STAFF_SHEET_ID}/edit" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-white text-emerald-700 border border-emerald-300 font-semibold hover:bg-emerald-100">เปิด Sheet</a>
-                <button type="button" onclick="window.manualSyncSheet()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Sync ล่าสุด</button>
+                <a href="https://docs.google.com/spreadsheets/d/${STAFF_SHEET_ID}/edit" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-white text-emerald-700 border border-emerald-300 font-bold hover:bg-emerald-100">Open Sheet</a>
+                <button type="button" onclick="window.manualSyncSheet()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700">Sync Now</button>
               </div>
             </div>
 
-            <div class="max-h-60 overflow-y-auto border border-slate-200 rounded-xl">
+            <div class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl">
               <table class="w-full text-left border-collapse">
                 <thead class="bg-slate-50 text-[11px] text-slate-500 border-b">
                   <tr>
                     <th class="py-2 px-2">Email (@ips.ac.th)</th>
-                    <th class="py-2 px-2">ชื่อ-สกุล</th>
-                    <th class="py-2 px-2">ฝ่าย</th>
-                    <th class="py-2 px-2">สิทธิ์ในระบบ</th>
+                    <th class="py-2 px-2">Full Name</th>
+                    <th class="py-2 px-2">Department</th>
+                    <th class="py-2 px-2">System Role</th>
+                    <th class="py-2 px-2">Duty Assign (Col F)</th>
                   </tr>
                 </thead>
                 <tbody>${rowsHtml}</tbody>
               </table>
             </div>
-            <p class="text-[11px] text-slate-500">* หากเพิ่มหรือแก้ไขรายชื่อครูใน Google Sheet แล้ว ให้กดปุ่ม <strong>Sync ล่าสุด</strong> เพื่ออัปเดตเข้าระบบทันที</p>
+            <p class="text-[11px] text-slate-500">* Column F (<code>duty_assign</code>) controls special permissions such as <strong>Live Notice</strong> or <strong>Medal Ceremony</strong>.</p>
           </div>
         `,
         showConfirmButton: false,
         showCloseButton: true,
-        width: 640
+        width: 740
       });
     };
 
     window.manualSyncSheet = async function() {
       await syncStaffFromGoogleSheet(true);
+      window.openGoogleSheetStaffModal();
     };
 
     /*************************************************************************
-     * 6. ANNOUNCEMENT EDITOR & QUICK MODALS
+     * 6. LIVE NOTICE EDITOR & MEDAL PROCUREMENT SUMMARY MODAL
      *************************************************************************/
     window.editAnnouncement = function() {
       Swal.fire({
-        title: "แก้ไขประกาศสำคัญ (Live Notice)",
+        title: "Edit Live Notice Marquee",
         input: "textarea",
         inputValue: appState.announcement.text,
+        inputPlaceholder: "Type live announcements, schedule updates, or house callouts...",
         showCancelButton: true,
         confirmButtonColor: "#4f46e5",
-        confirmButtonText: "เผยแพร่ทันที",
-        cancelButtonText: "ยกเลิก"
+        confirmButtonText: "Publish Live",
+        cancelButtonText: "Cancel"
       }).then(async (res) => {
         if (res.isConfirmed && res.value.trim()) {
           const now = new Date();
           appState.announcement = {
             text: res.value.trim(),
-            updatedAt: `วันนี้ ${now.toTimeString().slice(0, 5)} น.`
+            updatedAt: `Today ${now.toTimeString().slice(0, 5)}`
           };
           saveLocalState();
           await pushStateToFirestore();
           renderDashboard();
-          Swal.fire({ toast: true, position: "top-end", icon: "success", title: "อัปเดตประกาศเรียบร้อย", showConfirmButton: false, timer: 2000 });
+          Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Live Notice updated!", showConfirmButton: false, timer: 2000 });
         }
       });
     };
 
+    function calculateProcurementMedals() {
+      let gold = 0, silver = 0, bronze = 0;
+      const breakdown = appState.sports.map(sp => {
+        const perRank = sp.playersPerTeam + (sp.includeReserveMedals ? sp.reserves : 0);
+        const g = perRank;
+        const s = perRank;
+        const b = perRank * (sp.bronzeCount || 1);
+        gold += g;
+        silver += s;
+        bronze += b;
+        return {
+          name: sp.name,
+          sex: sp.sex,
+          yearKeyStage: sp.yearKeyStage,
+          ruleText: `${sp.playersPerTeam} Main${sp.includeReserveMedals ? ` + ${sp.reserves} Res` : " (No Res)"}`,
+          gold: g,
+          silver: s,
+          bronze: b,
+          total: g + s + b
+        };
+      });
+      return { gold, silver, bronze, total: gold + silver + bronze, breakdown };
+    }
+
     window.showQuickSummaryModal = function(type) {
-      if (type === "schedule") {
-        const rows = appState.sports.map(sp => `
-          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2 text-left">
-            <div>
-              <p class="font-bold text-slate-800 text-sm">${sp.name} <span class="text-xs font-normal text-indigo-600">(${sp.sex} • ${sp.yearKeyStage})</span></p>
-              <p class="text-xs text-slate-500">วันที่ ${sp.date} • เวลา ${sp.startTime}-${sp.endTime} น. • สนาม: ${sp.venue}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">${sp.format}</span>
-          </div>
+      if (type === "medals") {
+        const proc = calculateProcurementMedals();
+        const rows = proc.breakdown.map(item => `
+          <tr class="border-b border-slate-100 text-xs">
+            <td class="py-2 px-2">
+              <p class="font-bold text-slate-800">${item.name}</p>
+              <p class="text-[10px] text-slate-500">${item.sex} • ${item.yearKeyStage} (${item.ruleText})</p>
+            </td>
+            <td class="py-2 px-2 text-center font-bold text-amber-600">${item.gold}</td>
+            <td class="py-2 px-2 text-center font-bold text-slate-500">${item.silver}</td>
+            <td class="py-2 px-2 text-center font-bold text-amber-700">${item.bronze}</td>
+            <td class="py-2 px-2 text-right font-extrabold text-indigo-700">${item.total}</td>
+          </tr>
         `).join("");
 
         Swal.fire({
-          title: "ตารางการแข่งขันทั้งหมด (Public View)",
-          html: `<div class="space-y-2 max-h-80 overflow-y-auto">${rows || '<p class="text-xs text-slate-500">ยังไม่มีรายการกีฬา</p>'}</div>`,
-          confirmButtonColor: "#4f46e5",
-          confirmButtonText: "ปิดหน้าต่าง",
-          width: 600
-        });
-      } else if (type === "medals") {
-        const rows = appState.sports.map(sp => {
-          const perPlace = sp.playersPerTeam + (sp.includeReserveMedals ? sp.reserves : 0);
-          const total = perPlace * (2 + (sp.bronzeCount || 1));
-          return `
-            <tr class="border-b border-slate-100 text-xs">
-              <td class="py-2 px-2 font-bold text-slate-800">${sp.name} (${sp.sex})</td>
-              <td class="py-2 px-2 text-center">${sp.playersPerTeam} + ${sp.includeReserveMedals ? sp.reserves : 0} สำรอง</td>
-              <td class="py-2 px-2 text-center font-bold text-amber-600">${perPlace} เหรียญ/อันดับ</td>
-              <td class="py-2 px-2 text-right font-extrabold text-indigo-700">${total} เหรียญ</td>
-            </tr>
-          `;
-        }).join("");
-
-        Swal.fire({
-          title: "สรุปจำนวนเหรียญรางวัลที่ต้องเตรียม (ตัวจริง + สำรอง)",
+          title: "Physical Medals Procurement Breakdown",
           html: `
-            <div class="overflow-x-auto text-left">
-              <table class="w-full border-collapse">
-                <thead>
-                  <tr class="border-b text-[11px] text-slate-400">
-                    <th class="py-2 px-2">รายการกีฬา</th>
-                    <th class="py-2 px-2 text-center">กติกาเหรียญ</th>
-                    <th class="py-2 px-2 text-center">ต่อ 1 อันดับ</th>
-                    <th class="py-2 px-2 text-right">รวมทั้งหมด</th>
-                  </tr>
-                </thead>
-                <tbody>${rows}</tbody>
-              </table>
+            <div class="text-left space-y-3">
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                  <p class="text-[10px] font-bold text-amber-700 uppercase">🥇 Gold</p>
+                  <p class="text-xl font-black text-amber-700">${proc.gold}</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
+                  <p class="text-[10px] font-bold text-slate-600 uppercase">🥈 Silver</p>
+                  <p class="text-xl font-black text-slate-700">${proc.silver}</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-orange-50 border border-orange-200">
+                  <p class="text-[10px] font-bold text-orange-700 uppercase">🥉 Bronze</p>
+                  <p class="text-xl font-black text-orange-700">${proc.bronze}</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                  <p class="text-[10px] font-bold text-indigo-700 uppercase">Total Order</p>
+                  <p class="text-xl font-black text-indigo-700">${proc.total}</p>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto max-h-64 border border-slate-200 rounded-xl">
+                <table class="w-full border-collapse">
+                  <thead class="bg-slate-50 text-[11px] text-slate-500 border-b">
+                    <tr>
+                      <th class="py-2 px-2">Sport Event</th>
+                      <th class="py-2 px-2 text-center">Gold</th>
+                      <th class="py-2 px-2 text-center">Silver</th>
+                      <th class="py-2 px-2 text-center">Bronze</th>
+                      <th class="py-2 px-2 text-right">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+              <p class="text-[11px] text-slate-500">* Note: House Leaderboard points count <strong>1 medal per sport event</strong>, while this procurement table counts <strong>actual physical medals per athlete</strong>.</p>
             </div>
           `,
           confirmButtonColor: "#4f46e5",
-          confirmButtonText: "ปิดหน้าต่าง",
-          width: 620
+          confirmButtonText: "Close",
+          width: 650
         });
       }
     };
@@ -855,7 +953,6 @@
      * 7. RENDER DASHBOARD UI & CHARTS
      *************************************************************************/
     function renderDashboard() {
-      // 1. Auth Control Area
       const authArea = document.getElementById("auth-control-area");
       const roleBadge = document.getElementById("role-status-badge");
       const editAnnBtn = document.getElementById("edit-ann-btn");
@@ -864,45 +961,44 @@
         authArea.innerHTML = `
           <button onclick="window.triggerGoogleSignIn()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-bold shadow-sm transition">
             <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-4 h-4">
-            <span>Sign in (@ips.ac.th)</span>
+            <span>Sign in</span>
           </button>
         `;
-        roleBadge.textContent = "โหมดผู้ปกครอง / Public (ดูได้ทันทีไม่ต้อง Login)";
-        roleBadge.className = "text-xs font-medium px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200 shadow-sm";
+        roleBadge.textContent = "Parent / Public Live Mode Active";
+        roleBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
         editAnnBtn.classList.add("hidden");
       } else {
         const u = appState.currentUser;
-        const canEdit = u.role === "admin" || u.role === "pe_teacher";
         authArea.innerHTML = `
           <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-indigo-200 shadow-sm">
             <div class="text-right">
               <p class="text-xs font-bold text-slate-800 leading-tight">${u.name}</p>
-              <p class="text-[10px] font-semibold text-indigo-600 uppercase">${u.role} • ${u.email}</p>
+              <p class="text-[10px] font-semibold text-indigo-600 uppercase">${u.role} • ${u.duty || ""}</p>
             </div>
-            <button onclick="window.logoutUser()" title="ออกจากระบบ" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+            <button onclick="window.logoutUser()" title="Sign Out" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
           </div>
         `;
-        roleBadge.textContent = `เข้าสู่ระบบแล้ว: ${u.name} (${u.role.toUpperCase()})`;
-        roleBadge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200";
-        if (canEdit) editAnnBtn.classList.remove("hidden");
+        roleBadge.textContent = `Signed In: ${u.name} (${u.role.toUpperCase()})`;
+        roleBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800";
+        if (canEditLiveNotice(u)) editAnnBtn.classList.remove("hidden");
         else editAnnBtn.classList.add("hidden");
       }
 
-      // 2. Announcement & Badges
-      document.getElementById("announcement-text").textContent = appState.announcement.text;
-      document.getElementById("announcement-time").textContent = `อัปเดตล่าสุด: ${appState.announcement.updatedAt}`;
-      document.getElementById("badge-staff-count").textContent = `${appState.staffDirectory.length} ครูใน Sheet`;
+      // Live Notice Marquee & Badges
+      document.getElementById("announcement-marquee").textContent = appState.announcement.text;
+      document.getElementById("announcement-time").textContent = `Updated: ${appState.announcement.updatedAt}`;
+      document.getElementById("badge-staff-count").textContent = `${appState.staffDirectory.length} Staff`;
 
-      // 3. KPI Cards
       const totalSports = appState.sports.length;
-      const totalMedalsNeeded = appState.sports.reduce((sum, sp) => {
-        const perPlace = sp.playersPerTeam + (sp.includeReserveMedals ? sp.reserves : 0);
-        return sum + perPlace * (2 + (sp.bronzeCount || 1));
-      }, 0);
-      const totalAssignedTeachers = appState.sports.reduce((sum, sp) => sum + (sp.assignments ? sp.assignments.length : 0), 0);
+      const awardedSportsCount = appState.sports.filter(s => s.awardStatus === "Awarded").length;
+      document.getElementById("badge-award-progress").textContent = `${awardedSportsCount} / ${totalSports} Awarded`;
 
+      // Physical Medals Procurement
+      const proc = calculateProcurementMedals();
+
+      // House Leaderboard
       const leaderboard = appState.houses.map(h => ({
         ...h,
         points: h.gold * 3 + h.silver * 2 + h.bronze * 1
@@ -910,88 +1006,97 @@
 
       const leaderHouse = leaderboard[0];
 
+      // KPI Cards
       document.getElementById("kpi-container").innerHTML = `
         <div class="glass-card rounded-2xl p-5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase text-slate-400">รายการกีฬาทั้งหมด</span>
+            <span class="text-xs font-bold uppercase text-slate-400">Total Sport Events</span>
             <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center"><i data-lucide="trophy" class="w-5 h-5"></i></div>
           </div>
           <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-3xl font-extrabold text-slate-800">${totalSports}</span>
-            <span class="text-xs font-medium text-indigo-600">รายการแข่งขัน</span>
+            <span class="text-3xl font-black text-slate-800">${totalSports}</span>
+            <span class="text-xs font-semibold text-indigo-600">Events Scheduled</span>
           </div>
         </div>
 
         <div class="glass-card rounded-2xl p-5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase text-slate-400">บ้านคะแนนนำอันดับ 1</span>
+            <span class="text-xs font-bold uppercase text-slate-400">Current House Leader</span>
             <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center"><i data-lucide="crown" class="w-5 h-5"></i></div>
           </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-2xl font-extrabold text-slate-800 truncate">${leaderHouse ? leaderHouse.name : "-"}</span>
-            <span class="text-xs font-bold text-rose-600">${leaderHouse ? leaderHouse.points + " pts" : ""}</span>
+          <div class="mt-3">
+            <p class="text-base font-black text-slate-800 truncate">${leaderHouse ? leaderHouse.fullName : "-"}</p>
+            <p class="text-xs font-bold text-rose-600 mt-0.5">${leaderHouse ? leaderHouse.points + " Total Points" : ""}</p>
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-5">
+        <div onclick="window.showQuickSummaryModal('medals')" class="cursor-pointer glass-card rounded-2xl p-5 hover:border-amber-300 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase text-slate-400">เหรียญที่ต้องเตรียมรวม</span>
+            <span class="text-xs font-bold uppercase text-slate-400">Medals to Order (Physical)</span>
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i data-lucide="medal" class="w-5 h-5"></i></div>
           </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-3xl font-extrabold text-slate-800">${totalMedalsNeeded}</span>
-            <span class="text-xs font-medium text-amber-600">เหรียญ (ตามกติกาตัวจริง/สำรอง)</span>
+          <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">🥇 ${proc.gold}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700">🥈 ${proc.silver}</span>
+            <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800">🥉 ${proc.bronze}</span>
+            <span class="text-indigo-700 ml-auto">Total: ${proc.total}</span>
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-5">
+        <a href="awards.html" class="glass-card rounded-2xl p-5 hover:border-emerald-300 transition block">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase text-slate-400">กรรมการที่ถูก Assign</span>
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+            <span class="text-xs font-bold uppercase text-slate-400">Ceremony Progress</span>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
           </div>
           <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-3xl font-extrabold text-slate-800">${totalAssignedTeachers}</span>
-            <span class="text-xs font-medium text-emerald-600">หน้าที่จาก Google Sheet</span>
+            <span class="text-3xl font-black text-emerald-600">${awardedSportsCount}</span>
+            <span class="text-xs font-bold text-slate-500">/ ${totalSports} Events Awarded</span>
           </div>
-        </div>
+        </a>
       `;
 
-      // 4. Leaderboard Table
+      // Leaderboard Table
       document.getElementById("leaderboard-tbody").innerHTML = leaderboard.map((row, idx) => `
         <tr class="hover:bg-indigo-50/40 transition">
-          <td class="py-3 px-3 font-extrabold text-slate-700">#${idx + 1}</td>
+          <td class="py-3 px-3 font-black text-slate-700">#${idx + 1}</td>
           <td class="py-3 px-3">
             <div class="flex items-center gap-2.5">
-              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${row.color}"></span>
+              <span class="w-4 h-4 rounded-full shrink-0 shadow-sm" style="background:${row.color}"></span>
               <div>
-                <p class="font-bold text-slate-800">${row.name}</p>
-                <p class="text-[11px] text-slate-500">${row.thaiName}</p>
+                <p class="font-extrabold text-slate-800 text-xs sm:text-sm">${row.fullName}</p>
+                <p class="text-[11px] text-slate-400">House ${row.code}</p>
               </div>
             </div>
           </td>
-          <td class="py-3 px-3 text-center font-bold text-amber-600">${row.gold}</td>
-          <td class="py-3 px-3 text-center font-bold text-slate-500">${row.silver}</td>
-          <td class="py-3 px-3 text-center font-bold text-amber-700">${row.bronze}</td>
+          <td class="py-3 px-3 text-center font-extrabold text-amber-600">${row.gold}</td>
+          <td class="py-3 px-3 text-center font-extrabold text-slate-500">${row.silver}</td>
+          <td class="py-3 px-3 text-center font-extrabold text-amber-700">${row.bronze}</td>
           <td class="py-3 px-3 text-right">
-            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold">${row.points} pts</span>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-black">${row.points} pts</span>
           </td>
         </tr>
       `).join("");
 
-      // 5. Sports Preview List
-      document.getElementById("sports-preview-list").innerHTML = appState.sports.map(sp => `
-        <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-100 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${sp.color}"></span>
-              <p class="font-bold text-slate-800 text-xs truncate">${sp.name}</p>
-              <span class="px-1.5 py-0.5 rounded bg-white border text-[10px] font-semibold text-slate-600">${sp.sex}</span>
+      // Active Sports & Award Status Preview
+      document.getElementById("sports-preview-list").innerHTML = appState.sports.map(sp => {
+        const isAwarded = sp.awardStatus === "Awarded";
+        return `
+          <div class="p-3 rounded-xl border flex items-center justify-between gap-2 ${
+            isAwarded ? "bg-emerald-50/70 border-emerald-200" : "bg-rose-50/70 border-rose-200"
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${sp.color}"></span>
+                <p class="font-bold text-slate-800 text-xs truncate">${sp.name}</p>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5 truncate">${sp.sex} • ${sp.yearKeyStage} • ${sp.venue}</p>
             </div>
-            <p class="text-[11px] text-slate-500 mt-0.5 truncate">${sp.yearKeyStage} • ${sp.venue}</p>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${
+              isAwarded ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+            }">${isAwarded ? "Awarded" : "Pending"}</span>
           </div>
-          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 shrink-0">${sp.format}</span>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       renderCharts(leaderboard);
       lucide.createIcons();
@@ -1008,18 +1113,18 @@
       standingsChart = new Chart(ctx1, {
         type: "bar",
         data: {
-          labels: leaderboard.map(l => l.name),
+          labels: leaderboard.map(l => `${l.code} (${l.explorer})`),
           datasets: [
-            { label: "Gold", data: leaderboard.map(l => l.gold), backgroundColor: "#F59E0B", borderRadius: 6 },
-            { label: "Silver", data: leaderboard.map(l => l.silver), backgroundColor: "#94A3B8", borderRadius: 6 },
-            { label: "Bronze", data: leaderboard.map(l => l.bronze), backgroundColor: "#D97706", borderRadius: 6 },
+            { label: "Gold (Events)", data: leaderboard.map(l => l.gold), backgroundColor: "#F59E0B", borderRadius: 6 },
+            { label: "Silver (Events)", data: leaderboard.map(l => l.silver), backgroundColor: "#94A3B8", borderRadius: 6 },
+            { label: "Bronze (Events)", data: leaderboard.map(l => l.bronze), backgroundColor: "#D97706", borderRadius: 6 },
             { label: "Total Points", data: leaderboard.map(l => l.points), backgroundColor: "#6366F1", borderRadius: 6 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: "bottom", labels: { usePointStyle: true, font: { family: "Prompt" } } } },
+          plugins: { legend: { position: "bottom", labels: { usePointStyle: true, font: { family: "Inter" } } } },
           scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
         }
       });
@@ -1031,7 +1136,7 @@
       categoryChart = new Chart(ctx2, {
         type: "doughnut",
         data: {
-          labels: ["Male (ชาย)", "Female (หญิง)", "Mixed (ผสม)"],
+          labels: ["Male", "Female", "Mixed"],
           datasets: [{
             data: [maleCount, femaleCount, mixedCount],
             backgroundColor: ["#3B82F6", "#EC4899", "#8B5CF6"],
@@ -1042,12 +1147,11 @@
           responsive: true,
           maintainAspectRatio: false,
           cutout: "68%",
-          plugins: { legend: { position: "bottom", labels: { usePointStyle: true, font: { family: "Prompt" } } } }
+          plugins: { legend: { position: "bottom", labels: { usePointStyle: true, font: { family: "Inter" } } } }
         }
       });
     }
 
-    // Boot Application
     window.addEventListener("DOMContentLoaded", async () => {
       renderDashboard();
       await initFirestoreSync();
