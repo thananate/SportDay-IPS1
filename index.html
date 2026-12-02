@@ -79,7 +79,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Live Notice Marquee Banner (Pastel Gradient: Large when Public / Compact when Logged In) -->
+    <!-- Live Notice Marquee Banner -->
     <div id="liveNoticeBar" class="bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-purple-200/60 flex items-center gap-3.5 transition-all">
       <span id="liveNoticeBadge" class="px-3 py-1.5 rounded-xl bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-yellow-200 animate-ping"></span>
@@ -209,7 +209,7 @@
       </div>
     </section>
 
-    <!-- Dynamic IPS House Cards (Supports 4, 5, 6+ Houses) -->
+    <!-- Dynamic IPS House Cards (Large Medal Icons) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="houseCardsGrid">
       <!-- Rendered by JS -->
     </section>
@@ -772,7 +772,7 @@
 
       const rankedHouses = computeHouseStats();
       document.getElementById("houseCardsGrid").innerHTML = rankedHouses.map((h, i) => `
-        <div class="soft-card p-4 border-t-4" style="border-top-color: ${h.hex}">
+        <div class="soft-card p-5 border-t-4" style="border-top-color: ${h.hex}">
           <div class="flex items-center justify-between">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pink-50 border border-pink-100 text-slate-800">
               <span class="w-2.5 h-2.5 rounded-full border border-slate-200" style="background-color: ${h.hex}"></span>
@@ -780,14 +780,14 @@
             </span>
             <span class="text-xs font-extrabold text-slate-400">Rank #${i + 1}</span>
           </div>
-          <h4 class="font-extrabold text-slate-800 text-sm mt-2.5 truncate">${h.name}</h4>
-          <div class="mt-3 pt-3 border-t border-pink-100/70 flex items-center justify-between text-xs">
-            <div class="flex items-center gap-2 font-bold">
-              <span>🥇 ${h.gold}</span>
-              <span>🥈 ${h.silver}</span>
-              <span>🥉 ${h.bronze}</span>
+          <h4 class="font-extrabold text-slate-800 text-base mt-2.5 truncate">${h.name}</h4>
+          <div class="mt-3.5 pt-3.5 border-t border-pink-100/70 flex items-center justify-between">
+            <div class="flex items-center gap-3.5 font-extrabold text-base text-slate-700">
+              <span class="inline-flex items-center gap-1"><span class="text-2xl leading-none">🥇</span> ${h.gold}</span>
+              <span class="inline-flex items-center gap-1"><span class="text-2xl leading-none">🥈</span> ${h.silver}</span>
+              <span class="inline-flex items-center gap-1"><span class="text-2xl leading-none">🥉</span> ${h.bronze}</span>
             </div>
-            <span class="font-extrabold text-purple-600 text-sm">${h.points} pts</span>
+            <span class="font-black text-purple-600 text-lg">${h.points} pts</span>
           </div>
         </div>
       `).join("");
@@ -814,7 +814,11 @@
                 <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-slate-200" style="background-color: ${h.hex}"></span>
                 <p class="font-extrabold text-xs text-slate-800 truncate">${h.colorName} — ${h.name}</p>
               </div>
-              <p class="text-[11px] font-semibold text-slate-600 mt-0.5">🥇 ${h.gold}  •  🥈 ${h.silver}  •  🥉 ${h.bronze}</p>
+              <p class="text-xs font-bold text-slate-600 mt-1 flex items-center gap-2">
+                <span><span class="text-base">🥇</span> ${h.gold}</span>
+                <span><span class="text-base">🥈</span> ${h.silver}</span>
+                <span><span class="text-base">🥉</span> ${h.bronze}</span>
+              </p>
             </div>
           </div>
           <span class="font-extrabold text-sm text-purple-600 shrink-0 ml-2">${h.points} pts</span>
