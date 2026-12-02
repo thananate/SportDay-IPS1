@@ -51,11 +51,16 @@
         <a href="mvp.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">MVP</a>
       </nav>
 
-      <!-- Right Controls: Staff Sheet (Hidden until login) + Pastel Sign In Button -->
+      <!-- Right Controls: Staff Sheet + Documents & Guidelines + Pastel Sign In Button -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           <span>Staff Sheet</span>
+        </button>
+
+        <button id="btnDocsGuidelines" onclick="openDocsModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span>Documents / Guidelines</span>
         </button>
 
         <div id="authArea">
@@ -129,9 +134,14 @@
 
     <!-- Staff / Student Quick Module Launcher (ONLY VISIBLE WHEN SIGNED IN) -->
     <section id="staffModulesSection" class="hidden space-y-3">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Internal Tournament Modules (@ips.ac.th Authorized)</h3>
-        <span id="staffRoleTag" class="text-xs font-bold text-pink-600"></span>
+        <div class="flex items-center gap-2">
+          <button onclick="openDocsModal()" class="px-3 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[11px] font-extrabold transition">
+            📄 Documents & Duties Guidelines (<span id="docBadgeCount">0</span>)
+          </button>
+          <span id="staffRoleTag" class="text-xs font-bold text-pink-600"></span>
+        </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <a href="sports.html" class="soft-card p-4 hover:border-purple-300 transition group">
@@ -270,7 +280,7 @@
 
   </main>
 
-  <!-- Staff Directory Modal (Accessible ONLY when Signed In) -->
+  <!-- Staff Directory Modal -->
   <div id="staffModal" class="fixed inset-0 bg-purple-950/30 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
       <div class="p-5 border-b border-pink-100 flex items-center justify-between bg-pink-50/50">
@@ -291,12 +301,87 @@
             <tr class="border-b border-pink-100 text-slate-400 uppercase">
               <th class="py-2.5 px-3">Full Name</th>
               <th class="py-2.5 px-3">Email (@ips.ac.th)</th>
-              <th class="py-2.5 px-3">Role</th>
               <th class="py-2.5 px-3">Duty Assign (Col F)</th>
             </tr>
           </thead>
           <tbody id="staffTableBody" class="divide-y divide-pink-50"></tbody>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documents & Duties Guidelines Modal -->
+  <div id="docsModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-purple-50 via-pink-50 to-teal-50">
+        <div>
+          <h3 class="font-extrabold text-slate-800 text-base sm:text-lg">📄 Documents & Duties Guidelines</h3>
+          <p class="text-xs text-slate-500">Upload, read, or download staff duties manuals, sport rules, and venue guidelines</p>
+        </div>
+        <button onclick="closeDocsModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-100 flex items-center justify-center text-slate-500 hover:text-pink-600 font-bold transition">✕</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto space-y-5 text-xs flex-1">
+        <!-- Upload Box -->
+        <form onsubmit="handleUploadDocument(event)" class="p-4 rounded-2xl bg-pink-50/50 border border-pink-100 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-slate-800">+ Upload New Document or Duties Guideline</h4>
+            <span class="text-[11px] font-semibold text-slate-400">Direct File (≤ 700 KB) or External Drive Link</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Document Title *</label>
+              <input type="text" id="docTitleInput" required placeholder="e.g., Referee & Track Duties Manual" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Category *</label>
+              <select id="docCategoryInput" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold text-slate-700">
+                <option value="Duties Guideline">Duties Guideline</option>
+                <option value="Sport Rules">Sport Rules</option>
+                <option value="Schedule & Map">Schedule & Map</option>
+                <option value="General Document">General Document</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Choose File (PDF / Doc / Image)</label>
+              <input type="file" id="docFileInput" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-extrabold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200 cursor-pointer bg-white rounded-xl border border-pink-200 p-1" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="flex-1">
+              <input type="url" id="docUrlInput" placeholder="Or paste Google Drive / OneDrive share link (optional if file selected)" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-slate-700" />
+            </div>
+            <button type="submit" id="btnSubmitDoc" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-extrabold shadow-sm shadow-pink-200 transition shrink-0">
+              ⬆ Upload Document
+            </button>
+          </div>
+        </form>
+
+        <!-- Search & Sort Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-1">
+            <input type="text" id="docSearchInput" oninput="renderDocsList()" placeholder="🔍 Search title, category, or uploader..." class="w-full sm:max-w-xs px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <span id="docTotalLabel" class="text-[11px] font-bold text-slate-400 shrink-0">0 files</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-slate-500">Sort by:</span>
+            <select id="docSortSelect" onchange="renderDocsList()" class="px-3 py-2 rounded-xl border border-purple-200 bg-purple-50/60 text-purple-800 text-xs font-extrabold focus:outline-none">
+              <option value="newest">🕒 Latest First (Newest Top)</option>
+              <option value="oldest">📅 Oldest First</option>
+              <option value="name">🔤 Name (A → Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- File List -->
+        <div id="docsFileList" class="space-y-2.5">
+          <!-- Rendered by JS -->
+        </div>
       </div>
     </div>
   </div>
@@ -380,6 +465,7 @@
           if (!Array.isArray(parsed.matches)) parsed.matches = [];
           if (!Array.isArray(parsed.staff)) parsed.staff = [];
           if (!Array.isArray(parsed.registrations)) parsed.registrations = [];
+          if (!Array.isArray(parsed.documents)) parsed.documents = [];
           return parsed;
         }
       } catch (e) {}
@@ -390,6 +476,7 @@
         sports: [],
         registrations: [],
         matches: [],
+        documents: [],
         awards: {}
       };
     }
@@ -423,6 +510,7 @@
     function saveState() {
       if (!state.notice) state.notice = DEFAULT_NOTICE;
       state.houses = getHouses();
+      if (!Array.isArray(state.documents)) state.documents = [];
       state.currentUser = currentUser;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
@@ -433,7 +521,8 @@
           sports: state.sports || [],
           matches: state.matches || [],
           registrations: state.registrations || [],
-          staffDirectory: state.staff || []
+          staffDirectory: state.staff || [],
+          documents: state.documents || []
         });
         setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, { merge: true })
           .catch(err => console.warn("Firestore sync skipped:", err));
@@ -706,6 +795,7 @@
       renderNavigation();
 
       const btnStaffSheet = document.getElementById("btnStaffSheet");
+      const btnDocsGuidelines = document.getElementById("btnDocsGuidelines");
       const staffModulesSection = document.getElementById("staffModulesSection");
       const btnEditNotice = document.getElementById("btnEditNotice");
       const btnBannerSignIn = document.getElementById("btnBannerSignIn");
@@ -715,6 +805,10 @@
       const liveNoticeBadge = document.getElementById("liveNoticeBadge");
       const liveNoticeWrap = document.getElementById("liveNoticeWrap");
 
+      const docCount = (state.documents || []).length;
+      const docBadgeEl = document.getElementById("docBadgeCount");
+      if (docBadgeEl) docBadgeEl.textContent = docCount;
+
       if (currentUser) {
         liveNoticeBar.className = "bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-2xl p-2.5 text-white shadow-sm flex items-center gap-3 transition-all";
         liveNoticeBadge.className = "px-2.5 py-1 rounded-lg bg-white/25 text-[11px] font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-1.5";
@@ -722,12 +816,14 @@
 
         btnStaffSheet.classList.remove("hidden");
         btnStaffSheet.classList.add("flex");
+        btnDocsGuidelines.classList.remove("hidden");
+        btnDocsGuidelines.classList.add("flex");
         staffModulesSection.classList.remove("hidden");
         btnBannerSignIn.classList.add("hidden");
 
         document.getElementById("modeBadge").textContent = `Signed In: ${currentUser.role.toUpperCase()}`;
         document.getElementById("modeBadge").className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800";
-        document.getElementById("modeDesc").textContent = `Welcome, ${currentUser.name} (${currentUser.email}). All tournament modules, MVP analytics, and the Staff Directory are unlocked.`;
+        document.getElementById("modeDesc").textContent = `Welcome, ${currentUser.name} (${currentUser.email}). All tournament modules, MVP analytics, Staff Directory, and Documents/Guidelines are unlocked.`;
         document.getElementById("staffRoleTag").textContent = `Role: ${currentUser.role.toUpperCase()}${currentUser.duty ? " • Duty: " + currentUser.duty : ""}`;
 
         const canEditNotice = ["admin", "pe_teacher"].includes(currentUser.role) || /notice|announcer/i.test(currentUser.duty || "");
@@ -750,6 +846,8 @@
 
         btnStaffSheet.classList.add("hidden");
         btnStaffSheet.classList.remove("flex");
+        btnDocsGuidelines.classList.add("hidden");
+        btnDocsGuidelines.classList.remove("flex");
         staffModulesSection.classList.add("hidden");
         btnEditNotice.classList.add("hidden");
         btnBannerSignIn.classList.remove("hidden");
@@ -854,6 +952,7 @@
       });
     }
 
+    // Staff Directory Modal
     window.openStaffModal = function() {
       if (!currentUser) return;
       renderStaffTable();
@@ -868,18 +967,265 @@
       const tbody = document.getElementById("staffTableBody");
       const staff = state.staff || [];
       if (staff.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">No staff records synced yet. Click "Sync Sheet Now".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">No staff records synced yet. Click "Sync Sheet Now".</td></tr>`;
         return;
       }
       tbody.innerHTML = staff.map(s => `
         <tr class="hover:bg-pink-50/40">
           <td class="py-2.5 px-3 font-bold text-slate-800">${s.fullName || s.name || "-"}</td>
           <td class="py-2.5 px-3 text-slate-600">${s.email}</td>
-          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 font-bold uppercase text-[10px]">${s.role}</span></td>
           <td class="py-2.5 px-3 font-semibold text-teal-700">${s.duty || "—"}</td>
         </tr>
       `).join("");
     }
+
+    // Documents & Duties Guidelines Modal
+    window.openDocsModal = function() {
+      if (!currentUser) return;
+      renderDocsList();
+      document.getElementById("docsModal").classList.remove("hidden");
+      document.getElementById("docsModal").classList.add("flex");
+    };
+
+    window.closeDocsModal = function() {
+      document.getElementById("docsModal").classList.add("hidden");
+      document.getElementById("docsModal").classList.remove("flex");
+    };
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Failed to read file"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes) return "";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    window.handleUploadDocument = async function(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const title = document.getElementById("docTitleInput").value.trim();
+      const category = document.getElementById("docCategoryInput").value;
+      const fileInput = document.getElementById("docFileInput");
+      const urlInput = document.getElementById("docUrlInput").value.trim();
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!title) {
+        alert("Please enter a Document Title.");
+        return;
+      }
+      if (!file && !urlInput) {
+        alert("Please attach a file or paste a Google Drive / document link.");
+        return;
+      }
+
+      let fileData = null;
+      let fileName = "";
+      let fileSize = 0;
+      let mimeType = "";
+
+      if (file) {
+        if (file.size > 720 * 1024) {
+          alert("File size exceeds 700 KB for direct cloud sync. Please upload the file to Google Drive and paste the share link in the URL box instead.");
+          return;
+        }
+        try {
+          fileData = await readFileAsDataURL(file);
+          fileName = file.name;
+          fileSize = file.size;
+          mimeType = file.type;
+        } catch (err) {
+          alert("Could not process selected file.");
+          return;
+        }
+      }
+
+      const now = Date.now();
+      const nowStr = new Date(now).toLocaleString("en-GB", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+
+      const docRecord = {
+        id: "doc_" + now,
+        title,
+        category,
+        fileName: fileName || (urlInput ? "External Document Link" : "Document"),
+        fileSize,
+        mimeType,
+        fileData,
+        externalUrl: urlInput || "",
+        uploadedBy: currentUser.name,
+        uploadedEmail: currentUser.email,
+        uploadedAt: now,
+        uploadedDateText: nowStr
+      };
+
+      if (!Array.isArray(state.documents)) state.documents = [];
+      state.documents.unshift(docRecord);
+      saveState();
+
+      document.getElementById("docTitleInput").value = "";
+      document.getElementById("docFileInput").value = "";
+      document.getElementById("docUrlInput").value = "";
+
+      renderDocsList();
+      renderAll();
+    };
+
+    window.previewDocument = function(docId) {
+      const item = (state.documents || []).find(d => d.id === docId);
+      if (!item) return;
+
+      if (item.externalUrl) {
+        window.open(item.externalUrl, "_blank", "noopener");
+        return;
+      }
+
+      if (item.fileData) {
+        const win = window.open("", "_blank");
+        if (!win) {
+          alert("Popup blocked by browser. Please use the Download button instead.");
+          return;
+        }
+        if ((item.mimeType || "").startsWith("image/")) {
+          win.document.write(`
+            <html><head><title>${item.title}</title></head>
+            <body style="margin:0;background:#1e293b;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+              <img src="${item.fileData}" style="max-width:96vw;max-height:96vh;border-radius:12px;" />
+            </body></html>
+          `);
+        } else if (item.mimeType === "application/pdf") {
+          win.document.write(`
+            <html><head><title>${item.title}</title></head>
+            <body style="margin:0;height:100vh;">
+              <iframe src="${item.fileData}" style="width:100%;height:100%;border:none;"></iframe>
+            </body></html>
+          `);
+        } else {
+          const a = document.createElement("a");
+          a.href = item.fileData;
+          a.download = item.fileName || item.title;
+          a.click();
+          win.close();
+        }
+      }
+    };
+
+    window.downloadDocument = function(docId) {
+      const item = (state.documents || []).find(d => d.id === docId);
+      if (!item) return;
+
+      if (item.fileData) {
+        const a = document.createElement("a");
+        a.href = item.fileData;
+        a.download = item.fileName || item.title;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else if (item.externalUrl) {
+        window.open(item.externalUrl, "_blank", "noopener");
+      }
+    };
+
+    window.deleteDocument = function(docId) {
+      if (!confirm("Remove this document from the list?")) return;
+      state.documents = (state.documents || []).filter(d => d.id !== docId);
+      saveState();
+      renderDocsList();
+      renderAll();
+    };
+
+    window.renderDocsList = function() {
+      const listEl = document.getElementById("docsFileList");
+      const query = (document.getElementById("docSearchInput").value || "").toLowerCase().trim();
+      const sortMode = document.getElementById("docSortSelect").value || "newest";
+
+      let items = [...(state.documents || [])];
+
+      if (query) {
+        items = items.filter(d =>
+          (d.title || "").toLowerCase().includes(query) ||
+          (d.category || "").toLowerCase().includes(query) ||
+          (d.fileName || "").toLowerCase().includes(query) ||
+          (d.uploadedBy || "").toLowerCase().includes(query)
+        );
+      }
+
+      if (sortMode === "newest") {
+        items.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+      } else if (sortMode === "oldest") {
+        items.sort((a, b) => (a.uploadedAt || 0) - (b.uploadedAt || 0));
+      } else if (sortMode === "name") {
+        items.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+      }
+
+      document.getElementById("docTotalLabel").textContent = `${items.length} file${items.length === 1 ? "" : "s"}`;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-10 text-center bg-pink-50/30 rounded-2xl border border-dashed border-pink-200">
+            <div class="text-3xl mb-1.5">📂</div>
+            <p class="font-extrabold text-slate-700 text-sm">No Documents or Guidelines Found</p>
+            <p class="text-xs text-slate-400 mt-0.5">Upload a PDF/Word file or paste a Google Drive link above to share with all staff.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const isAdmin = currentUser && (currentUser.role || "").toLowerCase() === "admin";
+
+      listEl.innerHTML = items.map(d => {
+        let catBadge = "bg-purple-100 text-purple-700";
+        if (d.category === "Duties Guideline") catBadge = "bg-teal-100 text-teal-800";
+        else if (d.category === "Sport Rules") catBadge = "bg-amber-100 text-amber-800";
+        else if (d.category === "Schedule & Map") catBadge = "bg-sky-100 text-sky-700";
+
+        const canDelete = isAdmin || (currentUser && d.uploadedEmail === currentUser.email);
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-white border border-pink-100 hover:border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-100 to-purple-100 text-purple-700 flex items-center justify-center text-lg shrink-0 font-bold">
+                ${d.externalUrl && !d.fileData ? "🔗" : "📄"}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${catBadge}">${d.category || "Document"}</span>
+                  <span class="text-[11px] font-semibold text-slate-400">🕒 ${d.uploadedDateText || "Recent"}</span>
+                </div>
+                <h5 class="font-extrabold text-slate-800 text-sm mt-1 truncate">${d.title}</h5>
+                <p class="text-[11px] text-slate-500 mt-0.5 truncate">
+                  File: <b>${d.fileName}</b> ${d.fileSize ? `(${formatFileSize(d.fileSize)})` : ""} • Uploaded by <b>${d.uploadedBy || "Staff"}</b>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button type="button" onclick="previewDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-[11px] transition">
+                👁 View / Read
+              </button>
+              <button type="button" onclick="downloadDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-extrabold text-[11px] transition">
+                ⬇ Download
+              </button>
+              ${canDelete ? `
+                <button type="button" onclick="deleteDocument('${d.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px] transition" title="Delete">
+                  ✕
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
 
     window.editLiveNotice = function() {
       if (!currentUser) return;
@@ -904,8 +1250,12 @@
           if (remote.matches) state.matches = remote.matches;
           if (remote.registrations) state.registrations = remote.registrations;
           if (remote.staffDirectory) state.staff = remote.staffDirectory;
+          if (Array.isArray(remote.documents)) state.documents = remote.documents;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
+          if (!document.getElementById("docsModal").classList.contains("hidden")) {
+            renderDocsList();
+          }
         }
       });
     }
