@@ -11,7 +11,7 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f4f6fb; color: #1e293b; }
     .soft-card { background: #ffffff; border-radius: 20px; box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05); border: 1px solid rgba(226, 232, 240, 0.8); }
     .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
-    .marquee-text { display: inline-block; padding-left: 100%; animation: marqueeAnim 28s linear infinite; }
+    .marquee-text { display: inline-block; padding-left: 100%; animation: marqueeAnim 26s linear infinite; }
     .marquee-wrap:hover .marquee-text { animation-play-state: paused; }
     @keyframes marqueeAnim { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
   </style>
@@ -19,11 +19,14 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Navigation Bar -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png" onerror="this.src='IPS logo.png'" alt="IPS Logo" class="w-10 h-10 rounded-full object-contain border border-slate-200 bg-white p-0.5 shadow-sm" />
+        <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+             onerror="this.onerror=null; this.src='IPS logo.png';"
+             alt="IPS Logo"
+             class="w-10 h-10 rounded-full object-contain border border-slate-200 bg-white p-0.5 shadow-sm" />
         <div>
           <span class="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight block leading-tight">IPS Sport Day Krungthonburi</span>
           <span class="text-[11px] text-slate-500 font-medium hidden sm:block">Official House Standings & Live Tournament Portal</span>
@@ -37,19 +40,17 @@
         <a href="medals.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/70">Medals</a>
       </nav>
 
-      <!-- Right Controls -->
+      <!-- Right Controls: Staff Sheet (Hidden until login) + Sign In Button -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Staff Sheet Button: Hidden unless signed in -->
         <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           <span>Staff Sheet</span>
         </button>
 
-        <!-- Auth Status / Sign In Button -->
         <div id="authArea">
-          <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">
-            <span>G</span>
-            <span>Sign in</span>
+          <button onclick="handleSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+            <span class="w-4 h-4 rounded-full bg-white text-indigo-700 flex items-center justify-center font-black text-[10px]">G</span>
+            <span>Sign In (@ips.ac.th)</span>
           </button>
         </div>
       </div>
@@ -66,46 +67,47 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Live Notice Marquee Banner -->
-    <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 rounded-2xl p-2.5 text-white shadow-md flex items-center gap-3">
-      <span class="px-2.5 py-1 rounded-lg bg-white/20 text-[11px] font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+    <!-- Live Notice Marquee Banner (Large when Public / Compact when Logged In) -->
+    <div id="liveNoticeBar" class="bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 rounded-2xl p-4 sm:p-5 text-white shadow-lg flex items-center gap-3.5 transition-all">
+      <span id="liveNoticeBadge" class="px-3 py-1.5 rounded-xl bg-white/20 text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span>
         Live Notice
       </span>
-      <div class="marquee-wrap flex-1 text-xs sm:text-sm font-semibold">
+      <div id="liveNoticeWrap" class="marquee-wrap flex-1 text-lg sm:text-2xl font-extrabold tracking-tight">
         <div id="liveNoticeText" class="marquee-text">
           Welcome to IPS Sport Day Krungthonburi! Follow live house standings for Vasco Da Gama (Red), Marco Polo (Blue), Christopher Columbus (Green), and Amerigo Vespucci (Yellow).
         </div>
       </div>
-      <button id="btnEditNotice" onclick="editLiveNotice()" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold transition">
-        Edit
+      <button id="btnEditNotice" onclick="editLiveNotice()" class="hidden shrink-0 px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold transition">
+        Edit Notice
       </button>
     </div>
 
-    <!-- Access Mode & Portal Banner -->
-    <div class="soft-card p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <!-- Access Mode & Login Portal Banner -->
+    <div class="soft-card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+        <div id="modeIconWrap" class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="font-extrabold text-slate-900 text-sm sm:text-base">Access Mode & Portal View</h2>
+            <h2 class="font-extrabold text-slate-900 text-sm sm:text-base">Portal Access & Login</h2>
             <span id="modeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Parent / Public Live Mode</span>
           </div>
-          <p id="modeDesc" class="text-xs text-slate-500 mt-0.5">Public visitors can view today's matches, live results, and house medal standings. Staff & students must sign in with @ips.ac.th to access internal modules.</p>
+          <p id="modeDesc" class="text-xs text-slate-500 mt-0.5">Public visitors can view today's schedule, live results, and house standings. Teachers & students sign in with @ips.ac.th to unlock management menus.</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5 w-full sm:w-auto flex-wrap">
+      <div class="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
         <a href="results.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold transition">
           Live Results
         </a>
         <a href="medals.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
           Medal Summary
         </a>
-        <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm transition">
-          @ips.ac.th Sign In
+        <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm transition">
+          <span class="w-4 h-4 rounded-full bg-white text-slate-900 flex items-center justify-center font-black text-[10px]">G</span>
+          <span>Staff / Student Sign In</span>
         </button>
       </div>
     </div>
@@ -150,12 +152,12 @@
             <span class="text-[11px] font-bold text-rose-600 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
           <h4 class="font-extrabold text-slate-900 text-sm">Medal Ceremony</h4>
-          <p class="text-xs text-slate-500 mt-1">Track Green (Awarded) vs Red (Pending) medal presentation.</p>
+          <p class="text-xs text-slate-500 mt-1">Check registered athlete names & tick individual medal pickup.</p>
         </a>
       </div>
     </section>
 
-    <!-- NEW: Today's Competition & Live Match Schedule -->
+    <!-- Today's Competition & Live Match Schedule -->
     <section class="soft-card p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -164,7 +166,7 @@
             <h3 class="font-extrabold text-slate-900 text-base">Today's Matches & Live Schedule</h3>
             <span id="todayDateBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold"></span>
           </div>
-          <p id="todayMatchSub" class="text-xs text-slate-500 mt-0.5">Live fixture list, venues, and real-time match scores for today</p>
+          <p class="text-xs text-slate-500 mt-0.5">Live fixture list, venues, and real-time match scores</p>
         </div>
 
         <div class="flex items-center gap-2">
@@ -277,17 +279,17 @@
 
   <!-- Firebase SDKs -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyD-sportday-ips1-placeholder",
+      apiKey: "AIzaSyCfCRYcNj5kXG8Xfwyq6eU6TPIQBnRYkVM",
       authDomain: "sportday-ips1.firebaseapp.com",
       projectId: "sportday-ips1",
-      storageBucket: "sportday-ips1.appspot.com",
-      messagingSenderId: "102938475610",
-      appId: "1:102938475610:web:ips1sportday"
+      storageBucket: "sportday-ips1.firebasestorage.app",
+      messagingSenderId: "846806009232",
+      appId: "1:846806009232:web:54c269b1609e231bb19f15"
     };
 
     const SHEET_ID = "1jCi_4xsaysWc_v7aVP2CDCNtVYiRNyk8r8WBAWyQsKY";
@@ -306,12 +308,12 @@
       app = initializeApp(firebaseConfig);
       auth = getAuth(app);
       db = getFirestore(app);
-    } catch (e) { console.warn("Firebase init fallback:", e); }
+    } catch (e) { console.warn("Firebase init warning:", e); }
 
     let state = loadState();
     let currentUser = null;
     try {
-      currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null") || state.currentUser || null;
     } catch (e) { currentUser = null; }
 
     let chartInstance = null;
@@ -341,9 +343,16 @@
     }
 
     function saveState() {
+      state.currentUser = currentUser;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       if (db && currentUser) {
-        setDoc(doc(db, "sportday", "main_state"), state, { merge: true }).catch(() => {});
+        setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), {
+          notice: state.notice,
+          sports: state.sports,
+          matches: state.matches,
+          registrations: state.registrations,
+          staffDirectory: state.staff
+        }, { merge: true }).catch(() => {});
       }
     }
 
@@ -389,11 +398,12 @@
           if (!email || !email.includes("@")) return;
           if (activeRaw === "FALSE") return;
 
-          staffList.push({ email, fullName, department, role, duty });
+          staffList.push({ email, fullName, name: fullName, department, role, systemRole: role, duty });
         });
 
         if (staffList.length > 0) {
           state.staff = staffList;
+          state.staffDirectory = staffList;
           saveState();
           renderStaffTable();
           if (notify) alert(`Synced ${staffList.length} active staff members from Google Sheet.`);
@@ -407,7 +417,7 @@
     window.handleSignIn = async function() {
       await syncGoogleSheetStaff(false);
       if (!auth) {
-        alert("Authentication service is initializing. Please try again.");
+        alert("Authentication service is initializing. Please refresh and try again.");
         return;
       }
       try {
@@ -422,20 +432,23 @@
     };
 
     function verifyAndSetUser(email, displayName) {
-      const matchedStaff = (state.staff || []).find(s => s.email === email);
+      const list = state.staff || state.staffDirectory || [];
+      const matchedStaff = list.find(s => (s.email || "").toLowerCase() === email);
       const isStudentFormat = /^[a-z0-9._-]+\.[a-z]{3}@ips\.ac\.th$/i.test(email);
 
       if (matchedStaff) {
         currentUser = {
           email,
-          name: matchedStaff.fullName || displayName,
-          role: matchedStaff.role || "teacher",
+          name: matchedStaff.fullName || matchedStaff.name || displayName,
+          department: matchedStaff.department || "",
+          role: (matchedStaff.role || matchedStaff.systemRole || "teacher").toLowerCase(),
           duty: matchedStaff.duty || ""
         };
       } else if (isStudentFormat) {
         currentUser = {
           email,
           name: displayName,
+          department: "Student",
           role: "student",
           duty: "Athlete"
         };
@@ -443,12 +456,14 @@
         if (auth) signOut(auth).catch(() => {});
         currentUser = null;
         localStorage.removeItem(USER_KEY);
+        saveState();
         renderAll();
         alert(`Access Denied: "${email}" was not found in the IPS Staff Directory Google Sheet and does not match the student email format (firstname.sur@ips.ac.th).`);
         return;
       }
 
       localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      saveState();
       renderAll();
     }
 
@@ -456,6 +471,7 @@
       if (auth) await signOut(auth).catch(() => {});
       currentUser = null;
       localStorage.removeItem(USER_KEY);
+      saveState();
       renderAll();
     };
 
@@ -515,7 +531,7 @@
 
       if (matchFilterMode === "today" && todayMatches.length === 0 && allMatches.length > 0) {
         displayList = allMatches.slice(0, 6);
-        fallbackNotice = `<div class="col-span-full px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">No matches dated exactly <b>${todayISO}</b>. Showing scheduled tournament fixtures instead:</div>`;
+        fallbackNotice = `<div class="col-span-full px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">No matches dated exactly <b>${todayISO}</b>. Showing scheduled tournament fixtures:</div>`;
       }
 
       const grid = document.getElementById("todayMatchesGrid");
@@ -532,7 +548,7 @@
       grid.innerHTML = fallbackNotice + displayList.map(m => {
         const sport = (state.sports || []).find(s => s.id === m.sportId) || {};
         const sportTitle = m.sportName || sport.name || "Sport Match";
-        const division = sport.yearGroup || sport.division || "";
+        const division = sport.yearKeyStage || sport.yearGroup || sport.division || "";
         const h1 = getHouseObj(m.teamA || m.houseA);
         const h2 = getHouseObj(m.teamB || m.houseB);
         const s1 = m.scoreA ?? "-";
@@ -584,7 +600,6 @@
       }).join("");
     }
 
-    // Calculate House Medals & Points
     function computeHouseStats() {
       const stats = {};
       HOUSES.forEach(h => {
@@ -614,7 +629,17 @@
       const btnBannerSignIn = document.getElementById("btnBannerSignIn");
       const authArea = document.getElementById("authArea");
 
+      // Live Notice Sizing: Big Marquee when Public, Compact when Signed In
+      const liveNoticeBar = document.getElementById("liveNoticeBar");
+      const liveNoticeBadge = document.getElementById("liveNoticeBadge");
+      const liveNoticeWrap = document.getElementById("liveNoticeWrap");
+
       if (currentUser) {
+        // Compact Notice Bar for Dashboard Workflow
+        liveNoticeBar.className = "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 rounded-2xl p-2.5 text-white shadow-md flex items-center gap-3 transition-all";
+        liveNoticeBadge.className = "px-2.5 py-1 rounded-lg bg-white/20 text-[11px] font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-1.5";
+        liveNoticeWrap.className = "marquee-wrap flex-1 text-xs sm:text-sm font-semibold";
+
         btnStaffSheet.classList.remove("hidden");
         btnStaffSheet.classList.add("flex");
         staffModulesSection.classList.remove("hidden");
@@ -639,6 +664,11 @@
           </div>
         `;
       } else {
+        // Large Prominent Notice Marquee for Public / Stadium Screen
+        liveNoticeBar.className = "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 rounded-2xl p-4 sm:p-5 text-white shadow-lg flex items-center gap-3.5 transition-all";
+        liveNoticeBadge.className = "px-3 py-1.5 rounded-xl bg-white/20 text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2";
+        liveNoticeWrap.className = "marquee-wrap flex-1 text-lg sm:text-2xl font-extrabold tracking-tight";
+
         btnStaffSheet.classList.add("hidden");
         btnStaffSheet.classList.remove("flex");
         staffModulesSection.classList.add("hidden");
@@ -647,12 +677,12 @@
 
         document.getElementById("modeBadge").textContent = "Parent / Public Live Mode";
         document.getElementById("modeBadge").className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800";
-        document.getElementById("modeDesc").textContent = "Public visitors can view today's matches, live results, and house medal standings. Staff & students must sign in with @ips.ac.th to access internal modules.";
+        document.getElementById("modeDesc").textContent = "Public visitors can view today's schedule, live results, and house standings. Teachers & students sign in with @ips.ac.th to unlock management menus.";
 
         authArea.innerHTML = `
-          <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">
-            <span>G</span>
-            <span>Sign in</span>
+          <button onclick="handleSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+            <span class="w-4 h-4 rounded-full bg-white text-indigo-700 flex items-center justify-center font-black text-[10px]">G</span>
+            <span>Sign In (@ips.ac.th)</span>
           </button>
         `;
       }
@@ -754,7 +784,7 @@
       }
       tbody.innerHTML = staff.map(s => `
         <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-3 font-bold text-slate-900">${s.fullName || "-"}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-900">${s.fullName || s.name || "-"}</td>
           <td class="py-2.5 px-3 text-slate-600">${s.email}</td>
           <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold uppercase text-[10px]">${s.role}</span></td>
           <td class="py-2.5 px-3 font-semibold text-emerald-700">${s.duty || "—"}</td>
@@ -772,14 +802,18 @@
       }
     };
 
-    // Render immediately on load, then sync Firebase & Google Sheet
     renderAll();
     syncGoogleSheetStaff(false);
 
     if (db) {
-      onSnapshot(doc(db, "sportday", "main_state"), (snap) => {
+      onSnapshot(doc(db, "sportday_public", "ips_krungthonburi_state"), (snap) => {
         if (snap.exists()) {
-          state = { ...state, ...snap.data() };
+          const remote = snap.data();
+          if (remote.notice) state.notice = remote.notice;
+          if (remote.sports) state.sports = remote.sports;
+          if (remote.matches) state.matches = remote.matches;
+          if (remote.registrations) state.registrations = remote.registrations;
+          if (remote.staffDirectory) state.staff = remote.staffDirectory;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
         }
