@@ -48,6 +48,7 @@
         <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm">Dashboard</a>
         <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Results</a>
         <a href="medals.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Medals</a>
+        <a href="mvp.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">MVP</a>
       </nav>
 
       <!-- Right Controls: Staff Sheet (Hidden until login) + Pastel Sign In Button -->
@@ -71,6 +72,7 @@
       <a href="index.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white">Dashboard</a>
       <a href="results.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Results</a>
       <a href="medals.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Medals</a>
+      <a href="mvp.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">MVP</a>
     </div>
   </header>
 
@@ -85,7 +87,7 @@
       </span>
       <div id="liveNoticeWrap" class="marquee-wrap flex-1 text-lg sm:text-2xl font-extrabold tracking-tight">
         <div id="liveNoticeText" class="marquee-text">
-          Welcome to IPS Sport Day Krungthonburi! Follow live house standings for Vasco Da Gama (Red), Marco Polo (Blue), Christopher Columbus (Green), and Amerigo Vespucci (Yellow).
+          Welcome to IPS Sport Day Krungthonburi! Follow live house standings, tournament results, and MVP rankings.
         </div>
       </div>
       <button id="btnEditNotice" onclick="editLiveNotice()" class="hidden shrink-0 px-3 py-1.5 rounded-lg bg-white/25 hover:bg-white/35 text-xs font-bold transition">
@@ -104,7 +106,7 @@
             <h2 class="font-extrabold text-slate-800 text-sm sm:text-base">Portal Access & Login</h2>
             <span id="modeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">Parent / Public Live Mode</span>
           </div>
-          <p id="modeDesc" class="text-xs text-slate-500 mt-0.5">Public visitors can view today's schedule, live results, and house standings. Teachers & students sign in with @ips.ac.th to unlock management menus.</p>
+          <p id="modeDesc" class="text-xs text-slate-500 mt-0.5">Public visitors can view today's schedule, live results, house standings, and MVP rankings. Teachers & students sign in with @ips.ac.th to unlock management menus.</p>
         </div>
       </div>
 
@@ -114,6 +116,9 @@
         </a>
         <a href="medals.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
           Medal Summary
+        </a>
+        <a href="mvp.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-pink-100 hover:bg-pink-200/80 text-pink-700 border border-pink-200 text-xs font-extrabold transition">
+          👑 MVP Leaderboard
         </a>
         <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
           <span class="w-4 h-4 rounded-full bg-white text-pink-500 flex items-center justify-center font-black text-[10px]">G</span>
@@ -128,14 +133,14 @@
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Internal Tournament Modules (@ips.ac.th Authorized)</h3>
         <span id="staffRoleTag" class="text-xs font-bold text-pink-600"></span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <a href="sports.html" class="soft-card p-4 hover:border-purple-300 transition group">
           <div class="flex items-center justify-between mb-2">
             <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold">1</span>
             <span class="text-[11px] font-bold text-purple-500 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
-          <h4 class="font-extrabold text-slate-800 text-sm">Sport List & Referees</h4>
-          <p class="text-xs text-slate-500 mt-1">Configure sports, divisions, quotas & assign staff duties.</p>
+          <h4 class="font-extrabold text-slate-800 text-sm">Sport List & Houses</h4>
+          <p class="text-xs text-slate-500 mt-1">Configure sports, icons, house colors & referees.</p>
         </a>
 
         <a href="register.html" class="soft-card p-4 hover:border-teal-300 transition group">
@@ -144,7 +149,7 @@
             <span class="text-[11px] font-bold text-teal-600 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
           <h4 class="font-extrabold text-slate-800 text-sm">Athlete Registration</h4>
-          <p class="text-xs text-slate-500 mt-1">Register @ips.ac.th students into main & reserve house squads.</p>
+          <p class="text-xs text-slate-500 mt-1">Register @ips.ac.th students into house squads.</p>
         </a>
 
         <a href="schedule.html" class="soft-card p-4 hover:border-amber-300 transition group">
@@ -153,7 +158,7 @@
             <span class="text-[11px] font-bold text-amber-600 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
           <h4 class="font-extrabold text-slate-800 text-sm">Schedule & Brackets</h4>
-          <p class="text-xs text-slate-500 mt-1">Random draw matchups, knockout trees & court timetables.</p>
+          <p class="text-xs text-slate-500 mt-1">Draw matchups, brackets & court timetables.</p>
         </a>
 
         <a href="awards.html" class="soft-card p-4 hover:border-pink-300 transition group">
@@ -162,7 +167,16 @@
             <span class="text-[11px] font-bold text-pink-600 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
           <h4 class="font-extrabold text-slate-800 text-sm">Medal Ceremony</h4>
-          <p class="text-xs text-slate-500 mt-1">Check registered athlete names & tick individual medal pickup.</p>
+          <p class="text-xs text-slate-500 mt-1">Check athlete names & tick medal pickup.</p>
+        </a>
+
+        <a href="mvp.html" class="soft-card p-4 hover:border-rose-300 transition group">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">👑</span>
+            <span class="text-[11px] font-bold text-rose-600 group-hover:translate-x-0.5 transition">Open →</span>
+          </div>
+          <h4 class="font-extrabold text-slate-800 text-sm">MVP Leaderboard</h4>
+          <p class="text-xs text-slate-500 mt-1">Overall, Year Group, House & Multi-Sport MVPs.</p>
         </a>
       </div>
     </section>
@@ -195,7 +209,7 @@
       </div>
     </section>
 
-    <!-- 4 Official IPS House Cards -->
+    <!-- Dynamic IPS House Cards (Supports 4, 5, 6+ Houses) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="houseCardsGrid">
       <!-- Rendered by JS -->
     </section>
@@ -305,13 +319,13 @@
     const SHEET_ID = "1jCi_4xsaysWc_v7aVP2CDCNtVYiRNyk8r8WBAWyQsKY";
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
-    const DEFAULT_NOTICE = "Welcome to IPS Sport Day Krungthonburi! Follow live house standings for Vasco Da Gama (Red), Marco Polo (Blue), Christopher Columbus (Green), and Amerigo Vespucci (Yellow).";
+    const DEFAULT_NOTICE = "Welcome to IPS Sport Day Krungthonburi! Follow live house standings, tournament results, and MVP rankings.";
 
-    const HOUSES = [
-      { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185", dot: "bg-rose-400", bg: "bg-rose-50/80", border: "border-rose-200", text: "text-rose-700", badge: "bg-rose-400 text-white" },
-      { id: "BLUE", name: "MARCO POLO", colorName: "BLUE", hex: "#60a5fa", dot: "bg-sky-400", bg: "bg-sky-50/80", border: "border-sky-200", text: "text-sky-700", badge: "bg-sky-400 text-white" },
-      { id: "GREEN", name: "CHRISTOPHER COLUMBUS", colorName: "GREEN", hex: "#34d399", dot: "bg-emerald-400", bg: "bg-emerald-50/80", border: "border-emerald-200", text: "text-emerald-700", badge: "bg-emerald-400 text-white" },
-      { id: "YELLOW", name: "AMERIGO VESPUCCI", colorName: "YELLOW", hex: "#fbbf24", dot: "bg-amber-400", bg: "bg-amber-50/80", border: "border-amber-200", text: "text-amber-700", badge: "bg-amber-300 text-amber-950" }
+    const DEFAULT_HOUSES = [
+      { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185" },
+      { id: "BLUE", name: "MARCO POLO", colorName: "BLUE", hex: "#60a5fa" },
+      { id: "GREEN", name: "CHRISTOPHER COLUMBUS", colorName: "GREEN", hex: "#34d399" },
+      { id: "YELLOW", name: "AMERIGO VESPUCCI", colorName: "YELLOW", hex: "#fbbf24" }
     ];
 
     let app, auth, db;
@@ -320,6 +334,31 @@
       auth = getAuth(app);
       db = getFirestore(app);
     } catch (e) { console.warn("Firebase init warning:", e); }
+
+    function normalizeHouse(h, idx = 0) {
+      if (!h) return null;
+      const rawId = (h.id || "").toString().toUpperCase();
+      const rawName = (h.name || h.explorer || "").toString().toUpperCase();
+      let colorName = (h.colorName || h.code || "").toString().toUpperCase().trim();
+      let hex = h.hex || h.color || "";
+
+      if (!colorName || colorName === "UNDEFINED") {
+        if (rawId.includes("RED") || rawName.includes("VASCO")) { colorName = "RED"; hex = hex || "#fb7185"; }
+        else if (rawId.includes("BLUE") || rawName.includes("MARCO")) { colorName = "BLUE"; hex = hex || "#60a5fa"; }
+        else if (rawId.includes("GREEN") || rawName.includes("COLUMBUS")) { colorName = "GREEN"; hex = hex || "#34d399"; }
+        else if (rawId.includes("YELLOW") || rawName.includes("VESPUCCI")) { colorName = "YELLOW"; hex = hex || "#fbbf24"; }
+        else { colorName = `TEAM ${idx + 1}`; }
+      }
+      if (!hex) hex = "#c084fc";
+      const name = rawName && rawName !== "UNDEFINED" ? rawName : colorName;
+      const id = h.id && h.id !== "undefined" ? h.id : colorName;
+      return { id, colorName, name, hex };
+    }
+
+    function normalizeHouseList(list) {
+      if (!Array.isArray(list) || list.length === 0) return [...DEFAULT_HOUSES];
+      return list.map((h, i) => normalizeHouse(h, i)).filter(Boolean);
+    }
 
     let state = loadState();
     let currentUser = null;
@@ -336,7 +375,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (!parsed.notice || typeof parsed.notice !== "string") parsed.notice = DEFAULT_NOTICE;
-          if (!parsed.houses) parsed.houses = HOUSES;
+          parsed.houses = normalizeHouseList(parsed.houses);
           if (!Array.isArray(parsed.sports)) parsed.sports = [];
           if (!Array.isArray(parsed.matches)) parsed.matches = [];
           if (!Array.isArray(parsed.staff)) parsed.staff = [];
@@ -346,7 +385,7 @@
       } catch (e) {}
       return {
         notice: DEFAULT_NOTICE,
-        houses: HOUSES,
+        houses: [...DEFAULT_HOUSES],
         staff: [],
         sports: [],
         registrations: [],
@@ -355,7 +394,19 @@
       };
     }
 
-    // Recursively strip undefined values so Firestore never throws invalid data error
+    function getHouses() {
+      state.houses = normalizeHouseList(state.houses);
+      return state.houses;
+    }
+
+    function isSameHouse(idA, houseObj) {
+      if (!idA || !houseObj) return false;
+      const a = idA.toString().toUpperCase().replace(/^H-/, "");
+      const bId = houseObj.id.toString().toUpperCase().replace(/^H-/, "");
+      const bCol = houseObj.colorName.toString().toUpperCase();
+      return a === bId || a === bCol;
+    }
+
     function sanitizeForFirestore(val) {
       if (val === undefined) return null;
       if (Array.isArray(val)) return val.map(sanitizeForFirestore);
@@ -371,12 +422,14 @@
 
     function saveState() {
       if (!state.notice) state.notice = DEFAULT_NOTICE;
+      state.houses = getHouses();
       state.currentUser = currentUser;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
       if (db && currentUser) {
         const payload = sanitizeForFirestore({
           notice: state.notice || DEFAULT_NOTICE,
+          houses: state.houses,
           sports: state.sports || [],
           matches: state.matches || [],
           registrations: state.registrations || [],
@@ -388,9 +441,10 @@
     }
 
     function getHouseObj(houseId) {
-      if (!houseId) return { id: "TBD", name: "To Be Determined", colorName: "TBD", dot: "bg-slate-300", text: "text-slate-500" };
+      if (!houseId) return { id: "TBD", name: "To Be Determined", colorName: "TBD", hex: "#cbd5e1" };
+      const houses = getHouses();
       const key = houseId.toString().toUpperCase().trim();
-      return HOUSES.find(h => h.id === key || h.colorName === key || h.name.toUpperCase() === key) || { id: key, name: key, colorName: key, dot: "bg-slate-400", text: "text-slate-700" };
+      return houses.find(h => isSameHouse(key, h) || h.name.toUpperCase() === key) || { id: key, name: key, colorName: key, hex: "#c084fc" };
     }
 
     function getTodayISO() {
@@ -508,7 +562,8 @@
       const publicMenus = [
         { label: "Dashboard", href: "index.html", active: true },
         { label: "Results", href: "results.html", active: false },
-        { label: "Medals", href: "medals.html", active: false }
+        { label: "Medals", href: "medals.html", active: false },
+        { label: "MVP", href: "mvp.html", active: false }
       ];
 
       const fullMenus = [
@@ -518,6 +573,7 @@
         { label: "Schedule & Bracket", href: "schedule.html", active: false },
         { label: "Results", href: "results.html", active: false },
         { label: "Medals", href: "medals.html", active: false },
+        { label: "MVP", href: "mvp.html", active: false },
         { label: "Medal Ceremony", href: "awards.html", active: false }
       ];
 
@@ -605,14 +661,14 @@
             <div class="bg-white rounded-xl p-3 border border-pink-100/80 space-y-2">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full ${h1.dot} shrink-0"></span>
+                  <span class="w-3 h-3 rounded-full shrink-0 border border-slate-200" style="background-color: ${h1.hex}"></span>
                   <span class="text-xs font-extrabold text-slate-800">${h1.colorName} <span class="font-semibold text-slate-400">(${h1.name})</span></span>
                 </div>
                 <span class="text-sm font-extrabold text-slate-800">${s1}</span>
               </div>
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full ${h2.dot} shrink-0"></span>
+                  <span class="w-3 h-3 rounded-full shrink-0 border border-slate-200" style="background-color: ${h2.hex}"></span>
                   <span class="text-xs font-extrabold text-slate-800">${h2.colorName} <span class="font-semibold text-slate-400">(${h2.name})</span></span>
                 </div>
                 <span class="text-sm font-extrabold text-slate-800">${s2}</span>
@@ -629,23 +685,21 @@
     }
 
     function computeHouseStats() {
-      const stats = {};
-      HOUSES.forEach(h => {
-        stats[h.id] = { ...h, gold: 0, silver: 0, bronze: 0, points: 0 };
-      });
+      const houses = getHouses();
+      const stats = houses.map(h => ({ ...h, gold: 0, silver: 0, bronze: 0, points: 0 }));
 
       (state.sports || []).forEach(sp => {
         if (sp.standings) {
-          const g = (sp.standings.gold || "").toUpperCase();
-          const s = (sp.standings.silver || "").toUpperCase();
-          const b = (sp.standings.bronze || "").toUpperCase();
-          if (stats[g]) { stats[g].gold += 1; stats[g].points += 3; }
-          if (stats[s]) { stats[s].silver += 1; stats[s].points += 2; }
-          if (stats[b]) { stats[b].bronze += 1; stats[b].points += 1; }
+          const gObj = stats.find(h => isSameHouse(sp.standings.gold, h));
+          const sObj = stats.find(h => isSameHouse(sp.standings.silver, h));
+          const bObj = stats.find(h => isSameHouse(sp.standings.bronze, h));
+          if (gObj) { gObj.gold += 1; gObj.points += 3; }
+          if (sObj) { sObj.silver += 1; sObj.points += 2; }
+          if (bObj) { bObj.bronze += 1; bObj.points += 1; }
         }
       });
 
-      return Object.values(stats).sort((a, b) => b.points - a.points || b.gold - a.gold || b.silver - a.silver);
+      return stats.sort((a, b) => b.points - a.points || b.gold - a.gold || b.silver - a.silver);
     }
 
     function renderAll() {
@@ -673,7 +727,7 @@
 
         document.getElementById("modeBadge").textContent = `Signed In: ${currentUser.role.toUpperCase()}`;
         document.getElementById("modeBadge").className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800";
-        document.getElementById("modeDesc").textContent = `Welcome, ${currentUser.name} (${currentUser.email}). All 7 tournament modules and the Staff Directory are unlocked.`;
+        document.getElementById("modeDesc").textContent = `Welcome, ${currentUser.name} (${currentUser.email}). All tournament modules, MVP analytics, and the Staff Directory are unlocked.`;
         document.getElementById("staffRoleTag").textContent = `Role: ${currentUser.role.toUpperCase()}${currentUser.duty ? " • Duty: " + currentUser.duty : ""}`;
 
         const canEditNotice = ["admin", "pe_teacher"].includes(currentUser.role) || /notice|announcer/i.test(currentUser.duty || "");
@@ -702,7 +756,7 @@
 
         document.getElementById("modeBadge").textContent = "Parent / Public Live Mode";
         document.getElementById("modeBadge").className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800";
-        document.getElementById("modeDesc").textContent = "Public visitors can view today's schedule, live results, and house standings. Teachers & students sign in with @ips.ac.th to unlock management menus.";
+        document.getElementById("modeDesc").textContent = "Public visitors can view today's schedule, live results, house standings, and MVP rankings. Teachers & students sign in with @ips.ac.th to unlock management menus.";
 
         authArea.innerHTML = `
           <button onclick="handleSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
@@ -720,10 +774,13 @@
       document.getElementById("houseCardsGrid").innerHTML = rankedHouses.map((h, i) => `
         <div class="soft-card p-4 border-t-4" style="border-top-color: ${h.hex}">
           <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${h.badge}">${h.colorName} HOUSE</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pink-50 border border-pink-100 text-slate-800">
+              <span class="w-2.5 h-2.5 rounded-full border border-slate-200" style="background-color: ${h.hex}"></span>
+              <span>${h.colorName} HOUSE</span>
+            </span>
             <span class="text-xs font-extrabold text-slate-400">Rank #${i + 1}</span>
           </div>
-          <h4 class="font-extrabold text-slate-800 text-sm mt-2.5">${h.name}</h4>
+          <h4 class="font-extrabold text-slate-800 text-sm mt-2.5 truncate">${h.name}</h4>
           <div class="mt-3 pt-3 border-t border-pink-100/70 flex items-center justify-between text-xs">
             <div class="flex items-center gap-2 font-bold">
               <span>🥇 ${h.gold}</span>
@@ -749,15 +806,18 @@
       document.getElementById("kpiMatchesDone").textContent = `${doneMatches} / ${allMatches.length}`;
 
       document.getElementById("leaderboardList").innerHTML = rankedHouses.map((h, i) => `
-        <div class="p-3 rounded-2xl ${h.bg} border ${h.border} flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <span class="w-7 h-7 rounded-xl bg-white font-extrabold text-xs flex items-center justify-center shadow-sm text-slate-700">#${i + 1}</span>
-            <div>
-              <p class="font-extrabold text-xs text-slate-800">${h.colorName} — ${h.name}</p>
+        <div class="p-3 rounded-2xl bg-pink-50/50 border border-pink-100 flex items-center justify-between">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-white font-extrabold text-xs flex items-center justify-center shadow-sm text-slate-700 shrink-0">#${i + 1}</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-slate-200" style="background-color: ${h.hex}"></span>
+                <p class="font-extrabold text-xs text-slate-800 truncate">${h.colorName} — ${h.name}</p>
+              </div>
               <p class="text-[11px] font-semibold text-slate-600 mt-0.5">🥇 ${h.gold}  •  🥈 ${h.silver}  •  🥉 ${h.bronze}</p>
             </div>
           </div>
-          <span class="font-extrabold text-sm ${h.text}">${h.points} pts</span>
+          <span class="font-extrabold text-sm text-purple-600 shrink-0 ml-2">${h.points} pts</span>
         </div>
       `).join("");
 
@@ -769,7 +829,7 @@
       if (!ctx || typeof Chart === "undefined") return;
       if (chartInstance) chartInstance.destroy();
 
-      const ordered = HOUSES.map(base => rankedHouses.find(r => r.id === base.id));
+      const ordered = getHouses().map(base => rankedHouses.find(r => r.id === base.id) || { ...base, gold: 0, silver: 0, bronze: 0, points: 0 });
       chartInstance = new Chart(ctx, {
         type: "bar",
         data: {
@@ -835,6 +895,7 @@
         if (snap.exists()) {
           const remote = snap.data();
           if (remote.notice) state.notice = remote.notice;
+          if (Array.isArray(remote.houses) && remote.houses.length > 0) state.houses = normalizeHouseList(remote.houses);
           if (remote.sports) state.sports = remote.sports;
           if (remote.matches) state.matches = remote.matches;
           if (remote.registrations) state.registrations = remote.registrations;
