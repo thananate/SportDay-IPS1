@@ -305,6 +305,7 @@
     const SHEET_ID = "1jCi_4xsaysWc_v7aVP2CDCNtVYiRNyk8r8WBAWyQsKY";
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
+    const DEFAULT_NOTICE = "Welcome to IPS Sport Day Krungthonburi! Follow live house standings for Vasco Da Gama (Red), Marco Polo (Blue), Christopher Columbus (Green), and Amerigo Vespucci (Yellow).";
 
     const HOUSES = [
       { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185", dot: "bg-rose-400", bg: "bg-rose-50/80", border: "border-rose-200", text: "text-rose-700", badge: "bg-rose-400 text-white" },
@@ -334,15 +335,17 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          if (!parsed.notice || typeof parsed.notice !== "string") parsed.notice = DEFAULT_NOTICE;
           if (!parsed.houses) parsed.houses = HOUSES;
           if (!Array.isArray(parsed.sports)) parsed.sports = [];
           if (!Array.isArray(parsed.matches)) parsed.matches = [];
           if (!Array.isArray(parsed.staff)) parsed.staff = [];
+          if (!Array.isArray(parsed.registrations)) parsed.registrations = [];
           return parsed;
         }
       } catch (e) {}
       return {
-        notice: "Welcome to IPS Sport Day Krungthonburi! Follow live house standings for Vasco Da Gama (Red), Marco Polo (Blue), Christopher Columbus (Green), and Amerigo Vespucci (Yellow).",
+        notice: DEFAULT_NOTICE,
         houses: HOUSES,
         staff: [],
         sports: [],
@@ -352,17 +355,35 @@
       };
     }
 
+    // Recursively strip undefined values so Firestore never throws invalid data error
+    function sanitizeForFirestore(val) {
+      if (val === undefined) return null;
+      if (Array.isArray(val)) return val.map(sanitizeForFirestore);
+      if (val && typeof val === "object") {
+        const out = {};
+        Object.keys(val).forEach(k => {
+          out[k] = sanitizeForFirestore(val[k]);
+        });
+        return out;
+      }
+      return val;
+    }
+
     function saveState() {
+      if (!state.notice) state.notice = DEFAULT_NOTICE;
       state.currentUser = currentUser;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
       if (db && currentUser) {
-        setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), {
-          notice: state.notice,
-          sports: state.sports,
-          matches: state.matches,
-          registrations: state.registrations,
-          staffDirectory: state.staff
-        }, { merge: true }).catch(() => {});
+        const payload = sanitizeForFirestore({
+          notice: state.notice || DEFAULT_NOTICE,
+          sports: state.sports || [],
+          matches: state.matches || [],
+          registrations: state.registrations || [],
+          staffDirectory: state.staff || []
+        });
+        setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, { merge: true })
+          .catch(err => console.warn("Firestore sync skipped:", err));
       }
     }
 
@@ -691,7 +712,7 @@
         `;
       }
 
-      document.getElementById("liveNoticeText").textContent = state.notice || "";
+      document.getElementById("liveNoticeText").textContent = state.notice || DEFAULT_NOTICE;
 
       renderTodayMatches();
 
@@ -798,7 +819,7 @@
 
     window.editLiveNotice = function() {
       if (!currentUser) return;
-      const next = prompt("Enter Live Notice announcement text:", state.notice || "");
+      const next = prompt("Enter Live Notice announcement text:", state.notice || DEFAULT_NOTICE);
       if (next !== null && next.trim() !== "") {
         state.notice = next.trim();
         saveState();
