@@ -20,7 +20,7 @@
       box-shadow: 0 8px 24px -4px rgba(244, 114, 182, 0.08), 0 4px 12px -2px rgba(167, 139, 250, 0.06);
       border: 1px solid rgba(251, 207, 232, 0.65);
     }
-    .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
+    .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; padding: 0.25rem 0; }
     .marquee-text { display: inline-block; padding-left: 100%; animation: marqueeAnim 24s linear infinite; }
     .marquee-wrap:hover .marquee-text { animation-play-state: paused; }
     @keyframes marqueeAnim { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
@@ -84,13 +84,13 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Live Notice Marquee Banner (Extra Large Text) -->
+    <!-- Live Notice Marquee Banner (Extra Large Text with Full Descender Padding) -->
     <div id="liveNoticeBar" class="bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-purple-200/60 flex items-center gap-4 transition-all">
       <span id="liveNoticeBadge" class="px-3.5 py-2 rounded-xl bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-yellow-200 animate-ping"></span>
         Live Notice
       </span>
-      <div id="liveNoticeWrap" class="marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+      <div id="liveNoticeWrap" class="marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-normal py-1">
         <div id="liveNoticeText" class="marquee-text">
           Welcome to IPS Sport Day Krungthonburi! Follow live house standings, tournament results, and MVP rankings.
         </div>
@@ -805,10 +805,10 @@
       const liveNoticeBadge = document.getElementById("liveNoticeBadge");
       const liveNoticeWrap = document.getElementById("liveNoticeWrap");
 
-      // Always keep Live Notice marquee extra large in both Signed-In and Public modes
+      // Extra large marquee with generous vertical padding so descenders (p, y, g, Thai vowels) never clip
       liveNoticeBar.className = "bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-purple-200/60 flex items-center gap-4 transition-all";
       liveNoticeBadge.className = "px-3.5 py-2 rounded-xl bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2";
-      liveNoticeWrap.className = "marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-tight";
+      liveNoticeWrap.className = "marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-normal py-1";
 
       const docCount = (state.documents || []).length;
       const docBadgeEl = document.getElementById("docBadgeCount");
