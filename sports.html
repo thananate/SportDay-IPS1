@@ -60,8 +60,11 @@
         <a href="awards.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Medal Ceremony</a>
       </nav>
 
-      <!-- Add New Sport Button -->
+      <!-- Right Controls: Manage Houses (Admin) + Add New Sport -->
       <div class="flex items-center gap-2 shrink-0">
+        <button id="btnManageHouses" onclick="openHousesModal()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
+          <span>🎨 Manage Houses</span>
+        </button>
         <button id="btnAddSportTop" onclick="openSportModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
           <span>+ Add New Sport</span>
         </button>
@@ -90,7 +93,7 @@
           <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[11px] font-extrabold">Module 1</span>
           <h1 class="font-extrabold text-slate-800 text-lg">Sport Events & Referees</h1>
         </div>
-        <p class="text-xs text-slate-500 mt-1">Configure Gender, Year / Key Stage, Sport Icons, Quotas & Referee Assignments</p>
+        <p class="text-xs text-slate-500 mt-1">Configure Gender, Year / Key Stage, Sport Icons, Participating Houses, Quotas & Referees</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -102,9 +105,19 @@
         </select>
 
         <button onclick="openSportModal()" class="px-4 py-2 rounded-xl bg-purple-100 hover:bg-purple-200/80 text-purple-700 border border-purple-200 text-xs font-extrabold transition">
-          + Add Sport & Choose Icon
+          + Add Sport & Houses
         </button>
       </div>
+    </div>
+
+    <!-- Active Houses Overview Bar -->
+    <div class="soft-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap" id="activeHousesBar">
+        <!-- Rendered by JS -->
+      </div>
+      <button id="btnManageHousesBar" onclick="openHousesModal()" class="hidden shrink-0 px-3.5 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-extrabold transition">
+        + Create / Edit Houses
+      </button>
     </div>
 
     <!-- Sports Grid -->
@@ -121,7 +134,7 @@
       <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-pink-50/80 via-purple-50/70 to-teal-50/60">
         <div>
           <h3 id="modalTitle" class="font-extrabold text-slate-800 text-lg">Add New Sport Event</h3>
-          <p class="text-xs text-slate-500">Set up sport details, sport icon, player quotas, and match schedule</p>
+          <p class="text-xs text-slate-500">Set up sport details, icon, participating houses, quotas, and schedule</p>
         </div>
         <button onclick="closeSportModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-100 flex items-center justify-center text-slate-500 hover:text-pink-600 font-bold transition">✕</button>
       </div>
@@ -137,15 +150,31 @@
             <span id="selectedIconLabel" class="px-2.5 py-0.5 rounded-full bg-white border border-pink-200 text-pink-600 font-bold text-[11px]">Selected: ⚽ Football</span>
           </div>
 
-          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2" id="iconPresetGrid">
-            <!-- Preset Icon Buttons rendered by JS -->
-          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2" id="iconPresetGrid"></div>
 
-          <!-- Custom Emoji Option -->
           <div class="flex items-center gap-2 pt-1">
             <span class="text-[11px] font-semibold text-slate-500">Or enter custom emoji:</span>
             <input type="text" id="customIconInput" maxlength="4" placeholder="🏅" oninput="selectCustomIcon(this.value)" class="w-16 text-center px-2 py-1 rounded-lg bg-white border border-pink-200 text-base focus:outline-none focus:ring-2 focus:ring-pink-300" />
             <input type="hidden" id="sportIconValue" value="⚽" />
+          </div>
+        </div>
+
+        <!-- Participating Houses Selector -->
+        <div class="p-4 rounded-2xl bg-purple-50/50 border border-purple-100 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <label class="font-extrabold text-slate-800 text-xs block">Participating Houses (Number of Colors) *</label>
+              <span id="selectedHouseCountLabel" class="text-[11px] font-bold text-purple-600">4 Houses Selected</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="quickSelectHouses('ALL')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-[11px] font-extrabold text-purple-700 transition">All Houses</button>
+              <button type="button" onclick="quickSelectHouses(3)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-[11px] font-extrabold text-slate-600 transition">3 Houses</button>
+              <button type="button" onclick="quickSelectHouses(2)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-[11px] font-extrabold text-slate-600 transition">2 Houses</button>
+            </div>
+          </div>
+
+          <div id="sportHousesCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Rendered by JS -->
           </div>
         </div>
 
@@ -174,11 +203,11 @@
         <!-- 1.4 Quotas -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-extrabold text-slate-700 mb-1">1.4 Main Players per Team *</label>
+            <label class="block font-extrabold text-slate-700 mb-1">1.4 Main Players per House *</label>
             <input type="number" id="mainQuota" min="1" max="50" value="5" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
           <div>
-            <label class="block font-extrabold text-slate-700 mb-1">1.4 Reserve Players *</label>
+            <label class="block font-extrabold text-slate-700 mb-1">1.4 Reserve Players per House *</label>
             <input type="number" id="reserveQuota" min="0" max="30" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
         </div>
@@ -201,7 +230,7 @@
             <label class="block font-extrabold text-slate-700 mb-1">1.5 Tournament Format *</label>
             <select id="tournamentFormat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-pink-400 font-semibold text-slate-800">
               <option value="Round Robin">Round Robin</option>
-              <option value="Knockout">Knockout (4 Houses)</option>
+              <option value="Knockout">Knockout Bracket</option>
               <option value="Final Heat">Final Heat / Track Event</option>
             </select>
           </div>
@@ -273,6 +302,60 @@
     </div>
   </div>
 
+  <!-- Admin: Manage Houses Modal -->
+  <div id="housesModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-amber-50 via-pink-50 to-purple-50">
+        <div>
+          <h3 class="font-extrabold text-slate-800 text-lg">Manage IPS Houses & Colors</h3>
+          <p class="text-xs text-slate-500">Create new houses, rename house teams, or customize house colors (Admin Only)</p>
+        </div>
+        <button onclick="closeHousesModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-100 flex items-center justify-center text-slate-500 hover:text-pink-600 font-bold transition">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-xs">
+        <!-- Create New House Form -->
+        <form onsubmit="addNewHouse(event)" class="p-4 rounded-2xl bg-pink-50/60 border border-pink-100 space-y-3">
+          <h4 class="font-extrabold text-slate-800">Add New House Color</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Color Label *</label>
+              <input type="text" id="newHouseColorName" required placeholder="e.g., PURPLE" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold uppercase text-slate-800" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">House Name *</label>
+              <input type="text" id="newHouseName" required placeholder="e.g., FERDINAND MAGELLAN" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold uppercase text-slate-800" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Theme Shade</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="newHouseHex" value="#c084fc" class="w-10 h-9 rounded-lg border border-pink-200 cursor-pointer bg-white p-0.5" />
+                <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-extrabold transition">
+                  + Add House
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Existing Houses List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-slate-800">Configured Houses (<span id="houseTotalCount">4</span>)</h4>
+            <button type="button" onclick="resetDefaultHouses()" class="text-[11px] font-bold text-slate-400 hover:text-pink-600 underline">Reset to Default 4 Houses</button>
+          </div>
+          <div id="manageHousesList" class="space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-pink-100 bg-pink-50/30 flex justify-end">
+        <button type="button" onclick="closeHousesModal()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold transition">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Firebase & Storage Sync -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -290,15 +373,22 @@
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
 
+    const DEFAULT_HOUSES = [
+      { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185", dot: "bg-rose-400", bg: "bg-rose-50/80", border: "border-rose-200", text: "text-rose-700", badge: "bg-rose-400 text-white" },
+      { id: "BLUE", name: "MARCO POLO", colorName: "BLUE", hex: "#60a5fa", dot: "bg-sky-400", bg: "bg-sky-50/80", border: "border-sky-200", text: "text-sky-700", badge: "bg-sky-400 text-white" },
+      { id: "GREEN", name: "CHRISTOPHER COLUMBUS", colorName: "GREEN", hex: "#34d399", dot: "bg-emerald-400", bg: "bg-emerald-50/80", border: "border-emerald-200", text: "text-emerald-700", badge: "bg-emerald-400 text-white" },
+      { id: "YELLOW", name: "AMERIGO VESPUCCI", colorName: "YELLOW", hex: "#fbbf24", dot: "bg-amber-400", bg: "bg-amber-50/80", border: "border-amber-200", text: "text-amber-700", badge: "bg-amber-300 text-amber-950" }
+    ];
+
     const SPORT_ICONS = [
-      { emoji: "⚽", label: "Football", bg: "bg-emerald-50 border-emerald-200" },
-      { emoji: "🏀", label: "Basketball", bg: "bg-orange-50 border-orange-200" },
-      { emoji: "🏐", label: "Volleyball", bg: "bg-sky-50 border-sky-200" },
-      { emoji: "👟", label: "Athletics", bg: "bg-rose-50 border-rose-200" },
-      { emoji: "🏸", label: "Badminton", bg: "bg-purple-50 border-purple-200" },
-      { emoji: "🏓", label: "Table Tennis", bg: "bg-pink-50 border-pink-200" },
-      { emoji: "🏊", label: "Swimming", bg: "bg-cyan-50 border-cyan-200" },
-      { emoji: "🏆", label: "Other Sport", bg: "bg-amber-50 border-amber-200" }
+      { emoji: "⚽", label: "Football" },
+      { emoji: "🏀", label: "Basketball" },
+      { emoji: "🏐", label: "Volleyball" },
+      { emoji: "👟", label: "Athletics" },
+      { emoji: "🏸", label: "Badminton" },
+      { emoji: "🏓", label: "Table Tennis" },
+      { emoji: "🏊", label: "Swimming" },
+      { emoji: "🏆", label: "Other Sport" }
     ];
 
     let db = null;
@@ -317,15 +407,20 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.houses) || parsed.houses.length === 0) parsed.houses = [...DEFAULT_HOUSES];
           if (!Array.isArray(parsed.sports)) parsed.sports = [];
           if (!Array.isArray(parsed.staff)) parsed.staff = [];
           return parsed;
         }
       } catch (e) {}
-      return { sports: [], staff: [], matches: [], registrations: [] };
+      return { houses: [...DEFAULT_HOUSES], sports: [], staff: [], matches: [], registrations: [] };
     }
 
     let state = loadState();
+
+    function getHouses() {
+      return (Array.isArray(state.houses) && state.houses.length > 0) ? state.houses : DEFAULT_HOUSES;
+    }
 
     function sanitizeForFirestore(val) {
       if (val === undefined) return null;
@@ -342,6 +437,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       if (db) {
         const payload = sanitizeForFirestore({
+          houses: getHouses(),
           sports: state.sports || []
         });
         setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, { merge: true })
@@ -349,7 +445,34 @@
       }
     }
 
-    // Guess appropriate default icon by sport name if legacy record has no icon
+    function checkAdminControls() {
+      const isAdmin = currentUser && (currentUser.role || "").toLowerCase() === "admin";
+      const btnTop = document.getElementById("btnManageHouses");
+      const btnBar = document.getElementById("btnManageHousesBar");
+      if (isAdmin) {
+        btnTop.classList.remove("hidden");
+        btnTop.classList.add("flex");
+        btnBar.classList.remove("hidden");
+      } else {
+        btnTop.classList.add("hidden");
+        btnTop.classList.remove("flex");
+        btnBar.classList.add("hidden");
+      }
+    }
+
+    function renderActiveHousesBar() {
+      const houses = getHouses();
+      const bar = document.getElementById("activeHousesBar");
+      bar.innerHTML = `<span class="text-xs font-extrabold text-slate-600 mr-1">Active Houses (${houses.length}):</span>` +
+        houses.map(h => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-pink-100 text-xs font-extrabold text-slate-700 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${h.hex || '#c084fc'}"></span>
+            <span>${h.colorName}</span>
+            <span class="text-[10px] font-semibold text-slate-400">(${h.name})</span>
+          </span>
+        `).join("");
+    }
+
     function getSportIcon(sport) {
       if (sport.icon) return sport.icon;
       const n = (sport.name || "").toLowerCase();
@@ -392,6 +515,42 @@
       renderIconPresetGrid("");
     };
 
+    function renderSportHouseCheckboxes(selectedIds = null) {
+      const houses = getHouses();
+      const activeSet = new Set(Array.isArray(selectedIds) && selectedIds.length > 0 ? selectedIds : houses.map(h => h.id));
+      const container = document.getElementById("sportHousesCheckboxes");
+
+      container.innerHTML = houses.map(h => {
+        const checked = activeSet.has(h.id) ? "checked" : "";
+        return `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-purple-100 hover:border-pink-300 cursor-pointer transition">
+            <input type="checkbox" name="participatingHouse" value="${h.id}" ${checked} onchange="updateSelectedHouseCount()" class="w-4 h-4 rounded text-pink-500 focus:ring-pink-400" />
+            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${h.hex || '#c084fc'}"></span>
+            <div class="min-w-0 flex-1">
+              <span class="font-extrabold text-slate-800 block leading-tight">${h.colorName}</span>
+              <span class="text-[10px] font-semibold text-slate-400 truncate block">${h.name}</span>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      updateSelectedHouseCount();
+    }
+
+    window.quickSelectHouses = function(mode) {
+      const boxes = Array.from(document.querySelectorAll('input[name="participatingHouse"]'));
+      boxes.forEach((cb, idx) => {
+        if (mode === "ALL") cb.checked = true;
+        else cb.checked = idx < mode;
+      });
+      updateSelectedHouseCount();
+    };
+
+    window.updateSelectedHouseCount = function() {
+      const count = document.querySelectorAll('input[name="participatingHouse"]:checked').length;
+      document.getElementById("selectedHouseCountLabel").textContent = `${count} House${count === 1 ? "" : "s"} Selected`;
+    };
+
     function populateStaffDatalist() {
       const dl = document.getElementById("staffOptionsList");
       const staff = state.staff || state.staffDirectory || [];
@@ -430,12 +589,15 @@
         document.getElementById("selectedIconLabel").textContent = `Selected: ${icon} ${foundPreset ? foundPreset.label : "Custom"}`;
         renderIconPresetGrid(foundPreset ? icon : "");
         if (!foundPreset) document.getElementById("customIconInput").value = icon;
+
+        renderSportHouseCheckboxes(sp.participatingHouses);
       } else {
         document.getElementById("modalTitle").textContent = "Add New Sport Event";
         document.getElementById("editSportId").value = "";
         const today = new Date().toISOString().split("T")[0];
         document.getElementById("sportDate").value = today;
         selectPresetIcon("⚽", "Football");
+        renderSportHouseCheckboxes(null);
       }
 
       document.getElementById("sportModal").classList.remove("hidden");
@@ -449,10 +611,17 @@
 
     window.saveSportEvent = function(e) {
       e.preventDefault();
+      const selectedHouses = Array.from(document.querySelectorAll('input[name="participatingHouse"]:checked')).map(cb => cb.value);
+      if (selectedHouses.length < 2) {
+        alert("Please select at least 2 participating houses for this sport event.");
+        return;
+      }
+
       const editId = document.getElementById("editSportId").value;
       const sportObj = {
         id: editId || "sport_" + Date.now(),
         icon: document.getElementById("sportIconValue").value || "🏆",
+        participatingHouses: selectedHouses,
         name: document.getElementById("sportName").value.trim(),
         gender: document.getElementById("sportGender").value,
         yearKeyStage: document.getElementById("sportYearStage").value.trim(),
@@ -492,17 +661,111 @@
       renderSports();
     };
 
+    // Admin: Manage Houses Modal Logic
+    window.openHousesModal = function() {
+      renderManageHousesList();
+      document.getElementById("housesModal").classList.remove("hidden");
+      document.getElementById("housesModal").classList.add("flex");
+    };
+
+    window.closeHousesModal = function() {
+      document.getElementById("housesModal").classList.add("hidden");
+      document.getElementById("housesModal").classList.remove("flex");
+      renderActiveHousesBar();
+      renderSports();
+    };
+
+    function renderManageHousesList() {
+      const houses = getHouses();
+      document.getElementById("houseTotalCount").textContent = houses.length;
+      const container = document.getElementById("manageHousesList");
+
+      container.innerHTML = houses.map((h, idx) => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-pink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 flex-1">
+            <input type="color" value="${h.hex || '#c084fc'}" onchange="updateHouseField(${idx}, 'hex', this.value)" class="w-8 h-8 rounded-lg border border-pink-200 cursor-pointer bg-white p-0.5 shrink-0" />
+            <input type="text" value="${h.colorName}" onchange="updateHouseField(${idx}, 'colorName', this.value)" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white font-extrabold uppercase text-slate-800" />
+            <input type="text" value="${h.name}" onchange="updateHouseField(${idx}, 'name', this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white font-bold uppercase text-slate-700" />
+          </div>
+          <button type="button" onclick="deleteHouse(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px] transition self-end sm:self-center">
+            Remove
+          </button>
+        </div>
+      `).join("");
+    }
+
+    window.addNewHouse = function(e) {
+      e.preventDefault();
+      const colorName = document.getElementById("newHouseColorName").value.trim().toUpperCase();
+      const name = document.getElementById("newHouseName").value.trim().toUpperCase();
+      const hex = document.getElementById("newHouseHex").value || "#c084fc";
+      if (!colorName || !name) return;
+
+      const houses = [...getHouses()];
+      const id = colorName.replace(/[^A-Z0-9]/g, "_") + "_" + Date.now().toString().slice(-3);
+      houses.push({
+        id,
+        colorName,
+        name,
+        hex,
+        dot: "bg-purple-400",
+        bg: "bg-purple-50/80",
+        border: "border-purple-200",
+        text: "text-purple-700",
+        badge: "bg-purple-500 text-white"
+      });
+
+      state.houses = houses;
+      saveState();
+      document.getElementById("newHouseColorName").value = "";
+      document.getElementById("newHouseName").value = "";
+      renderManageHousesList();
+      renderActiveHousesBar();
+    };
+
+    window.updateHouseField = function(idx, field, val) {
+      const houses = [...getHouses()];
+      if (!houses[idx]) return;
+      houses[idx][field] = field === "hex" ? val : val.trim().toUpperCase();
+      state.houses = houses;
+      saveState();
+      renderActiveHousesBar();
+    };
+
+    window.deleteHouse = function(idx) {
+      const houses = [...getHouses()];
+      if (houses.length <= 2) {
+        alert("At least 2 houses must remain in the system.");
+        return;
+      }
+      if (!confirm(`Remove house "${houses[idx].colorName}"?`)) return;
+      houses.splice(idx, 1);
+      state.houses = houses;
+      saveState();
+      renderManageHousesList();
+      renderActiveHousesBar();
+    };
+
+    window.resetDefaultHouses = function() {
+      if (!confirm("Reset houses back to the default 4 IPS houses?")) return;
+      state.houses = [...DEFAULT_HOUSES];
+      saveState();
+      renderManageHousesList();
+      renderActiveHousesBar();
+    };
+
     window.renderSports = function() {
       const genderFilter = document.getElementById("filterGender").value;
       const list = (state.sports || []).filter(sp => genderFilter === "ALL" || sp.gender === genderFilter);
       const grid = document.getElementById("sportsGrid");
+      const allHouses = getHouses();
 
       if (list.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full soft-card py-12 px-6 text-center">
             <div class="text-4xl mb-2">🏅</div>
             <h3 class="font-extrabold text-slate-800 text-base">No Sport Events Found</h3>
-            <p class="text-xs text-slate-500 mt-1">Click "+ Add New Sport" to create a sport division and pick its sport icon.</p>
+            <p class="text-xs text-slate-500 mt-1">Click "+ Add New Sport" to create a sport division, choose an icon, and select participating houses.</p>
           </div>
         `;
         return;
@@ -510,6 +773,20 @@
 
       grid.innerHTML = list.map(sp => {
         const icon = getSportIcon(sp);
+        const houseIds = Array.isArray(sp.participatingHouses) && sp.participatingHouses.length > 0
+          ? sp.participatingHouses
+          : allHouses.map(h => h.id);
+
+        const houseBadgesHtml = houseIds.map(hid => {
+          const hObj = allHouses.find(x => x.id === hid || x.colorName === hid);
+          if (!hObj) return "";
+          return `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-pink-100 text-[10px] font-extrabold text-slate-700">
+              <span class="w-2 h-2 rounded-full" style="background-color: ${hObj.hex || '#c084fc'}"></span>
+              <span>${hObj.colorName}</span>
+            </span>
+          `;
+        }).join("");
 
         let genderBadge = "bg-sky-100 text-sky-700";
         if (sp.gender === "Female") genderBadge = "bg-pink-100 text-pink-700";
@@ -537,8 +814,14 @@
                 </div>
               </div>
 
+              <!-- Participating Houses Strip -->
+              <div class="mt-3 flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-extrabold uppercase text-purple-500 mr-0.5">${houseIds.length} Houses:</span>
+                ${houseBadgesHtml}
+              </div>
+
               <!-- Info Box -->
-              <div class="mt-4 p-3 rounded-2xl bg-pink-50/40 border border-pink-100/80 grid grid-cols-2 gap-y-2 gap-x-3 text-xs">
+              <div class="mt-3 p-3 rounded-2xl bg-pink-50/40 border border-pink-100/80 grid grid-cols-2 gap-y-2 gap-x-3 text-xs">
                 <div>
                   <span class="text-[10px] font-bold uppercase text-slate-400 block">Quota / House</span>
                   <span class="font-extrabold text-slate-700">${sp.mainQuota} Main + ${sp.reserveQuota} Res</span>
@@ -579,17 +862,19 @@
       }).join("");
     };
 
+    checkAdminControls();
+    renderActiveHousesBar();
     renderSports();
 
     if (db) {
       onSnapshot(doc(db, "sportday_public", "ips_krungthonburi_state"), (snap) => {
         if (snap.exists()) {
           const remote = snap.data();
-          if (Array.isArray(remote.sports)) {
-            state.sports = remote.sports;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            renderSports();
-          }
+          if (Array.isArray(remote.houses) && remote.houses.length > 0) state.houses = remote.houses;
+          if (Array.isArray(remote.sports)) state.sports = remote.sports;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderActiveHousesBar();
+          renderSports();
         }
       });
     }
