@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPS Sport Day Krungthonburi — Sport List & Referees</title>
+  <title>Sport List & Referees — IPS Sport Day Krungthonburi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -19,11 +19,17 @@
       box-shadow: 0 8px 24px -4px rgba(244, 114, 182, 0.08), 0 4px 12px -2px rgba(167, 139, 250, 0.06);
       border: 1px solid rgba(251, 207, 232, 0.65);
     }
-    .icon-btn-active {
-      background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 100%);
+    .icon-btn {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .icon-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+    .icon-btn.selected {
+      background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 100%);
       border-color: #ec4899;
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
-      transform: translateY(-2px);
+      transform: scale(1.05);
     }
   </style>
 </head>
@@ -34,7 +40,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-3 shrink-0">
         <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-             onerror="this.onerror=null; this.src='https://placehold.co/80x80/fce7f3/db2777?text=IPS';"
+             onerror="this.onerror=null; this.src='IPS logo.png';"
              alt="IPS Logo"
              class="w-10 h-10 rounded-full object-contain border border-pink-200 bg-white p-0.5 shadow-sm" />
         <div>
@@ -43,7 +49,7 @@
         </div>
       </a>
 
-      <!-- Navigation Menu -->
+      <!-- Navigation Links -->
       <nav class="hidden lg:flex items-center gap-1 bg-pink-50/70 p-1 rounded-xl border border-pink-100">
         <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Dashboard</a>
         <a href="sports.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm">Sport List</a>
@@ -55,10 +61,22 @@
       </nav>
 
       <!-- Add New Sport Button -->
-      <button onclick="openSportModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition shrink-0">
-        <span class="text-sm leading-none">+</span>
-        <span>Add New Sport</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnAddSportTop" onclick="openSportModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
+          <span>+ Add New Sport</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Strip -->
+    <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Dashboard</a>
+      <a href="sports.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white">Sport List</a>
+      <a href="register.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Registration</a>
+      <a href="schedule.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Schedule</a>
+      <a href="results.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Results</a>
+      <a href="medals.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Medals</a>
+      <a href="awards.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Ceremony</a>
     </div>
   </header>
 
@@ -66,17 +84,17 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- Page Header & Filter Bar -->
-    <div class="soft-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="soft-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pink-100 text-pink-700">Module 1</span>
-          <h1 class="font-extrabold text-slate-800 text-lg sm:text-xl">Sport Events & Referees</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[11px] font-extrabold">Module 1</span>
+          <h1 class="font-extrabold text-slate-800 text-lg">Sport Events & Referees</h1>
         </div>
-        <p class="text-xs text-slate-500 mt-1">Configure Gender, Year/Key Stage, Sport Icons, Quotas & Referee Assignments</p>
+        <p class="text-xs text-slate-500 mt-1">Configure Gender, Year / Key Stage, Sport Icons, Quotas & Referee Assignments</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <select id="filterGender" onchange="renderSports()" class="px-3.5 py-2 rounded-xl bg-pink-50/70 border border-pink-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="filterGender" onchange="renderSports()" class="px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
           <option value="ALL">All Genders</option>
           <option value="Male">Male</option>
           <option value="Female">Female</option>
@@ -84,80 +102,64 @@
         </select>
 
         <button onclick="openSportModal()" class="px-4 py-2 rounded-xl bg-purple-100 hover:bg-purple-200/80 text-purple-700 border border-purple-200 text-xs font-extrabold transition">
-          ✨ ลองกดเพิ่มกีฬา + เลือกไอคอน
+          + Add Sport & Choose Icon
         </button>
       </div>
     </div>
 
-    <!-- Toast Notification Banner -->
-    <div id="toastBanner" class="hidden px-4 py-3 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold flex items-center justify-between shadow-sm">
-      <span id="toastText">Saved successfully!</span>
-      <button onclick="hideToast()" class="text-teal-600 hover:text-teal-900 font-extrabold">✕</button>
+    <!-- Sports Grid -->
+    <div id="sportsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Rendered by JS -->
     </div>
-
-    <!-- Sport Cards Grid -->
-    <section id="sportsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- Rendered dynamically by JS -->
-    </section>
 
   </main>
 
   <!-- Add / Edit Sport Event Modal -->
-  <div id="sportModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden my-auto">
-      
+  <div id="sportModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
       <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-pink-50 via-purple-50 to-teal-50">
-        <div class="flex items-center gap-2.5">
-          <span id="modalHeaderIcon" class="w-9 h-9 rounded-2xl bg-white border border-pink-200 flex items-center justify-center text-xl shadow-sm">⚽</span>
-          <div>
-            <h3 id="modalTitle" class="font-extrabold text-slate-800 text-base">Add New Sport Event</h3>
-            <p class="text-[11px] text-slate-500">เลือกไอคอนกีฬาและตั้งค่าโควตานักกีฬา</p>
-          </div>
+      <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-pink-50/80 via-purple-50/70 to-teal-50/60">
+        <div>
+          <h3 id="modalTitle" class="font-extrabold text-slate-800 text-lg">Add New Sport Event</h3>
+          <p class="text-xs text-slate-500">Set up sport details, sport icon, player quotas, and match schedule</p>
         </div>
-        <button onclick="closeSportModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-200 flex items-center justify-center text-pink-600 font-bold transition">✕</button>
+        <button onclick="closeSportModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-100 flex items-center justify-center text-slate-500 hover:text-pink-600 font-bold transition">✕</button>
       </div>
 
       <!-- Modal Body -->
-      <form id="sportForm" onsubmit="saveSport(event)" class="p-6 overflow-y-auto space-y-4 text-xs">
+      <form id="sportForm" onsubmit="saveSportEvent(event)" class="p-6 overflow-y-auto space-y-5 text-xs">
         <input type="hidden" id="editSportId" value="" />
+
+        <!-- Sport Icon Picker -->
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50/70 via-purple-50/60 to-sky-50/60 border border-pink-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="font-extrabold text-slate-700 text-xs">Choose Sport Icon *</label>
+            <span id="selectedIconLabel" class="px-2.5 py-0.5 rounded-full bg-white border border-pink-200 text-pink-600 font-bold text-[11px]">Selected: ⚽ Football</span>
+          </div>
+
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2" id="iconPresetGrid">
+            <!-- Preset Icon Buttons rendered by JS -->
+          </div>
+
+          <!-- Custom Emoji Option -->
+          <div class="flex items-center gap-2 pt-1">
+            <span class="text-[11px] font-semibold text-slate-500">Or enter custom emoji:</span>
+            <input type="text" id="customIconInput" maxlength="4" placeholder="🏅" oninput="selectCustomIcon(this.value)" class="w-16 text-center px-2 py-1 rounded-lg bg-white border border-pink-200 text-base focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <input type="hidden" id="sportIconValue" value="⚽" />
+          </div>
+        </div>
 
         <!-- 1.1 Sport Name -->
         <div>
           <label class="block font-extrabold text-slate-700 mb-1">1.1 Sport Name *</label>
-          <input type="text" id="sportName" required placeholder="e.g., ฟุตบอล / Football, บาสเกตบอล, วิ่ง 100 เมตร"
-                 class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-pink-50/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 font-semibold text-slate-800" />
-        </div>
-
-        <!-- Sport Icon Picker (Replaces Sport Theme Color!) -->
-        <div class="p-4 rounded-2xl bg-gradient-to-br from-pink-50/80 via-purple-50/70 to-sky-50/70 border border-pink-200/80 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="font-extrabold text-purple-800">✨ Sport Icon (เลือกไอคอนกีฬาแทนสี)</label>
-            <span id="selectedIconLabel" class="px-2.5 py-0.5 rounded-full bg-white text-pink-600 border border-pink-200 font-extrabold text-[11px]">
-              Selected: ⚽ Football
-            </span>
-          </div>
-
-          <!-- Preset Cute Sports Icons Grid -->
-          <div id="iconPickerGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
-            <!-- Buttons generated by JS -->
-          </div>
-
-          <!-- Optional Custom Emoji Input -->
-          <div class="flex items-center gap-2 pt-1">
-            <span class="text-[11px] font-bold text-slate-500 shrink-0">หรือพิมพ์ไอคอนเอง:</span>
-            <input type="text" id="customIconInput" maxlength="4" placeholder="เช่น 🥎 🎾 🏹"
-                   oninput="handleCustomIcon(this.value)"
-                   class="w-24 px-2.5 py-1 rounded-lg border border-pink-200 bg-white text-center text-sm font-bold focus:outline-none focus:ring-2 focus:ring-pink-300" />
-          </div>
-          <input type="hidden" id="selectedIconValue" value="⚽" />
+          <input type="text" id="sportName" required placeholder="e.g., Football, Basketball, 100m Sprint" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-100 font-semibold text-slate-800" />
         </div>
 
         <!-- 1.2 Gender & 1.3 Year / Key Stage -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">1.2 Gender (Sex) *</label>
-            <select id="sportGender" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300">
+            <select id="sportGender" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-pink-400 font-semibold text-slate-800">
               <option value="Male">Male</option>
               <option value="Female">Female</option>
               <option value="Mixed">Mixed</option>
@@ -165,114 +167,105 @@
           </div>
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">1.3 Year / Key Stage *</label>
-            <input type="text" id="sportKeyStage" required value="KS3 (Year 7-9)" placeholder="e.g., KS3 (Year 7-9)"
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <input type="text" id="sportYearStage" required placeholder="e.g., KS3 (Year 7-9)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
         </div>
 
         <!-- 1.4 Quotas -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">1.4 Main Players per Team *</label>
-            <input type="number" id="mainPlayers" min="1" max="30" value="5" required
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <input type="number" id="mainQuota" min="1" max="50" value="5" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">1.4 Reserve Players *</label>
-            <input type="number" id="reservePlayers" min="0" max="15" value="2" required
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <input type="number" id="reserveQuota" min="0" max="30" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
         </div>
 
-        <!-- 1.8 Medal Allocation Rule for Reserves -->
-        <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 flex items-center justify-between gap-3">
+        <!-- 1.8 Medal Allocation Rule -->
+        <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between gap-3">
           <div>
-            <p class="font-extrabold text-amber-800">1.8 Medal Allocation Rule for Reserves</p>
-            <p class="text-[11px] text-amber-700/80">Include reserve players when calculating physical medals to order?</p>
+            <p class="font-extrabold text-slate-800">1.8 Medal Allocation Rule for Reserves</p>
+            <p class="text-[11px] text-slate-500">Include reserve players when calculating physical medals to order?</p>
           </div>
-          <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 font-extrabold text-slate-800">
-            <input type="checkbox" id="includeReserves" checked class="w-4 h-4 rounded accent-pink-500" />
+          <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-slate-700 shrink-0">
+            <input type="checkbox" id="includeReserves" checked class="w-4 h-4 rounded text-pink-500 focus:ring-pink-400" />
             <span>Include Reserves</span>
           </label>
         </div>
 
         <!-- 1.5 Format & Bronze Quota -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">1.5 Tournament Format *</label>
-            <select id="tournamentFormat" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300">
+            <select id="tournamentFormat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-pink-400 font-semibold text-slate-800">
               <option value="Round Robin">Round Robin</option>
-              <option value="Knockout">Knockout</option>
-              <option value="Final Heat">Final Heat (Athletics / Swimming)</option>
+              <option value="Knockout">Knockout (4 Houses)</option>
+              <option value="Final Heat">Final Heat / Track Event</option>
             </select>
           </div>
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">Bronze Medal Quota</label>
-            <select id="bronzeQuota" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300">
-              <option value="1 Bronze Rank (3rd Place Match)">1 Bronze Rank (3rd Place Match)</option>
-              <option value="2 Shared Bronze Ranks">2 Shared Bronze Ranks</option>
+            <select id="bronzeQuota" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-pink-400 font-semibold text-slate-800">
+              <option value="1">1 Bronze Rank (3rd Place Match)</option>
+              <option value="2">2 Joint Bronze Ranks (Semi-Finalists)</option>
             </select>
           </div>
         </div>
 
         <!-- 1.6 Venue & 1.7 Date -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">1.6 Venue *</label>
-            <input type="text" id="sportVenue" required value="Main Football Pitch" placeholder="e.g., Main Football Pitch, Indoor Gym A"
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <input type="text" id="sportVenue" required placeholder="e.g., Main Football Pitch" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">1.7 Match Date *</label>
-            <input type="date" id="matchDate" required value="2026-12-01"
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <input type="date" id="sportDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
         </div>
 
-        <!-- Start Time & End Time -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Start / End Time -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">Start Time</label>
-            <input type="time" id="startTime" value="09:00"
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <input type="time" id="startTime" value="09:00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">End Time</label>
-            <input type="time" id="endTime" value="12:00"
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <input type="time" id="endTime" value="12:00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
           </div>
         </div>
 
-        <!-- Event Status & Assigned Referee -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Status & Referee -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">Event Status</label>
-            <select id="eventStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300">
+            <select id="sportStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-pink-400 font-semibold text-slate-800">
               <option value="Open for Registration">Open for Registration</option>
+              <option value="Registration Closed">Registration Closed</option>
               <option value="In Progress">In Progress</option>
               <option value="Completed">Completed</option>
             </select>
           </div>
           <div>
-            <label class="block font-extrabold text-slate-700 mb-1">Assigned Referee / Official</label>
-            <input type="text" id="assignedReferee" value="Mr. Somchai (PE Dept)" placeholder="e.g., Kru Somchai"
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <label class="block font-extrabold text-slate-700 mb-1">Assigned Referee / Staff</label>
+            <input type="text" id="sportReferee" list="staffOptionsList" placeholder="Select or type staff name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800" />
+            <datalist id="staffOptionsList"></datalist>
           </div>
         </div>
 
-        <!-- 1.9 Rules & Additional Notes -->
+        <!-- 1.9 Notes -->
         <div>
           <label class="block font-extrabold text-slate-700 mb-1">1.9 Rules & Additional Notes</label>
-          <textarea id="sportNotes" rows="2" placeholder="Enter match duration, scoring rules, or special notes..."
-                    class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+          <textarea id="sportNotes" rows="2" placeholder="Enter match duration, scoring rules, or special notes..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-pink-400 font-semibold text-slate-800"></textarea>
         </div>
 
-        <!-- Footer Buttons -->
+        <!-- Modal Footer Actions -->
         <div class="pt-3 border-t border-pink-100 flex items-center justify-end gap-2.5">
-          <button type="button" onclick="closeSportModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold transition">
-            Cancel
-          </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-extrabold shadow-md shadow-pink-200 transition">
+          <button type="button" onclick="closeSportModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-extrabold shadow-sm shadow-pink-200 transition">
             Save Sport Event
           </button>
         </div>
@@ -280,271 +273,170 @@
     </div>
   </div>
 
-  <script>
-    // Preset Sports Icons Catalog
+  <!-- Firebase & Storage Sync -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCfCRYcNj5kXG8Xfwyq6eU6TPIQBnRYkVM",
+      authDomain: "sportday-ips1.firebaseapp.com",
+      projectId: "sportday-ips1",
+      storageBucket: "sportday-ips1.firebasestorage.app",
+      messagingSenderId: "846806009232",
+      appId: "1:846806009232:web:54c269b1609e231bb19f15"
+    };
+
+    const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
+    const USER_KEY = "ips_sportday_user_v2";
+
     const SPORT_ICONS = [
-      { icon: "⚽", label: "Football" },
-      { icon: "🏀", label: "Basketball" },
-      { icon: "🏐", label: "Volleyball" },
-      { icon: "👟", label: "Athletics / Run" },
-      { icon: "🏸", label: "Badminton" },
-      { icon: "🏓", label: "Table Tennis" },
-      { icon: "🏊", label: "Swimming" },
-      { icon: "🏆", label: "Trophy / Other" }
+      { emoji: "⚽", label: "Football", bg: "bg-emerald-50 border-emerald-200" },
+      { emoji: "🏀", label: "Basketball", bg: "bg-orange-50 border-orange-200" },
+      { emoji: "🏐", label: "Volleyball", bg: "bg-sky-50 border-sky-200" },
+      { emoji: "👟", label: "Athletics", bg: "bg-rose-50 border-rose-200" },
+      { emoji: "🏸", label: "Badminton", bg: "bg-purple-50 border-purple-200" },
+      { emoji: "🏓", label: "Table Tennis", bg: "bg-pink-50 border-pink-200" },
+      { emoji: "🏊", label: "Swimming", bg: "bg-cyan-50 border-cyan-200" },
+      { emoji: "🏆", label: "Other Sport", bg: "bg-amber-50 border-amber-200" }
     ];
 
-    // Initial Sample Sports
-    let sportsList = [
-      {
-        id: "sp_1",
-        name: "Football (ฟุตบอล)",
-        icon: "⚽",
-        gender: "Male",
-        keyStage: "KS3 (Year 7-9)",
-        mainPlayers: 5,
-        reservePlayers: 2,
-        includeReserves: true,
-        format: "Round Robin",
-        bronzeQuota: "1 Bronze Rank (3rd Place Match)",
-        venue: "Main Football Pitch",
-        date: "2026-12-01",
-        startTime: "09:00",
-        endTime: "12:00",
-        status: "Open for Registration",
-        referee: "Mr. Somchai (PE Teacher)",
-        notes: "2 halves x 10 mins. Shin guards required."
-      },
-      {
-        id: "sp_2",
-        name: "Basketball (บาสเกตบอล)",
-        icon: "🏀",
-        gender: "Male",
-        keyStage: "KS4 (Year 10-11)",
-        mainPlayers: 5,
-        reservePlayers: 3,
-        includeReserves: true,
-        format: "Knockout",
-        bronzeQuota: "1 Bronze Rank (3rd Place Match)",
-        venue: "Indoor Gym A",
-        date: "2026-12-01",
-        startTime: "10:00",
-        endTime: "13:00",
-        status: "Open for Registration",
-        referee: "Ms. Nattaya (PE Teacher)",
-        notes: "FIBA 5x5 rules, 2 x 12 mins running clock."
-      },
-      {
-        id: "sp_3",
-        name: "Volleyball (วอลเลย์บอล)",
-        icon: "🏐",
-        gender: "Female",
-        keyStage: "KS3 (Year 7-9)",
-        mainPlayers: 6,
-        reservePlayers: 3,
-        includeReserves: true,
-        format: "Round Robin",
-        bronzeQuota: "1 Bronze Rank (3rd Place Match)",
-        venue: "Indoor Court B",
-        date: "2026-12-02",
-        startTime: "09:30",
-        endTime: "12:30",
-        status: "Open for Registration",
-        referee: "Mr. Wichai (PE Teacher)",
-        notes: "Best of 3 sets (25-25-15)."
-      },
-      {
-        id: "sp_4",
-        name: "100m Sprint (วิ่ง 100 เมตร)",
-        icon: "👟",
-        gender: "Mixed",
-        keyStage: "KS2 (Year 4-6)",
-        mainPlayers: 2,
-        reservePlayers: 1,
-        includeReserves: false,
-        format: "Final Heat",
-        bronzeQuota: "1 Bronze Rank (3rd Place Match)",
-        venue: "Athletics Track",
-        date: "2026-12-02",
-        startTime: "13:30",
-        endTime: "15:00",
-        status: "Open for Registration",
-        referee: "Mr. Anucha (Athletics Official)",
-        notes: "2 runners per house. Timed final heat."
-      },
-      {
-        id: "sp_5",
-        name: "Badminton Doubles (แบดมินตันคู่)",
-        icon: "🏸",
-        gender: "Female",
-        keyStage: "KS4 (Year 10-11)",
-        mainPlayers: 2,
-        reservePlayers: 1,
-        includeReserves: true,
-        format: "Knockout",
-        bronzeQuota: "2 Shared Bronze Ranks",
-        venue: "Multi-Purpose Hall",
-        date: "2026-12-02",
-        startTime: "10:00",
-        endTime: "12:30",
-        status: "Open for Registration",
-        referee: "Ms. Pimchanok",
-        notes: "21 points rally scoring."
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (e) { console.warn("Firebase init warning:", e); }
+
+    let currentUser = null;
+    try {
+      currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+    } catch (e) { currentUser = null; }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.sports)) parsed.sports = [];
+          if (!Array.isArray(parsed.staff)) parsed.staff = [];
+          return parsed;
+        }
+      } catch (e) {}
+      return { sports: [], staff: [], matches: [], registrations: [] };
+    }
+
+    let state = loadState();
+
+    function sanitizeForFirestore(val) {
+      if (val === undefined) return null;
+      if (Array.isArray(val)) return val.map(sanitizeForFirestore);
+      if (val && typeof val === "object") {
+        const out = {};
+        Object.keys(val).forEach(k => { out[k] = sanitizeForFirestore(val[k]); });
+        return out;
       }
-    ];
+      return val;
+    }
 
-    function renderIconPicker(selectedIcon) {
-      const grid = document.getElementById("iconPickerGrid");
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (db) {
+        const payload = sanitizeForFirestore({
+          sports: state.sports || []
+        });
+        setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, { merge: true })
+          .catch(err => console.warn("Firestore sync skipped:", err));
+      }
+    }
+
+    // Guess appropriate default icon by sport name if legacy record has no icon
+    function getSportIcon(sport) {
+      if (sport.icon) return sport.icon;
+      const n = (sport.name || "").toLowerCase();
+      if (n.includes("foot") || n.includes("futsal") || n.includes("soccer")) return "⚽";
+      if (n.includes("basket")) return "🏀";
+      if (n.includes("volley")) return "🏐";
+      if (n.includes("run") || n.includes("sprint") || n.includes("track") || n.includes("relay") || n.includes("athletic")) return "👟";
+      if (n.includes("badminton")) return "🏸";
+      if (n.includes("ping") || n.includes("table tennis")) return "🏓";
+      if (n.includes("swim")) return "🏊";
+      return "🏆";
+    }
+
+    function renderIconPresetGrid(activeEmoji = "⚽") {
+      const grid = document.getElementById("iconPresetGrid");
       grid.innerHTML = SPORT_ICONS.map(item => {
-        const isSelected = item.icon === selectedIcon;
+        const isSelected = item.emoji === activeEmoji;
         return `
-          <button type="button"
-                  onclick="selectSportIcon('${item.icon}', '${item.label}')"
-                  class="flex flex-col items-center justify-center p-2 rounded-xl border transition bg-white hover:bg-pink-50 ${isSelected ? 'icon-btn-active' : 'border-pink-100'}">
-            <span class="text-2xl leading-none">${item.icon}</span>
-            <span class="text-[9px] font-bold text-slate-600 mt-1 truncate max-w-full">${item.label.split(' ')[0]}</span>
+          <button type="button" onclick="selectPresetIcon('${item.emoji}', '${item.label}')"
+            class="icon-btn ${isSelected ? "selected" : "bg-white border-pink-100"} border rounded-2xl p-2 flex flex-col items-center justify-center gap-1 text-center">
+            <span class="text-2xl leading-none">${item.emoji}</span>
+            <span class="text-[10px] font-bold text-slate-600 truncate w-full">${item.label}</span>
           </button>
         `;
       }).join("");
     }
 
-    window.selectSportIcon = function(icon, label = "Custom") {
-      document.getElementById("selectedIconValue").value = icon;
-      document.getElementById("modalHeaderIcon").textContent = icon;
-      const found = SPORT_ICONS.find(i => i.icon === icon);
-      const displayLabel = found ? found.label : label;
-      document.getElementById("selectedIconLabel").textContent = `Selected: ${icon} ${displayLabel}`;
-      renderIconPicker(icon);
+    window.selectPresetIcon = function(emoji, label) {
+      document.getElementById("sportIconValue").value = emoji;
+      document.getElementById("customIconInput").value = "";
+      document.getElementById("selectedIconLabel").textContent = `Selected: ${emoji} ${label}`;
+      renderIconPresetGrid(emoji);
     };
 
-    window.handleCustomIcon = function(val) {
-      const trimmed = (val || "").trim();
-      if (trimmed) {
-        selectSportIcon(trimmed, "Custom Icon");
-      }
+    window.selectCustomIcon = function(val) {
+      const clean = (val || "").trim();
+      if (!clean) return;
+      document.getElementById("sportIconValue").value = clean;
+      document.getElementById("selectedIconLabel").textContent = `Selected: ${clean} Custom`;
+      renderIconPresetGrid("");
     };
 
-    function renderSports() {
-      const filterGender = document.getElementById("filterGender").value;
-      const filtered = filterGender === "ALL"
-        ? sportsList
-        : sportsList.filter(s => s.gender === filterGender);
-
-      const grid = document.getElementById("sportsGrid");
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full soft-card p-10 text-center">
-            <p class="text-3xl mb-2">🏅</p>
-            <p class="font-extrabold text-slate-700 text-sm">No sport events found for this filter</p>
-            <p class="text-xs text-slate-400 mt-1">Click "+ Add New Sport" to create a new event.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(sp => {
-        const genderBadge = sp.gender === "Male"
-          ? "bg-sky-100 text-sky-700"
-          : sp.gender === "Female"
-          ? "bg-pink-100 text-pink-700"
-          : "bg-purple-100 text-purple-700";
-
-        return `
-          <div class="soft-card p-5 flex flex-col justify-between gap-4 hover:border-pink-300 transition">
-            <div>
-              <!-- Top Row: Icon Badge + Tags -->
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-100 via-purple-100 to-sky-100 border border-pink-200/80 flex items-center justify-center text-2xl shadow-sm shrink-0">
-                    ${sp.icon || "🏆"}
-                  </div>
-                  <div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${genderBadge}">${sp.gender}</span>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${sp.keyStage}</span>
-                    </div>
-                    <h3 class="font-extrabold text-slate-800 text-base mt-1 leading-snug">${sp.name}</h3>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Info Grid -->
-              <div class="mt-4 p-3 rounded-2xl bg-pink-50/40 border border-pink-100/80 grid grid-cols-2 gap-2.5 text-xs">
-                <div>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Quota / House</span>
-                  <span class="font-extrabold text-slate-700">${sp.mainPlayers} Main + ${sp.reservePlayers} Res</span>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Format</span>
-                  <span class="font-extrabold text-purple-700">${sp.format}</span>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Date & Time</span>
-                  <span class="font-semibold text-slate-700">${sp.date} • ${sp.startTime}</span>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Venue</span>
-                  <span class="font-semibold text-slate-700 truncate block">${sp.venue}</span>
-                </div>
-              </div>
-
-              <!-- Referee & Status -->
-              <div class="mt-3 flex items-center justify-between text-[11px]">
-                <span class="text-slate-500 font-semibold"> whistle/Ref: <b class="text-slate-700">${sp.referee || "TBA"}</b></span>
-                <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold text-[10px]">${sp.status}</span>
-              </div>
-            </div>
-
-            <!-- Card Footer Actions -->
-            <div class="pt-3 border-t border-pink-100/80 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-amber-700">
-                ${sp.includeReserves ? "🥇 Reserves get medals" : "🥇 Main squad medals only"}
-              </span>
-              <div class="flex items-center gap-1.5">
-                <button onclick="editSport('${sp.id}')" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 text-xs font-extrabold transition">
-                  Edit
-                </button>
-                <button onclick="deleteSport('${sp.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
-                  ✕
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
+    function populateStaffDatalist() {
+      const dl = document.getElementById("staffOptionsList");
+      const staff = state.staff || state.staffDirectory || [];
+      dl.innerHTML = staff.map(s => `<option value="${s.fullName || s.name || s.email}">${s.duty ? "Duty: " + s.duty : ""}</option>`).join("");
     }
 
-    window.openSportModal = function() {
-      document.getElementById("editSportId").value = "";
-      document.getElementById("sportForm").reset();
-      document.getElementById("modalTitle").textContent = "Add New Sport Event";
-      document.getElementById("customIconInput").value = "";
-      selectSportIcon("⚽", "Football");
-      document.getElementById("sportModal").classList.remove("hidden");
-      document.getElementById("sportModal").classList.add("flex");
-    };
+    window.openSportModal = function(sportId = null) {
+      populateStaffDatalist();
+      const form = document.getElementById("sportForm");
+      form.reset();
 
-    window.editSport = function(id) {
-      const sp = sportsList.find(item => item.id === id);
-      if (!sp) return;
-      document.getElementById("editSportId").value = sp.id;
-      document.getElementById("modalTitle").textContent = "Edit Sport Event";
-      document.getElementById("sportName").value = sp.name;
-      document.getElementById("sportGender").value = sp.gender;
-      document.getElementById("sportKeyStage").value = sp.keyStage;
-      document.getElementById("mainPlayers").value = sp.mainPlayers;
-      document.getElementById("reservePlayers").value = sp.reservePlayers;
-      document.getElementById("includeReserves").checked = sp.includeReserves;
-      document.getElementById("tournamentFormat").value = sp.format;
-      document.getElementById("bronzeQuota").value = sp.bronzeQuota;
-      document.getElementById("sportVenue").value = sp.venue;
-      document.getElementById("matchDate").value = sp.date;
-      document.getElementById("startTime").value = sp.startTime;
-      document.getElementById("endTime").value = sp.endTime;
-      document.getElementById("eventStatus").value = sp.status;
-      document.getElementById("assignedReferee").value = sp.referee;
-      document.getElementById("sportNotes").value = sp.notes || "";
-      document.getElementById("customIconInput").value = "";
-      selectSportIcon(sp.icon || "⚽");
+      if (sportId) {
+        const sp = (state.sports || []).find(s => s.id === sportId);
+        if (!sp) return;
+        document.getElementById("modalTitle").textContent = "Edit Sport Event";
+        document.getElementById("editSportId").value = sp.id;
+        document.getElementById("sportName").value = sp.name || "";
+        document.getElementById("sportGender").value = sp.gender || "Male";
+        document.getElementById("sportYearStage").value = sp.yearKeyStage || sp.yearGroup || "";
+        document.getElementById("mainQuota").value = sp.mainQuota ?? 5;
+        document.getElementById("reserveQuota").value = sp.reserveQuota ?? 2;
+        document.getElementById("includeReserves").checked = sp.includeReserves !== false;
+        document.getElementById("tournamentFormat").value = sp.format || "Round Robin";
+        document.getElementById("bronzeQuota").value = String(sp.bronzeQuota || 1);
+        document.getElementById("sportVenue").value = sp.venue || "";
+        document.getElementById("sportDate").value = sp.date || "";
+        document.getElementById("startTime").value = sp.startTime || "09:00";
+        document.getElementById("endTime").value = sp.endTime || "12:00";
+        document.getElementById("sportStatus").value = sp.status || "Open for Registration";
+        document.getElementById("sportReferee").value = sp.referee || "";
+        document.getElementById("sportNotes").value = sp.notes || "";
+
+        const icon = getSportIcon(sp);
+        document.getElementById("sportIconValue").value = icon;
+        const foundPreset = SPORT_ICONS.find(i => i.emoji === icon);
+        document.getElementById("selectedIconLabel").textContent = `Selected: ${icon} ${foundPreset ? foundPreset.label : "Custom"}`;
+        renderIconPresetGrid(foundPreset ? icon : "");
+        if (!foundPreset) document.getElementById("customIconInput").value = icon;
+      } else {
+        document.getElementById("modalTitle").textContent = "Add New Sport Event";
+        document.getElementById("editSportId").value = "";
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("sportDate").value = today;
+        selectPresetIcon("⚽", "Football");
+      }
 
       document.getElementById("sportModal").classList.remove("hidden");
       document.getElementById("sportModal").classList.add("flex");
@@ -555,61 +447,152 @@
       document.getElementById("sportModal").classList.remove("flex");
     };
 
-    window.saveSport = function(e) {
+    window.saveSportEvent = function(e) {
       e.preventDefault();
       const editId = document.getElementById("editSportId").value;
-      const payload = {
-        id: editId || "sp_" + Date.now(),
+      const sportObj = {
+        id: editId || "sport_" + Date.now(),
+        icon: document.getElementById("sportIconValue").value || "🏆",
         name: document.getElementById("sportName").value.trim(),
-        icon: document.getElementById("selectedIconValue").value || "⚽",
         gender: document.getElementById("sportGender").value,
-        keyStage: document.getElementById("sportKeyStage").value.trim(),
-        mainPlayers: Number(document.getElementById("mainPlayers").value),
-        reservePlayers: Number(document.getElementById("reservePlayers").value),
+        yearKeyStage: document.getElementById("sportYearStage").value.trim(),
+        mainQuota: parseInt(document.getElementById("mainQuota").value, 10) || 1,
+        reserveQuota: parseInt(document.getElementById("reserveQuota").value, 10) || 0,
         includeReserves: document.getElementById("includeReserves").checked,
         format: document.getElementById("tournamentFormat").value,
-        bronzeQuota: document.getElementById("bronzeQuota").value,
+        bronzeQuota: parseInt(document.getElementById("bronzeQuota").value, 10) || 1,
         venue: document.getElementById("sportVenue").value.trim(),
-        date: document.getElementById("matchDate").value,
+        date: document.getElementById("sportDate").value,
         startTime: document.getElementById("startTime").value,
         endTime: document.getElementById("endTime").value,
-        status: document.getElementById("eventStatus").value,
-        referee: document.getElementById("assignedReferee").value.trim(),
+        status: document.getElementById("sportStatus").value,
+        referee: document.getElementById("sportReferee").value.trim(),
         notes: document.getElementById("sportNotes").value.trim()
       };
 
       if (editId) {
-        const idx = sportsList.findIndex(s => s.id === editId);
-        if (idx !== -1) sportsList[idx] = payload;
-        showToast(`Updated "${payload.icon} ${payload.name}" successfully!`);
+        const idx = state.sports.findIndex(s => s.id === editId);
+        if (idx !== -1) {
+          sportObj.standings = state.sports[idx].standings || null;
+          state.sports[idx] = sportObj;
+        }
       } else {
-        sportsList.unshift(payload);
-        showToast(`Added "${payload.icon} ${payload.name}" to Sport List!`);
+        state.sports.push(sportObj);
       }
 
+      saveState();
       closeSportModal();
       renderSports();
     };
 
-    window.deleteSport = function(id) {
-      const target = sportsList.find(s => s.id === id);
-      sportsList = sportsList.filter(s => s.id !== id);
+    window.deleteSportEvent = function(id) {
+      if (!confirm("Are you sure you want to delete this sport event?")) return;
+      state.sports = (state.sports || []).filter(s => s.id !== id);
+      saveState();
       renderSports();
-      if (target) showToast(`Removed "${target.icon} ${target.name}".`);
     };
 
-    function showToast(msg) {
-      const el = document.getElementById("toastBanner");
-      document.getElementById("toastText").textContent = msg;
-      el.classList.remove("hidden");
-    }
-    window.hideToast = function() {
-      document.getElementById("toastBanner").classList.add("hidden");
+    window.renderSports = function() {
+      const genderFilter = document.getElementById("filterGender").value;
+      const list = (state.sports || []).filter(sp => genderFilter === "ALL" || sp.gender === genderFilter);
+      const grid = document.getElementById("sportsGrid");
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full soft-card py-12 px-6 text-center">
+            <div class="text-4xl mb-2">🏅</div>
+            <h3 class="font-extrabold text-slate-800 text-base">No Sport Events Found</h3>
+            <p class="text-xs text-slate-500 mt-1">Click "+ Add New Sport" to create a sport division and pick its sport icon.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(sp => {
+        const icon = getSportIcon(sp);
+
+        let genderBadge = "bg-sky-100 text-sky-700";
+        if (sp.gender === "Female") genderBadge = "bg-pink-100 text-pink-700";
+        else if (sp.gender === "Mixed") genderBadge = "bg-purple-100 text-purple-700";
+
+        let statusBadge = "bg-teal-100 text-teal-800";
+        if (sp.status === "Registration Closed") statusBadge = "bg-amber-100 text-amber-800";
+        else if (sp.status === "In Progress") statusBadge = "bg-purple-100 text-purple-800";
+        else if (sp.status === "Completed") statusBadge = "bg-slate-200 text-slate-700";
+
+        return `
+          <div class="soft-card p-5 flex flex-col justify-between gap-4 hover:border-pink-300 transition">
+            <div>
+              <!-- Top Row: Sport Icon + Title + Badges -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-100 via-purple-100 to-sky-100 border border-pink-200/70 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                  ${icon}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${genderBadge}">${sp.gender}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">${sp.yearKeyStage || "All Years"}</span>
+                  </div>
+                  <h3 class="font-extrabold text-slate-800 text-base mt-1 truncate">${sp.name}</h3>
+                </div>
+              </div>
+
+              <!-- Info Box -->
+              <div class="mt-4 p-3 rounded-2xl bg-pink-50/40 border border-pink-100/80 grid grid-cols-2 gap-y-2 gap-x-3 text-xs">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Quota / House</span>
+                  <span class="font-extrabold text-slate-700">${sp.mainQuota} Main + ${sp.reserveQuota} Res</span>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Format</span>
+                  <span class="font-extrabold text-purple-700">${sp.format || "Round Robin"}</span>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Date & Time</span>
+                  <span class="font-bold text-slate-700">${sp.date || "TBD"} ${sp.startTime ? "• " + sp.startTime : ""}</span>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Venue</span>
+                  <span class="font-bold text-slate-700 truncate block">${sp.venue || "Main Field"}</span>
+                </div>
+              </div>
+
+              <!-- Referee & Status -->
+              <div class="mt-3 flex items-center justify-between gap-2 text-[11px]">
+                <span class="text-slate-500 font-semibold truncate">Whistle / Ref: <b class="text-slate-700">${sp.referee || "TBD"}</b></span>
+                <span class="px-2.5 py-0.5 rounded-full font-extrabold shrink-0 ${statusBadge}">${sp.status || "Open for Registration"}</span>
+              </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="pt-3 border-t border-pink-100 flex items-center justify-between text-xs">
+              <span class="text-[11px] font-bold text-amber-700">
+                🏅 ${sp.includeReserves !== false ? "Reserves get medals" : "Main squad medals only"}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openSportModal('${sp.id}')" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 font-extrabold transition">Edit</button>
+                <button onclick="deleteSportEvent('${sp.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold transition">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
     };
 
-    // Init
-    renderIconPicker("⚽");
     renderSports();
+
+    if (db) {
+      onSnapshot(doc(db, "sportday_public", "ips_krungthonburi_state"), (snap) => {
+        if (snap.exists()) {
+          const remote = snap.data();
+          if (Array.isArray(remote.sports)) {
+            state.sports = remote.sports;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderSports();
+          }
+        }
+      });
+    }
   </script>
 </body>
 </html>
