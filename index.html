@@ -43,6 +43,7 @@
   <!-- Top Navigation Bar -->
   <header class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
       <a href="index.html" class="flex items-center gap-3 shrink-0">
         <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
              onerror="this.onerror=null; this.src='IPS logo.png';"
@@ -54,6 +55,7 @@
         </div>
       </a>
 
+      <!-- Dynamic Navigation Menu -->
       <nav id="topNavLinks" class="hidden lg:flex items-center gap-1 bg-pink-50/70 p-1 rounded-xl border border-pink-100">
         <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm">Dashboard</a>
         <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Results</a>
@@ -61,12 +63,15 @@
         <a href="mvp.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">MVP</a>
       </nav>
 
+      <!-- Right Controls -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           <span>Staff Sheet</span>
         </button>
 
         <button id="btnDocsGuidelines" onclick="openDocsModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
           <span>Documents / Guidelines</span>
         </button>
 
@@ -79,9 +84,16 @@
       </div>
     </div>
 
-    <div id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs"></div>
+    <!-- Mobile Menu Strip -->
+    <div id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white">Dashboard</a>
+      <a href="results.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Results</a>
+      <a href="medals.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Medals</a>
+      <a href="mvp.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">MVP</a>
+    </div>
   </header>
 
+  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- Live Notice Marquee Banner -->
@@ -103,7 +115,7 @@
     <!-- Access Mode & Login Portal Banner -->
     <div class="soft-card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+        <div id="modeIconWrap" class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div>
@@ -116,9 +128,15 @@
       </div>
 
       <div class="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
-        <a href="results.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200/80 text-sky-700 border border-sky-200 text-xs font-extrabold transition">Live Results</a>
-        <a href="medals.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-800 border border-amber-200 text-xs font-extrabold transition">Medal Summary</a>
-        <a href="mvp.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-pink-100 hover:bg-pink-200/80 text-pink-700 border border-pink-200 text-xs font-extrabold transition">👑 MVP Leaderboard</a>
+        <a href="results.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200/80 text-sky-700 border border-sky-200 text-xs font-extrabold transition">
+          Live Results
+        </a>
+        <a href="medals.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
+          Medal Summary
+        </a>
+        <a href="mvp.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-pink-100 hover:bg-pink-200/80 text-pink-700 border border-pink-200 text-xs font-extrabold transition">
+          👑 MVP Leaderboard
+        </a>
         <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
           <span class="w-4 h-4 rounded-full bg-white text-pink-500 flex items-center justify-center font-black text-[10px]">G</span>
           <span>Staff / Student Sign In</span>
@@ -135,6 +153,7 @@
             📄 Documents & Duties Guidelines (<span id="docBadgeCount">0</span>)
           </button>
 
+          <!-- Super Admin Data Controls -->
           <button id="btnSuperBackup" onclick="handleSuperBackupData()" class="hidden px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-200 text-[11px] font-extrabold transition">
             💾 Backup Data
           </button>
@@ -290,7 +309,9 @@
           <p class="text-xs text-slate-500">Synced directly from Google Sheet (Column F: Duty)</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="syncGoogleSheetStaff(true)" class="px-3 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold transition">Sync Sheet Now</button>
+          <button onclick="syncGoogleSheetStaff(true)" class="px-3 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold transition">
+            Sync Sheet Now
+          </button>
           <button onclick="closeStaffModal()" class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 flex items-center justify-center text-pink-700 font-bold">✕</button>
         </div>
       </div>
@@ -396,7 +417,7 @@
     const SHEET_ID = "1jCi_4xsaysWc_v7aVP2CDCNtVYiRNyk8r8WBAWyQsKY";
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
-    const SUPER_ADMIN_EMAILS = ["thananate@ips.ac.th"];
+    const SUPER_ADMIN_EMAILS = ["thepsintopskul.thananate@ips.ac.th"];
     const DEFAULT_NOTICE = "Welcome to IPS Sport Day Krungthonburi! Follow live house standings, tournament results, and MVP rankings.";
 
     const DEFAULT_HOUSES = [
@@ -545,6 +566,7 @@
       return currentUser && normalizeRole(currentUser.email, currentUser.role) === "super_admin";
     }
 
+    // Super Admin: Download Full JSON Backup
     window.handleSuperBackupData = function() {
       if (!isSuperAdmin()) {
         alert("Access Denied: Only Super Admin can backup tournament data.");
@@ -581,6 +603,7 @@
       URL.revokeObjectURL(url);
     };
 
+    // Super Admin: Trigger Restore File Picker
     window.triggerRestoreFile = function() {
       if (!isSuperAdmin()) {
         alert("Access Denied: Only Super Admin can restore backup data.");
@@ -589,6 +612,7 @@
       document.getElementById("restoreFileInput").click();
     };
 
+    // Super Admin: Restore Full JSON Backup
     window.handleSuperRestoreData = function(e) {
       const file = e.target.files && e.target.files[0];
       e.target.value = "";
@@ -601,7 +625,7 @@
           const restored = parsed.data || parsed;
 
           if (!restored || typeof restored !== "object" || !Array.isArray(restored.sports) || !Array.isArray(restored.matches)) {
-            alert("Invalid backup file format.");
+            alert("Invalid backup file format. Please select a valid IPS_SportDay_Backup JSON file.");
             return;
           }
 
@@ -633,6 +657,7 @@
       reader.readAsText(file);
     };
 
+    // Super Admin: Reset All Tournament Data
     window.handleAdminResetAll = async function() {
       if (!isSuperAdmin()) {
         alert("Access Denied: Only Super Admin accounts can reset all tournament data.");
@@ -641,6 +666,7 @@
 
       const firstConfirm = confirm(
         "⚠️ SUPER ADMIN WARNING: Reset All Tournament Data?\n\n" +
+        "Tip: Click '💾 Backup Data' first if you want to save a copy.\n\n" +
         "This will permanently clear:\n" +
         "• All Sport Events & Standings\n" +
         "• All Match Schedules & Scores\n" +
