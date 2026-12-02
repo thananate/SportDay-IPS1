@@ -43,7 +43,6 @@
   <!-- Top Navigation Bar -->
   <header class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand -->
       <a href="index.html" class="flex items-center gap-3 shrink-0">
         <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
              onerror="this.onerror=null; this.src='IPS logo.png';"
@@ -55,7 +54,6 @@
         </div>
       </a>
 
-      <!-- Dynamic Navigation Menu (Filtered by Login State) -->
       <nav id="topNavLinks" class="hidden lg:flex items-center gap-1 bg-pink-50/70 p-1 rounded-xl border border-pink-100">
         <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm">Dashboard</a>
         <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Results</a>
@@ -63,15 +61,12 @@
         <a href="mvp.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">MVP</a>
       </nav>
 
-      <!-- Right Controls: Staff Sheet + Documents & Guidelines + Pastel Sign In Button -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           <span>Staff Sheet</span>
         </button>
 
         <button id="btnDocsGuidelines" onclick="openDocsModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
           <span>Documents / Guidelines</span>
         </button>
 
@@ -84,19 +79,12 @@
       </div>
     </div>
 
-    <!-- Mobile Menu Strip -->
-    <div id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs">
-      <a href="index.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white">Dashboard</a>
-      <a href="results.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Results</a>
-      <a href="medals.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Medals</a>
-      <a href="mvp.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">MVP</a>
-    </div>
+    <div id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs"></div>
   </header>
 
-  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Live Notice Marquee Banner (Extra Large Text with Full Descender Padding) -->
+    <!-- Live Notice Marquee Banner -->
     <div id="liveNoticeBar" class="bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-purple-200/60 flex items-center gap-4 transition-all">
       <span id="liveNoticeBadge" class="px-3.5 py-2 rounded-xl bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-yellow-200 animate-ping"></span>
@@ -115,7 +103,7 @@
     <!-- Access Mode & Login Portal Banner -->
     <div class="soft-card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div id="modeIconWrap" class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div>
@@ -128,15 +116,9 @@
       </div>
 
       <div class="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
-        <a href="results.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200/80 text-sky-700 border border-sky-200 text-xs font-extrabold transition">
-          Live Results
-        </a>
-        <a href="medals.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
-          Medal Summary
-        </a>
-        <a href="mvp.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-pink-100 hover:bg-pink-200/80 text-pink-700 border border-pink-200 text-xs font-extrabold transition">
-          👑 MVP Leaderboard
-        </a>
+        <a href="results.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200/80 text-sky-700 border border-sky-200 text-xs font-extrabold transition">Live Results</a>
+        <a href="medals.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-800 border border-amber-200 text-xs font-extrabold transition">Medal Summary</a>
+        <a href="mvp.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-pink-100 hover:bg-pink-200/80 text-pink-700 border border-pink-200 text-xs font-extrabold transition">👑 MVP Leaderboard</a>
         <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
           <span class="w-4 h-4 rounded-full bg-white text-pink-500 flex items-center justify-center font-black text-[10px]">G</span>
           <span>Staff / Student Sign In</span>
@@ -144,7 +126,7 @@
       </div>
     </div>
 
-    <!-- Staff / Student Quick Module Launcher (ONLY VISIBLE WHEN SIGNED IN) -->
+    <!-- Staff / Student Quick Module Launcher -->
     <section id="staffModulesSection" class="hidden space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Internal Tournament Modules (@ips.ac.th Authorized)</h3>
@@ -152,12 +134,22 @@
           <button onclick="openDocsModal()" class="px-3 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[11px] font-extrabold transition">
             📄 Documents & Duties Guidelines (<span id="docBadgeCount">0</span>)
           </button>
+
+          <button id="btnSuperBackup" onclick="handleSuperBackupData()" class="hidden px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-200 text-[11px] font-extrabold transition">
+            💾 Backup Data
+          </button>
+          <button id="btnSuperRestore" onclick="triggerRestoreFile()" class="hidden px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold transition">
+            ♻️ Restore Backup
+          </button>
+          <input type="file" id="restoreFileInput" accept=".json" class="hidden" onchange="handleSuperRestoreData(event)" />
           <button id="btnAdminResetAll" onclick="handleAdminResetAll()" class="hidden px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-200 text-[11px] font-extrabold transition">
             ⚠️ Reset All Data
           </button>
+
           <span id="staffRoleTag" class="text-xs font-bold text-pink-600"></span>
         </div>
       </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <a href="sports.html" class="soft-card p-4 hover:border-purple-300 transition group">
           <div class="flex items-center justify-between mb-2">
@@ -229,15 +221,11 @@
         </div>
       </div>
 
-      <div id="todayMatchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="todayMatchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- Dynamic IPS House Cards (Large Medal Icons) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="houseCardsGrid">
-      <!-- Rendered by JS -->
-    </section>
+    <!-- Dynamic IPS House Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="houseCardsGrid"></section>
 
     <!-- KPI Summary Row -->
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -287,9 +275,7 @@
       <div class="soft-card p-5 flex flex-col">
         <h3 class="font-extrabold text-slate-800 text-base">Official House Leaderboard</h3>
         <p class="text-xs text-slate-500 mb-4">Ranked by total points & event gold medals</p>
-        <div id="leaderboardList" class="space-y-3 flex-1">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="leaderboardList" class="space-y-3 flex-1"></div>
       </div>
     </section>
 
@@ -304,9 +290,7 @@
           <p class="text-xs text-slate-500">Synced directly from Google Sheet (Column F: Duty)</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="syncGoogleSheetStaff(true)" class="px-3 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold transition">
-            Sync Sheet Now
-          </button>
+          <button onclick="syncGoogleSheetStaff(true)" class="px-3 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold transition">Sync Sheet Now</button>
           <button onclick="closeStaffModal()" class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 flex items-center justify-center text-pink-700 font-bold">✕</button>
         </div>
       </div>
@@ -328,7 +312,6 @@
   <!-- Documents & Duties Guidelines Modal -->
   <div id="docsModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
-      <!-- Header -->
       <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-purple-50 via-pink-50 to-teal-50">
         <div>
           <h3 class="font-extrabold text-slate-800 text-base sm:text-lg">📄 Documents & Duties Guidelines</h3>
@@ -337,9 +320,7 @@
         <button onclick="closeDocsModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-100 flex items-center justify-center text-slate-500 hover:text-pink-600 font-bold transition">✕</button>
       </div>
 
-      <!-- Body -->
       <div class="p-6 overflow-y-auto space-y-5 text-xs flex-1">
-        <!-- Upload Box -->
         <form onsubmit="handleUploadDocument(event)" class="p-4 rounded-2xl bg-pink-50/50 border border-pink-100 space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="font-extrabold text-slate-800">+ Upload New Document or Duties Guideline</h4>
@@ -376,7 +357,6 @@
           </div>
         </form>
 
-        <!-- Search & Sort Controls -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-2 flex-1">
             <input type="text" id="docSearchInput" oninput="renderDocsList()" placeholder="🔍 Search title, category, or uploader..." class="w-full sm:max-w-xs px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300" />
@@ -393,10 +373,7 @@
           </div>
         </div>
 
-        <!-- File List -->
-        <div id="docsFileList" class="space-y-2.5">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="docsFileList" class="space-y-2.5"></div>
       </div>
     </div>
   </div>
@@ -419,6 +396,7 @@
     const SHEET_ID = "1jCi_4xsaysWc_v7aVP2CDCNtVYiRNyk8r8WBAWyQsKY";
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
+    const SUPER_ADMIN_EMAILS = ["thananate@ips.ac.th"];
     const DEFAULT_NOTICE = "Welcome to IPS Sport Day Krungthonburi! Follow live house standings, tournament results, and MVP rankings.";
 
     const DEFAULT_HOUSES = [
@@ -434,6 +412,14 @@
       auth = getAuth(app);
       db = getFirestore(app);
     } catch (e) { console.warn("Firebase init warning:", e); }
+
+    function normalizeRole(email, rawRole) {
+      const cleanEmail = (email || "").toLowerCase().trim();
+      if (SUPER_ADMIN_EMAILS.includes(cleanEmail)) return "super_admin";
+      const r = (rawRole || "teacher").toString().toLowerCase().trim().replace(/\s+/g, "_");
+      if (r === "superadmin" || r === "super_admin") return "super_admin";
+      return r;
+    }
 
     function normalizeHouse(h, idx = 0) {
       if (!h) return null;
@@ -464,10 +450,15 @@
     let currentUser = null;
     try {
       currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null") || state.currentUser || null;
+      if (currentUser && currentUser.email) {
+        currentUser.role = normalizeRole(currentUser.email, currentUser.role);
+        localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      }
     } catch (e) { currentUser = null; }
 
     let chartInstance = null;
     let matchFilterMode = "today";
+    let ignoreSnapshotUntil = 0;
 
     function loadState() {
       try {
@@ -522,7 +513,7 @@
       return val;
     }
 
-    function saveState() {
+    async function saveState(forceOverwrite = false) {
       if (!state.notice) state.notice = DEFAULT_NOTICE;
       state.houses = getHouses();
       if (!Array.isArray(state.documents)) state.documents = [];
@@ -530,6 +521,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
       if (db && currentUser) {
+        ignoreSnapshotUntil = Date.now() + 3000;
         const payload = sanitizeForFirestore({
           notice: state.notice || DEFAULT_NOTICE,
           houses: state.houses,
@@ -540,26 +532,120 @@
           documents: state.documents || [],
           awards: state.awards || {}
         });
-        setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, { merge: true })
-          .catch(err => console.warn("Firestore sync skipped:", err));
+        try {
+          await setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, forceOverwrite ? {} : { merge: true });
+        } catch (err) {
+          console.error("Firestore sync error:", err);
+          alert("⚠️ Cloud sync warning: " + err.message);
+        }
       }
     }
 
-    // Admin-Only Reset All Tournament Data (Sports, Matches, Registrations, Awards)
+    function isSuperAdmin() {
+      return currentUser && normalizeRole(currentUser.email, currentUser.role) === "super_admin";
+    }
+
+    window.handleSuperBackupData = function() {
+      if (!isSuperAdmin()) {
+        alert("Access Denied: Only Super Admin can backup tournament data.");
+        return;
+      }
+
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}_${String(now.getHours()).padStart(2, "0")}-${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const backupPayload = {
+        exportedAt: now.toISOString(),
+        exportedBy: currentUser.email,
+        portal: "IPS Sport Day Krungthonburi",
+        data: {
+          notice: state.notice || DEFAULT_NOTICE,
+          houses: getHouses(),
+          sports: state.sports || [],
+          matches: state.matches || [],
+          registrations: state.registrations || [],
+          awards: state.awards || {},
+          documents: state.documents || [],
+          staff: state.staff || []
+        }
+      };
+
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `IPS_SportDay_Backup_${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    window.triggerRestoreFile = function() {
+      if (!isSuperAdmin()) {
+        alert("Access Denied: Only Super Admin can restore backup data.");
+        return;
+      }
+      document.getElementById("restoreFileInput").click();
+    };
+
+    window.handleSuperRestoreData = function(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file || !isSuperAdmin()) return;
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const restored = parsed.data || parsed;
+
+          if (!restored || typeof restored !== "object" || !Array.isArray(restored.sports) || !Array.isArray(restored.matches)) {
+            alert("Invalid backup file format.");
+            return;
+          }
+
+          const ok = confirm(
+            `♻️ Restore Backup File?\n\n` +
+            `File: ${file.name}\n` +
+            `• Sports: ${restored.sports.length} events\n` +
+            `• Matches: ${restored.matches.length} fixtures\n` +
+            `• Registrations: ${(restored.registrations || []).length} athletes\n\n` +
+            `This will overwrite current live data. Continue?`
+          );
+          if (!ok) return;
+
+          state.notice = restored.notice || state.notice || DEFAULT_NOTICE;
+          state.houses = normalizeHouseList(restored.houses || state.houses);
+          state.sports = restored.sports || [];
+          state.matches = restored.matches || [];
+          state.registrations = restored.registrations || [];
+          state.awards = restored.awards || {};
+          if (Array.isArray(restored.documents)) state.documents = restored.documents;
+
+          await saveState(true);
+          renderAll();
+          alert("✅ Backup data restored successfully!");
+        } catch (err) {
+          alert("Failed to read backup file: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    };
+
     window.handleAdminResetAll = async function() {
-      if (!currentUser || (currentUser.role || "").toLowerCase() !== "admin") {
-        alert("Access Denied: Only Admin accounts can reset tournament data.");
+      if (!isSuperAdmin()) {
+        alert("Access Denied: Only Super Admin accounts can reset all tournament data.");
         return;
       }
 
       const firstConfirm = confirm(
-        "⚠️ WARNING: Reset All Tournament Data?\n\n" +
+        "⚠️ SUPER ADMIN WARNING: Reset All Tournament Data?\n\n" +
         "This will permanently clear:\n" +
         "• All Sport Events & Standings\n" +
         "• All Match Schedules & Scores\n" +
         "• All Athlete Registrations & MVP Points\n" +
         "• All Medal Ceremony Pickup Records\n\n" +
-        "(House Colors, Staff Directory, and Documents/Guidelines will be kept.)\n\n" +
         "Click OK to continue."
       );
       if (!firstConfirm) return;
@@ -574,27 +660,16 @@
       state.matches = [];
       state.registrations = [];
       state.awards = {};
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
-      if (db) {
-        try {
-          await setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), {
-            sports: [],
-            matches: [],
-            registrations: [],
-            awards: {}
-          }, { merge: true });
-        } catch (err) {
-          console.warn("Firestore reset sync warning:", err);
-        }
-      }
-
+      await saveState(true);
       renderAll();
       alert("✅ All sports, match schedules, scores, and registrations have been cleared!");
     };
 
     function getHouseObj(houseId) {
-      if (!houseId) return { id: "TBD", name: "To Be Determined", colorName: "TBD", hex: "#cbd5e1" };
+      if (!houseId || houseId === "TBD" || houseId === "undefined") {
+        return { id: "TBD", name: "To Be Determined", colorName: "TBD", hex: "#cbd5e1" };
+      }
       const houses = getHouses();
       const key = houseId.toString().toUpperCase().trim();
       return houses.find(h => isSameHouse(key, h) || h.name.toUpperCase() === key) || { id: key, name: key, colorName: key, hex: "#c084fc" };
@@ -627,7 +702,8 @@
           const email = (c[0]?.v || "").toString().trim().toLowerCase();
           const fullName = (c[1]?.v || "").toString().trim();
           const department = (c[2]?.v || "").toString().trim();
-          const role = (c[3]?.v || "teacher").toString().trim().toLowerCase();
+          const rawRole = (c[3]?.v || "teacher").toString().trim().toLowerCase();
+          const role = normalizeRole(email, rawRole);
           const activeRaw = (c[4]?.v ?? true).toString().trim().toUpperCase();
           const duty = (c[5]?.v || "").toString().trim();
 
@@ -641,7 +717,7 @@
         if (staffList.length > 0) {
           state.staff = staffList;
           state.staffDirectory = staffList;
-          saveState();
+          await saveState(false);
           renderStaffTable();
           if (notify) alert(`Synced ${staffList.length} active staff members from Google Sheet.`);
         }
@@ -677,8 +753,16 @@
           email,
           name: matchedStaff.fullName || matchedStaff.name || displayName,
           department: matchedStaff.department || "",
-          role: (matchedStaff.role || matchedStaff.systemRole || "teacher").toLowerCase(),
+          role: normalizeRole(email, matchedStaff.role || matchedStaff.systemRole),
           duty: matchedStaff.duty || ""
+        };
+      } else if (SUPER_ADMIN_EMAILS.includes(email)) {
+        currentUser = {
+          email,
+          name: displayName,
+          department: "Administration",
+          role: "super_admin",
+          duty: "System Super Admin"
         };
       } else if (isStudentFormat) {
         currentUser = {
@@ -692,14 +776,13 @@
         if (auth) signOut(auth).catch(() => {});
         currentUser = null;
         localStorage.removeItem(USER_KEY);
-        saveState();
         renderAll();
-        alert(`Access Denied: "${email}" was not found in the IPS Staff Directory Google Sheet and does not match the student email format (firstname.sur@ips.ac.th).`);
+        alert(`Access Denied: "${email}" was not found in the IPS Staff Directory Google Sheet.`);
         return;
       }
 
       localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
-      saveState();
+      saveState(false);
       renderAll();
     }
 
@@ -707,7 +790,6 @@
       if (auth) await signOut(auth).catch(() => {});
       currentUser = null;
       localStorage.removeItem(USER_KEY);
-      saveState();
       renderAll();
     };
 
@@ -862,24 +944,19 @@
       const btnDocsGuidelines = document.getElementById("btnDocsGuidelines");
       const staffModulesSection = document.getElementById("staffModulesSection");
       const btnEditNotice = document.getElementById("btnEditNotice");
+      const btnSuperBackup = document.getElementById("btnSuperBackup");
+      const btnSuperRestore = document.getElementById("btnSuperRestore");
       const btnAdminResetAll = document.getElementById("btnAdminResetAll");
       const btnBannerSignIn = document.getElementById("btnBannerSignIn");
       const authArea = document.getElementById("authArea");
-
-      const liveNoticeBar = document.getElementById("liveNoticeBar");
-      const liveNoticeBadge = document.getElementById("liveNoticeBadge");
-      const liveNoticeWrap = document.getElementById("liveNoticeWrap");
-
-      liveNoticeBar.className = "bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-purple-200/60 flex items-center gap-4 transition-all";
-      liveNoticeBadge.className = "px-3.5 py-2 rounded-xl bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2";
-      liveNoticeWrap.className = "marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-relaxed py-2";
 
       const docCount = (state.documents || []).length;
       const docBadgeEl = document.getElementById("docBadgeCount");
       if (docBadgeEl) docBadgeEl.textContent = docCount;
 
       if (currentUser) {
-        const isAdmin = (currentUser.role || "").toLowerCase() === "admin";
+        const superAdmin = isSuperAdmin();
+        const roleLabel = currentUser.role.replace("_", " ").toUpperCase();
 
         btnStaffSheet.classList.remove("hidden");
         btnStaffSheet.classList.add("flex");
@@ -888,15 +965,24 @@
         staffModulesSection.classList.remove("hidden");
         btnBannerSignIn.classList.add("hidden");
 
-        if (isAdmin) btnAdminResetAll.classList.remove("hidden");
-        else btnAdminResetAll.classList.add("hidden");
+        if (superAdmin) {
+          btnSuperBackup.classList.remove("hidden");
+          btnSuperRestore.classList.remove("hidden");
+          btnAdminResetAll.classList.remove("hidden");
+        } else {
+          btnSuperBackup.classList.add("hidden");
+          btnSuperRestore.classList.add("hidden");
+          btnAdminResetAll.classList.add("hidden");
+        }
 
-        document.getElementById("modeBadge").textContent = `Signed In: ${currentUser.role.toUpperCase()}`;
-        document.getElementById("modeBadge").className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800";
+        document.getElementById("modeBadge").textContent = `Signed In: ${roleLabel}`;
+        document.getElementById("modeBadge").className = superAdmin
+          ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300"
+          : "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800";
         document.getElementById("modeDesc").textContent = `Welcome, ${currentUser.name} (${currentUser.email}). All tournament modules, MVP analytics, Staff Directory, and Documents/Guidelines are unlocked.`;
-        document.getElementById("staffRoleTag").textContent = `Role: ${currentUser.role.toUpperCase()}${currentUser.duty ? " • Duty: " + currentUser.duty : ""}`;
+        document.getElementById("staffRoleTag").textContent = `Role: ${roleLabel}${currentUser.duty ? " • Duty: " + currentUser.duty : ""}`;
 
-        const canEditNotice = ["admin", "pe_teacher"].includes(currentUser.role) || /notice|announcer/i.test(currentUser.duty || "");
+        const canEditNotice = ["super_admin", "admin", "pe_teacher"].includes(currentUser.role) || /notice|announcer/i.test(currentUser.duty || "");
         if (canEditNotice) btnEditNotice.classList.remove("hidden");
         else btnEditNotice.classList.add("hidden");
 
@@ -904,7 +990,7 @@
           <div class="flex items-center gap-2 bg-pink-50 px-3 py-1.5 rounded-xl border border-pink-200">
             <div class="text-right hidden sm:block">
               <p class="text-xs font-extrabold text-slate-800 leading-none">${currentUser.name}</p>
-              <p class="text-[10px] font-bold text-pink-600 uppercase mt-0.5">${currentUser.role}</p>
+              <p class="text-[10px] font-extrabold ${superAdmin ? "text-amber-600" : "text-pink-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
             <button onclick="handleSignOut()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-500 border border-pink-200 text-xs font-bold transition">Sign Out</button>
           </div>
@@ -916,6 +1002,8 @@
         btnDocsGuidelines.classList.remove("flex");
         staffModulesSection.classList.add("hidden");
         btnEditNotice.classList.add("hidden");
+        btnSuperBackup.classList.add("hidden");
+        btnSuperRestore.classList.add("hidden");
         btnAdminResetAll.classList.add("hidden");
         btnBannerSignIn.classList.remove("hidden");
 
@@ -1019,7 +1107,6 @@
       });
     }
 
-    // Staff Directory Modal
     window.openStaffModal = function() {
       if (!currentUser) return;
       renderStaffTable();
@@ -1046,7 +1133,6 @@
       `).join("");
     }
 
-    // Documents & Duties Guidelines Modal
     window.openDocsModal = function() {
       if (!currentUser) return;
       renderDocsList();
@@ -1085,23 +1171,14 @@
       const urlInput = document.getElementById("docUrlInput").value.trim();
       const file = fileInput.files && fileInput.files[0];
 
-      if (!title) {
-        alert("Please enter a Document Title.");
-        return;
-      }
-      if (!file && !urlInput) {
-        alert("Please attach a file or paste a Google Drive / document link.");
-        return;
-      }
+      if (!title) { alert("Please enter a Document Title."); return; }
+      if (!file && !urlInput) { alert("Please attach a file or paste a Google Drive / document link."); return; }
 
-      let fileData = null;
-      let fileName = "";
-      let fileSize = 0;
-      let mimeType = "";
+      let fileData = null, fileName = "", fileSize = 0, mimeType = "";
 
       if (file) {
         if (file.size > 720 * 1024) {
-          alert("File size exceeds 700 KB for direct cloud sync. Please upload the file to Google Drive and paste the share link in the URL box instead.");
+          alert("File size exceeds 700 KB for direct cloud sync. Please upload to Google Drive and paste the link.");
           return;
         }
         try {
@@ -1138,7 +1215,7 @@
 
       if (!Array.isArray(state.documents)) state.documents = [];
       state.documents.unshift(docRecord);
-      saveState();
+      await saveState(false);
 
       document.getElementById("docTitleInput").value = "";
       document.getElementById("docFileInput").value = "";
@@ -1159,24 +1236,11 @@
 
       if (item.fileData) {
         const win = window.open("", "_blank");
-        if (!win) {
-          alert("Popup blocked by browser. Please use the Download button instead.");
-          return;
-        }
+        if (!win) { alert("Popup blocked. Please use Download."); return; }
         if ((item.mimeType || "").startsWith("image/")) {
-          win.document.write(`
-            <html><head><title>${item.title}</title></head>
-            <body style="margin:0;background:#1e293b;display:flex;align-items:center;justify-content:center;min-height:100vh;">
-              <img src="${item.fileData}" style="max-width:96vw;max-height:96vh;border-radius:12px;" />
-            </body></html>
-          `);
+          win.document.write(`<html><head><title>${item.title}</title></head><body style="margin:0;background:#1e293b;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${item.fileData}" style="max-width:96vw;max-height:96vh;border-radius:12px;" /></body></html>`);
         } else if (item.mimeType === "application/pdf") {
-          win.document.write(`
-            <html><head><title>${item.title}</title></head>
-            <body style="margin:0;height:100vh;">
-              <iframe src="${item.fileData}" style="width:100%;height:100%;border:none;"></iframe>
-            </body></html>
-          `);
+          win.document.write(`<html><head><title>${item.title}</title></head><body style="margin:0;height:100vh;"><iframe src="${item.fileData}" style="width:100%;height:100%;border:none;"></iframe></body></html>`);
         } else {
           const a = document.createElement("a");
           a.href = item.fileData;
@@ -1203,10 +1267,10 @@
       }
     };
 
-    window.deleteDocument = function(docId) {
+    window.deleteDocument = async function(docId) {
       if (!confirm("Remove this document from the list?")) return;
       state.documents = (state.documents || []).filter(d => d.id !== docId);
-      saveState();
+      await saveState(false);
       renderDocsList();
       renderAll();
     };
@@ -1227,28 +1291,18 @@
         );
       }
 
-      if (sortMode === "newest") {
-        items.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
-      } else if (sortMode === "oldest") {
-        items.sort((a, b) => (a.uploadedAt || 0) - (b.uploadedAt || 0));
-      } else if (sortMode === "name") {
-        items.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
-      }
+      if (sortMode === "newest") items.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+      else if (sortMode === "oldest") items.sort((a, b) => (a.uploadedAt || 0) - (b.uploadedAt || 0));
+      else if (sortMode === "name") items.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
 
       document.getElementById("docTotalLabel").textContent = `${items.length} file${items.length === 1 ? "" : "s"}`;
 
       if (items.length === 0) {
-        listEl.innerHTML = `
-          <div class="py-10 text-center bg-pink-50/30 rounded-2xl border border-dashed border-pink-200">
-            <div class="text-3xl mb-1.5">📂</div>
-            <p class="font-extrabold text-slate-700 text-sm">No Documents or Guidelines Found</p>
-            <p class="text-xs text-slate-400 mt-0.5">Upload a PDF/Word file or paste a Google Drive link above to share with all staff.</p>
-          </div>
-        `;
+        listEl.innerHTML = `<div class="py-10 text-center bg-pink-50/30 rounded-2xl border border-dashed border-pink-200"><div class="text-3xl mb-1.5">📂</div><p class="font-extrabold text-slate-700 text-sm">No Documents or Guidelines Found</p></div>`;
         return;
       }
 
-      const isAdmin = currentUser && (currentUser.role || "").toLowerCase() === "admin";
+      const canAdminDelete = currentUser && ["super_admin", "admin"].includes(currentUser.role);
 
       listEl.innerHTML = items.map(d => {
         let catBadge = "bg-purple-100 text-purple-700";
@@ -1256,50 +1310,37 @@
         else if (d.category === "Sport Rules") catBadge = "bg-amber-100 text-amber-800";
         else if (d.category === "Schedule & Map") catBadge = "bg-sky-100 text-sky-700";
 
-        const canDelete = isAdmin || (currentUser && d.uploadedEmail === currentUser.email);
+        const canDelete = canAdminDelete || (currentUser && d.uploadedEmail === currentUser.email);
 
         return `
           <div class="p-3.5 rounded-2xl bg-white border border-pink-100 hover:border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
             <div class="flex items-start gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-100 to-purple-100 text-purple-700 flex items-center justify-center text-lg shrink-0 font-bold">
-                ${d.externalUrl && !d.fileData ? "🔗" : "📄"}
-              </div>
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-100 to-purple-100 text-purple-700 flex items-center justify-center text-lg shrink-0 font-bold">${d.externalUrl && !d.fileData ? "🔗" : "📄"}</div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${catBadge}">${d.category || "Document"}</span>
                   <span class="text-[11px] font-semibold text-slate-400">🕒 ${d.uploadedDateText || "Recent"}</span>
                 </div>
                 <h5 class="font-extrabold text-slate-800 text-sm mt-1 truncate">${d.title}</h5>
-                <p class="text-[11px] text-slate-500 mt-0.5 truncate">
-                  File: <b>${d.fileName}</b> ${d.fileSize ? `(${formatFileSize(d.fileSize)})` : ""} • Uploaded by <b>${d.uploadedBy || "Staff"}</b>
-                </p>
+                <p class="text-[11px] text-slate-500 mt-0.5 truncate">File: <b>${d.fileName}</b> ${d.fileSize ? `(${formatFileSize(d.fileSize)})` : ""} • Uploaded by <b>${d.uploadedBy || "Staff"}</b></p>
               </div>
             </div>
-
             <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-              <button type="button" onclick="previewDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-[11px] transition">
-                👁 View / Read
-              </button>
-              <button type="button" onclick="downloadDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-extrabold text-[11px] transition">
-                ⬇ Download
-              </button>
-              ${canDelete ? `
-                <button type="button" onclick="deleteDocument('${d.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px] transition" title="Delete">
-                  ✕
-                </button>
-              ` : ""}
+              <button type="button" onclick="previewDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-[11px] transition">👁 View / Read</button>
+              <button type="button" onclick="downloadDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-extrabold text-[11px] transition">⬇ Download</button>
+              ${canDelete ? `<button type="button" onclick="deleteDocument('${d.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px] transition">✕</button>` : ""}
             </div>
           </div>
         `;
       }).join("");
     };
 
-    window.editLiveNotice = function() {
+    window.editLiveNotice = async function() {
       if (!currentUser) return;
       const next = prompt("Enter Live Notice announcement text:", state.notice || DEFAULT_NOTICE);
       if (next !== null && next.trim() !== "") {
         state.notice = next.trim();
-        saveState();
+        await saveState(false);
         renderAll();
       }
     };
@@ -1309,14 +1350,15 @@
 
     if (db) {
       onSnapshot(doc(db, "sportday_public", "ips_krungthonburi_state"), (snap) => {
+        if (Date.now() < ignoreSnapshotUntil) return;
         if (snap.exists()) {
           const remote = snap.data();
           if (remote.notice) state.notice = remote.notice;
           if (Array.isArray(remote.houses) && remote.houses.length > 0) state.houses = normalizeHouseList(remote.houses);
-          if (remote.sports) state.sports = remote.sports;
-          if (remote.matches) state.matches = remote.matches;
-          if (remote.registrations) state.registrations = remote.registrations;
-          if (remote.staffDirectory) state.staff = remote.staffDirectory;
+          if (Array.isArray(remote.sports)) state.sports = remote.sports;
+          if (Array.isArray(remote.matches)) state.matches = remote.matches;
+          if (Array.isArray(remote.registrations)) state.registrations = remote.registrations;
+          if (Array.isArray(remote.staffDirectory)) state.staff = remote.staffDirectory;
           if (Array.isArray(remote.documents)) state.documents = remote.documents;
           if (remote.awards) state.awards = remote.awards;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
