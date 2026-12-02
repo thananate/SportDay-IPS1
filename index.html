@@ -20,8 +20,20 @@
       box-shadow: 0 8px 24px -4px rgba(244, 114, 182, 0.08), 0 4px 12px -2px rgba(167, 139, 250, 0.06);
       border: 1px solid rgba(251, 207, 232, 0.65);
     }
-    .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; padding: 0.25rem 0; }
-    .marquee-text { display: inline-block; padding-left: 100%; animation: marqueeAnim 24s linear infinite; }
+    .marquee-wrap {
+      overflow-x: hidden;
+      overflow-y: visible;
+      white-space: nowrap;
+      position: relative;
+      padding: 0.45rem 0;
+    }
+    .marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      line-height: 1.4;
+      padding-bottom: 0.15em;
+      animation: marqueeAnim 24s linear infinite;
+    }
     .marquee-wrap:hover .marquee-text { animation-play-state: paused; }
     @keyframes marqueeAnim { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
   </style>
@@ -90,7 +102,7 @@
         <span class="w-2.5 h-2.5 rounded-full bg-yellow-200 animate-ping"></span>
         Live Notice
       </span>
-      <div id="liveNoticeWrap" class="marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-normal py-1">
+      <div id="liveNoticeWrap" class="marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-relaxed py-2">
         <div id="liveNoticeText" class="marquee-text">
           Welcome to IPS Sport Day Krungthonburi! Follow live house standings, tournament results, and MVP rankings.
         </div>
@@ -136,9 +148,12 @@
     <section id="staffModulesSection" class="hidden space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Internal Tournament Modules (@ips.ac.th Authorized)</h3>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <button onclick="openDocsModal()" class="px-3 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[11px] font-extrabold transition">
             📄 Documents & Duties Guidelines (<span id="docBadgeCount">0</span>)
+          </button>
+          <button id="btnAdminResetAll" onclick="handleAdminResetAll()" class="hidden px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-200 text-[11px] font-extrabold transition">
+            ⚠️ Reset All Data
           </button>
           <span id="staffRoleTag" class="text-xs font-bold text-pink-600"></span>
         </div>
@@ -522,12 +537,61 @@
           matches: state.matches || [],
           registrations: state.registrations || [],
           staffDirectory: state.staff || [],
-          documents: state.documents || []
+          documents: state.documents || [],
+          awards: state.awards || {}
         });
         setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, { merge: true })
           .catch(err => console.warn("Firestore sync skipped:", err));
       }
     }
+
+    // Admin-Only Reset All Tournament Data (Sports, Matches, Registrations, Awards)
+    window.handleAdminResetAll = async function() {
+      if (!currentUser || (currentUser.role || "").toLowerCase() !== "admin") {
+        alert("Access Denied: Only Admin accounts can reset tournament data.");
+        return;
+      }
+
+      const firstConfirm = confirm(
+        "⚠️ WARNING: Reset All Tournament Data?\n\n" +
+        "This will permanently clear:\n" +
+        "• All Sport Events & Standings\n" +
+        "• All Match Schedules & Scores\n" +
+        "• All Athlete Registrations & MVP Points\n" +
+        "• All Medal Ceremony Pickup Records\n\n" +
+        "(House Colors, Staff Directory, and Documents/Guidelines will be kept.)\n\n" +
+        "Click OK to continue."
+      );
+      if (!firstConfirm) return;
+
+      const typed = prompt('Type "RESET" in all caps to confirm clearing all tournament data:');
+      if (typed !== "RESET") {
+        alert("Reset cancelled.");
+        return;
+      }
+
+      state.sports = [];
+      state.matches = [];
+      state.registrations = [];
+      state.awards = {};
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+      if (db) {
+        try {
+          await setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), {
+            sports: [],
+            matches: [],
+            registrations: [],
+            awards: {}
+          }, { merge: true });
+        } catch (err) {
+          console.warn("Firestore reset sync warning:", err);
+        }
+      }
+
+      renderAll();
+      alert("✅ All sports, match schedules, scores, and registrations have been cleared!");
+    };
 
     function getHouseObj(houseId) {
       if (!houseId) return { id: "TBD", name: "To Be Determined", colorName: "TBD", hex: "#cbd5e1" };
@@ -798,6 +862,7 @@
       const btnDocsGuidelines = document.getElementById("btnDocsGuidelines");
       const staffModulesSection = document.getElementById("staffModulesSection");
       const btnEditNotice = document.getElementById("btnEditNotice");
+      const btnAdminResetAll = document.getElementById("btnAdminResetAll");
       const btnBannerSignIn = document.getElementById("btnBannerSignIn");
       const authArea = document.getElementById("authArea");
 
@@ -805,22 +870,26 @@
       const liveNoticeBadge = document.getElementById("liveNoticeBadge");
       const liveNoticeWrap = document.getElementById("liveNoticeWrap");
 
-      // Extra large marquee with generous vertical padding so descenders (p, y, g, Thai vowels) never clip
       liveNoticeBar.className = "bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-purple-200/60 flex items-center gap-4 transition-all";
       liveNoticeBadge.className = "px-3.5 py-2 rounded-xl bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2";
-      liveNoticeWrap.className = "marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-normal py-1";
+      liveNoticeWrap.className = "marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-relaxed py-2";
 
       const docCount = (state.documents || []).length;
       const docBadgeEl = document.getElementById("docBadgeCount");
       if (docBadgeEl) docBadgeEl.textContent = docCount;
 
       if (currentUser) {
+        const isAdmin = (currentUser.role || "").toLowerCase() === "admin";
+
         btnStaffSheet.classList.remove("hidden");
         btnStaffSheet.classList.add("flex");
         btnDocsGuidelines.classList.remove("hidden");
         btnDocsGuidelines.classList.add("flex");
         staffModulesSection.classList.remove("hidden");
         btnBannerSignIn.classList.add("hidden");
+
+        if (isAdmin) btnAdminResetAll.classList.remove("hidden");
+        else btnAdminResetAll.classList.add("hidden");
 
         document.getElementById("modeBadge").textContent = `Signed In: ${currentUser.role.toUpperCase()}`;
         document.getElementById("modeBadge").className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800";
@@ -847,6 +916,7 @@
         btnDocsGuidelines.classList.remove("flex");
         staffModulesSection.classList.add("hidden");
         btnEditNotice.classList.add("hidden");
+        btnAdminResetAll.classList.add("hidden");
         btnBannerSignIn.classList.remove("hidden");
 
         document.getElementById("modeBadge").textContent = "Parent / Public Live Mode";
@@ -1248,6 +1318,7 @@
           if (remote.registrations) state.registrations = remote.registrations;
           if (remote.staffDirectory) state.staff = remote.staffDirectory;
           if (Array.isArray(remote.documents)) state.documents = remote.documents;
+          if (remote.awards) state.awards = remote.awards;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
           if (!document.getElementById("docsModal").classList.contains("hidden")) {
