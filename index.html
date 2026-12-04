@@ -1423,4 +1423,124 @@
     };
 
     window.downloadDocument = function(docId) {
-      const item = (state.documents || []).find(d => d.id === docId
+      const item = (state.documents || []).find(d => d.id === docId);
+      if (!item) return;
+
+      if (item.fileData) {
+        const a = document.createElement("a");
+        a.href = item.fileData;
+        a.download = item.fileName || item.title;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else if (item.externalUrl) {
+        window.open(item.externalUrl, "_blank", "noopener");
+      }
+    };
+
+    window.deleteDocument = async function(docId) {
+      if (!confirm("Remove this document from the list?")) return;
+      state.documents = (state.documents || []).filter(d => d.id !== docId);
+      await saveState(false);
+      renderDocsList();
+      renderAll();
+    };
+
+    window.renderDocsList = function() {
+      const listEl = document.getElementById("docsFileList");
+      const query = (document.getElementById("docSearchInput").value || "").toLowerCase().trim();
+      const sortMode = document.getElementById("docSortSelect").value || "newest";
+
+      let items = [...(state.documents || [])];
+
+      if (query) {
+        items = items.filter(d =>
+          (d.title || "").toLowerCase().includes(query) ||
+          (d.category || "").toLowerCase().includes(query) ||
+          (d.fileName || "").toLowerCase().includes(query) ||
+          (d.uploadedBy || "").toLowerCase().includes(query)
+        );
+      }
+
+      if (sortMode === "newest") items.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+      else if (sortMode === "oldest") items.sort((a, b) => (a.uploadedAt || 0) - (b.uploadedAt || 0));
+      else if (sortMode === "name") items.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+
+      document.getElementById("docTotalLabel").textContent = `${items.length} file${items.length === 1 ? "" : "s"}`;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="py-10 text-center bg-pink-50/30 rounded-2xl border border-dashed border-pink-200"><div class="text-3xl mb-1.5">📂</div><p class="font-extrabold text-slate-700 text-sm">No Documents or Guidelines Found</p></div>`;
+        return;
+      }
+
+      const canAdminDelete = currentUser && ["super_admin", "admin"].includes(currentUser.role);
+
+      listEl.innerHTML = items.map(d => {
+        let catBadge = "bg-purple-100 text-purple-700";
+        if (d.category === "Duties Guideline") catBadge = "bg-teal-100 text-teal-800";
+        else if (d.category === "Sport Rules") catBadge = "bg-amber-100 text-amber-800";
+        else if (d.category === "Schedule & Map") catBadge = "bg-sky-100 text-sky-700";
+
+        const canDelete = canAdminDelete || (currentUser && d.uploadedEmail === currentUser.email);
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-white border border-pink-100 hover:border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-100 to-purple-100 text-purple-700 flex items-center justify-center text-lg shrink-0 font-bold">${d.externalUrl && !d.fileData ? "🔗" : "📄"}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${catBadge}">${d.category || "Document"}</span>
+                  <span class="text-[11px] font-semibold text-slate-400">🕒 ${d.uploadedDateText || "Recent"}</span>
+                </div>
+                <h5 class="font-extrabold text-slate-800 text-sm mt-1 truncate">${d.title}</h5>
+                <p class="text-[11px] text-slate-500 mt-0.5 truncate">File: <b>${d.fileName}</b> ${d.fileSize ? `(${formatFileSize(d.fileSize)})` : ""} • Uploaded by <b>${d.uploadedBy || "Staff"}</b></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button type="button" onclick="previewDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-[11px] transition">👁 View / Read</button>
+              <button type="button" onclick="downloadDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-extrabold text-[11px] transition">⬇ Download</button>
+              ${canDelete ? `<button type="button" onclick="deleteDocument('${d.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px] transition">✕</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.editLiveNotice = async function() {
+      if (!currentUser) return;
+      const next = prompt("Enter Live Notice announcement text:", state.notice || DEFAULT_NOTICE);
+      if (next !== null && next.trim() !== "") {
+        state.notice = next.trim();
+        await saveState(false);
+        renderAll();
+      }
+    };
+
+    renderAll();
+    syncGoogleSheetStaff(false);
+
+    if (db) {
+      onSnapshot(doc(db, "sportday_public", "ips_krungthonburi_state"), (snap) => {
+        if (Date.now() < ignoreSnapshotUntil) return;
+        if (snap.exists()) {
+          const remote = snap.data();
+          if (remote.notice) state.notice = remote.notice;
+          if (Array.isArray(remote.houses) && remote.houses.length > 0) state.houses = normalizeHouseList(remote.houses);
+          if (Array.isArray(remote.sports)) state.sports = remote.sports;
+          if (Array.isArray(remote.matches)) state.matches = remote.matches;
+          if (Array.isArray(remote.registrations)) state.registrations = remote.registrations;
+          if (Array.isArray(remote.staffDirectory)) state.staff = remote.staffDirectory;
+          if (Array.isArray(remote.documents)) state.documents = remote.documents;
+          if (remote.activitiesData) state.activitiesData = remote.activitiesData;
+          if (remote.awards) state.awards = remote.awards;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          if (!document.getElementById("docsModal").classList.contains("hidden")) {
+            renderDocsList();
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
