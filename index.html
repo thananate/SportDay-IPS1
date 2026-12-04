@@ -41,44 +41,41 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar (Standard 8-Menu Layout matching medals.html) -->
-  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- Top Navigation Bar (Fixed-Slot 9-Menu Layout — No Shifting) -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
       <div class="flex items-center justify-between h-16 gap-2">
-        <!-- Brand -->
-        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <!-- Brand (Clean without Menu badge) -->
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0 w-[210px] xl:w-[235px]">
           <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
                onerror="this.onerror=null; this.src='IPS logo.png';"
                alt="IPS Logo"
-               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm" />
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-sm tracking-tight whitespace-nowrap">IPS Sport Day Krungthonburi</span>
-              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 1</span>
-            </div>
-            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate max-w-[200px]">Official House Standings & Live Portal</span>
+               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm shrink-0" />
+          <div class="min-w-0">
+            <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-xs sm:text-sm tracking-tight block truncate">IPS Sport Day Krungthonburi</span>
+            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate">Official House Standings & Live Portal</span>
           </div>
         </a>
 
-        <!-- Dynamic Navigation Menu (8 Menus in Exact Order) -->
-        <nav id="topNavLinks" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
-          <!-- Populated dynamically by role -->
+        <!-- Fixed-Position 9-Slot Navigation Grid -->
+        <nav id="topNavLinks" class="hidden lg:grid grid-cols-9 gap-1 flex-1 max-w-[920px] bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+          <!-- Populated in fixed slots -->
         </nav>
 
         <!-- Right Controls -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition whitespace-nowrap" title="Staff Directory & Duty Sheet">
+        <div class="flex items-center justify-end gap-1.5 shrink-0 min-w-[165px] xl:min-w-[210px]">
+          <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1 px-2 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-bold transition whitespace-nowrap" title="Staff Directory & Duty Sheet">
             <i data-lucide="users" class="w-3.5 h-3.5"></i>
-            <span class="hidden xl:inline">Staff Sheet</span>
+            <span class="hidden 2xl:inline">Staff</span>
           </button>
 
-          <button id="btnDocsGuidelines" onclick="openDocsModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition whitespace-nowrap" title="Documents & Duties Guidelines">
+          <button id="btnDocsGuidelines" onclick="openDocsModal()" class="hidden items-center gap-1 px-2 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-[11px] font-bold transition whitespace-nowrap" title="Documents & Duties Guidelines">
             <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-            <span class="hidden xl:inline">Docs</span>
+            <span class="hidden 2xl:inline">Docs</span>
           </button>
 
           <div id="authArea">
-            <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+            <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
               <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
               <span>Sign In (@ips.ac.th)</span>
             </button>
@@ -88,7 +85,7 @@
 
       <!-- Mobile Menu Strip -->
       <nav id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
-        <!-- Populated dynamically by role -->
+        <!-- Populated dynamically -->
       </nav>
     </div>
   </header>
@@ -123,28 +120,28 @@
             <h2 class="font-extrabold text-slate-800 text-sm sm:text-base">Portal Access & Login</h2>
             <span id="modeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">Parent / Public Live Mode</span>
           </div>
-          <p id="modeDesc" class="text-xs text-slate-500 mt-0.5">Public visitors can view today's schedule, live results, house standings, and MVP rankings. Teachers & students sign in with @ips.ac.th to unlock management menus.</p>
+          <p id="modeDesc" class="text-xs text-slate-500 mt-0.5">Public visitors can view match schedules, brackets, live results, house standings, and MVP rankings. Teachers, judges & students sign in with @ips.ac.th.</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
+        <a href="schedule.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-purple-100 hover:bg-purple-200/80 text-purple-700 border border-purple-200 text-xs font-extrabold transition">
+          Schedule & Brackets
+        </a>
         <a href="results.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200/80 text-sky-700 border border-sky-200 text-xs font-extrabold transition">
           Live Results
         </a>
         <a href="medals.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
           Medal Summary
         </a>
-        <a href="mvp.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-pink-100 hover:bg-pink-200/80 text-pink-700 border border-pink-200 text-xs font-extrabold transition">
-          👑 MVP Leaderboard
-        </a>
         <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition">
           <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
-          <span>Staff / Student Sign In</span>
+          <span>Staff / Judge / Student Sign In</span>
         </button>
       </div>
     </div>
 
-    <!-- Staff / Student Quick Module Launcher -->
+    <!-- Staff / Judge / Student Quick Module Launcher -->
     <section id="staffModulesSection" class="hidden space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Internal Tournament Modules (@ips.ac.th Authorized)</h3>
@@ -169,52 +166,76 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
         <a href="sports.html" class="soft-card p-4 hover:border-purple-300 transition group">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold">1</span>
+            <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xs">1</span>
             <span class="text-[11px] font-bold text-purple-500 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
-          <h4 class="font-extrabold text-slate-800 text-sm">Sport List & Houses</h4>
-          <p class="text-xs text-slate-500 mt-1">Configure sports, icons, house colors & referees.</p>
+          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Sport List</h4>
+          <p class="text-[11px] text-slate-500 mt-1">Configure sports, rules & referees.</p>
         </a>
 
         <a href="register.html" class="soft-card p-4 hover:border-teal-300 transition group">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center font-bold">2</span>
+            <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center font-bold text-xs">2</span>
             <span class="text-[11px] font-bold text-teal-600 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
-          <h4 class="font-extrabold text-slate-800 text-sm">Athlete Registration</h4>
-          <p class="text-xs text-slate-500 mt-1">Register @ips.ac.th students into house squads.</p>
+          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Registration</h4>
+          <p class="text-[11px] text-slate-500 mt-1">Register @ips.ac.th student squads.</p>
         </a>
 
         <a href="schedule.html" class="soft-card p-4 hover:border-amber-300 transition group">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold">3</span>
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xs">3</span>
             <span class="text-[11px] font-bold text-amber-600 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
-          <h4 class="font-extrabold text-slate-800 text-sm">Schedule & Brackets</h4>
-          <p class="text-xs text-slate-500 mt-1">Draw matchups, brackets & court timetables.</p>
+          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Schedule & Bracket</h4>
+          <p class="text-[11px] text-slate-500 mt-1">Draw matchups & court timetables.</p>
+        </a>
+
+        <a href="activities.html" class="soft-card p-4 hover:border-indigo-300 transition group border-indigo-200 bg-indigo-50/30">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">🎭</span>
+            <span class="text-[11px] font-bold text-indigo-600 group-hover:translate-x-0.5 transition">Open →</span>
+          </div>
+          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Activities & Judging</h4>
+          <p class="text-[11px] text-slate-500 mt-1">Parade, Cheering, Drum Major & Sport Boy/Girl.</p>
         </a>
 
         <a href="awards.html" class="soft-card p-4 hover:border-pink-300 transition group">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center font-bold">4</span>
+            <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-xs">🏅</span>
             <span class="text-[11px] font-bold text-pink-600 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
-          <h4 class="font-extrabold text-slate-800 text-sm">Medal Ceremony</h4>
-          <p class="text-xs text-slate-500 mt-1">Check athlete names & tick medal pickup.</p>
+          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Medal Ceremony</h4>
+          <p class="text-[11px] text-slate-500 mt-1">Roll call & individual medal pickup.</p>
         </a>
 
         <a href="mvp.html" class="soft-card p-4 hover:border-rose-300 transition group">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">👑</span>
+            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xs">👑</span>
             <span class="text-[11px] font-bold text-rose-600 group-hover:translate-x-0.5 transition">Open →</span>
           </div>
-          <h4 class="font-extrabold text-slate-800 text-sm">MVP Leaderboard</h4>
-          <p class="text-xs text-slate-500 mt-1">Overall, Year Group, House & Multi-Sport MVPs.</p>
+          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">MVP Leaderboard</h4>
+          <p class="text-[11px] text-slate-500 mt-1">Overall, Year Group & House MVPs.</p>
         </a>
       </div>
+    </section>
+
+    <!-- Special Activity & Spirit Trophies Summary (Shown when Activity Scores exist) -->
+    <section id="activitySummarySection" class="hidden soft-card p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-2">
+            <span>🎭 Parade, Cheering & Spirit Awards</span>
+            <span id="activityPointModeBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-700">Standalone Trophies</span>
+          </h3>
+          <p class="text-xs text-slate-500">Official judging results for Parade, Cheering, Drum Major & Sport Boy/Girl</p>
+        </div>
+        <a href="activities.html" class="text-xs font-extrabold text-indigo-600 hover:underline">View Judging Sheet →</a>
+      </div>
+      <div id="activityTrophiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
 
     <!-- Today's Competition & Live Match Schedule -->
@@ -234,8 +255,8 @@
             <button id="btnFilterToday" onclick="setMatchFilter('today')" class="px-3 py-1.5 rounded-lg bg-white text-rose-600 shadow-sm transition">Today</button>
             <button id="btnFilterAll" onclick="setMatchFilter('all')" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 transition">All Fixtures</button>
           </div>
-          <a href="results.html" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition">
-            All Results →
+          <a href="schedule.html" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-extrabold transition">
+            Full Brackets →
           </a>
         </div>
       </div>
@@ -282,7 +303,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h3 class="font-extrabold text-slate-800 text-base">House Standings & Event Medals</h3>
-            <p class="text-xs text-slate-500">Counted per Sport Event (Gold = 3 pts • Silver = 2 pts • Bronze = 1 pt)</p>
+            <p id="pointsFormulaSubtitle" class="text-xs text-slate-500">Counted per Sport Event (Gold = 3 pts • Silver = 2 pts • Bronze = 1 pt)</p>
           </div>
           <a href="medals.html" class="text-xs font-bold text-rose-600 hover:underline">Full Medal Breakdown →</a>
         </div>
@@ -306,7 +327,7 @@
       <div class="p-5 border-b border-pink-100 flex items-center justify-between bg-pink-50/50">
         <div>
           <h3 class="font-extrabold text-slate-800 text-base">IPS Staff Directory & Duty Assignments</h3>
-          <p class="text-xs text-slate-500">Synced directly from Google Sheet (Column F: Duty)</p>
+          <p class="text-xs text-slate-500">Synced directly from Google Sheet (Column D: Role • Column F: Duty)</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="syncGoogleSheetStaff(true)" class="px-3 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold transition">
@@ -321,6 +342,7 @@
             <tr class="border-b border-pink-100 text-slate-400 uppercase">
               <th class="py-2.5 px-3">Full Name</th>
               <th class="py-2.5 px-3">Email (@ips.ac.th)</th>
+              <th class="py-2.5 px-3">System Role</th>
               <th class="py-2.5 px-3">Duty Assign (Col F)</th>
             </tr>
           </thead>
@@ -355,7 +377,7 @@
             </div>
             <div>
               <label class="block font-bold text-slate-600 mb-1">Category *</label>
-              <select id="docCategoryInput" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold text-slate-700">
+              <select id="docCategoryInput" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold text--slate-700">
                 <option value="Duties Guideline">Duties Guideline</option>
                 <option value="Sport Rules">Sport Rules</option>
                 <option value="Schedule & Map">Schedule & Map</option>
@@ -439,6 +461,7 @@
       if (SUPER_ADMIN_EMAILS.includes(cleanEmail)) return "super_admin";
       const r = (rawRole || "teacher").toString().toLowerCase().trim().replace(/\s+/g, "_");
       if (r === "superadmin" || r === "super_admin") return "super_admin";
+      if (r.includes("judge") || r.includes("committee")) return "judge";
       return r;
     }
 
@@ -493,6 +516,7 @@
           if (!Array.isArray(parsed.staff)) parsed.staff = [];
           if (!Array.isArray(parsed.registrations)) parsed.registrations = [];
           if (!Array.isArray(parsed.documents)) parsed.documents = [];
+          if (!parsed.activitiesData) parsed.activitiesData = null;
           return parsed;
         }
       } catch (e) {}
@@ -504,6 +528,7 @@
         registrations: [],
         matches: [],
         documents: [],
+        activitiesData: null,
         awards: {}
       };
     }
@@ -551,13 +576,13 @@
           registrations: state.registrations || [],
           staffDirectory: state.staff || [],
           documents: state.documents || [],
+          activitiesData: state.activitiesData || null,
           awards: state.awards || {}
         });
         try {
           await setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, forceOverwrite ? {} : { merge: true });
         } catch (err) {
           console.error("Firestore sync error:", err);
-          alert("⚠️ Cloud sync warning: " + err.message);
         }
       }
     }
@@ -566,7 +591,6 @@
       return currentUser && normalizeRole(currentUser.email, currentUser.role) === "super_admin";
     }
 
-    // Super Admin: Download Full JSON Backup
     window.handleSuperBackupData = function() {
       if (!isSuperAdmin()) {
         alert("Access Denied: Only Super Admin can backup tournament data.");
@@ -586,6 +610,7 @@
           sports: state.sports || [],
           matches: state.matches || [],
           registrations: state.registrations || [],
+          activitiesData: state.activitiesData || null,
           awards: state.awards || {},
           documents: state.documents || [],
           staff: state.staff || []
@@ -603,7 +628,6 @@
       URL.revokeObjectURL(url);
     };
 
-    // Super Admin: Trigger Restore File Picker
     window.triggerRestoreFile = function() {
       if (!isSuperAdmin()) {
         alert("Access Denied: Only Super Admin can restore backup data.");
@@ -612,7 +636,6 @@
       document.getElementById("restoreFileInput").click();
     };
 
-    // Super Admin: Restore Full JSON Backup
     window.handleSuperRestoreData = function(e) {
       const file = e.target.files && e.target.files[0];
       e.target.value = "";
@@ -644,6 +667,7 @@
           state.sports = restored.sports || [];
           state.matches = restored.matches || [];
           state.registrations = restored.registrations || [];
+          state.activitiesData = restored.activitiesData || null;
           state.awards = restored.awards || {};
           if (Array.isArray(restored.documents)) state.documents = restored.documents;
 
@@ -657,7 +681,6 @@
       reader.readAsText(file);
     };
 
-    // Super Admin: Reset All Tournament Data
     window.handleAdminResetAll = async function() {
       if (!isSuperAdmin()) {
         alert("Access Denied: Only Super Admin accounts can reset all tournament data.");
@@ -666,12 +689,7 @@
 
       const firstConfirm = confirm(
         "⚠️ SUPER ADMIN WARNING: Reset All Tournament Data?\n\n" +
-        "Tip: Click '💾 Backup Data' first if you want to save a copy.\n\n" +
-        "This will permanently clear:\n" +
-        "• All Sport Events & Standings\n" +
-        "• All Match Schedules & Scores\n" +
-        "• All Athlete Registrations & MVP Points\n" +
-        "• All Medal Ceremony Pickup Records\n\n" +
+        "This will permanently clear all sports, matches, registrations, activity judging scores, and medal pickup records.\n\n" +
         "Click OK to continue."
       );
       if (!firstConfirm) return;
@@ -685,11 +703,12 @@
       state.sports = [];
       state.matches = [];
       state.registrations = [];
+      state.activitiesData = null;
       state.awards = {};
 
       await saveState(true);
       renderAll();
-      alert("✅ All sports, match schedules, scores, and registrations have been cleared!");
+      alert("✅ All tournament data has been cleared!");
     };
 
     function getHouseObj(houseId) {
@@ -729,9 +748,9 @@
           const fullName = (c[1]?.v || "").toString().trim();
           const department = (c[2]?.v || "").toString().trim();
           const rawRole = (c[3]?.v || "teacher").toString().trim().toLowerCase();
-          const role = normalizeRole(email, rawRole);
-          const activeRaw = (c[4]?.v ?? true).toString().trim().toUpperCase();
           const duty = (c[5]?.v || "").toString().trim();
+          const role = normalizeRole(email, rawRole || (duty.toLowerCase().includes("judge") ? "judge" : "teacher"));
+          const activeRaw = (c[4]?.v ?? true).toString().trim().toUpperCase();
 
           if (idx === 0 && email === "email") return;
           if (!email || !email.includes("@")) return;
@@ -745,7 +764,7 @@
           state.staffDirectory = staffList;
           await saveState(false);
           renderStaffTable();
-          if (notify) alert(`Synced ${staffList.length} active staff members from Google Sheet.`);
+          if (notify) alert(`Synced ${staffList.length} active staff & judges from Google Sheet.`);
         }
       } catch (err) {
         console.warn("Google Sheet sync error:", err);
@@ -819,48 +838,63 @@
       renderAll();
     };
 
-    // Standard 8-Menu Navigation (Unified Rose-to-Amber Theme matching medals.html)
+    // Fixed-Slot 9-Menu Navigation (Never shifts position whether logged in or out!)
     function renderNavigation() {
-      const publicMenus = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", active: true },
-        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
-        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
-        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
+      const ALL_SLOTS = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", public: true, active: true },
+        { label: "Sport List", href: "sports.html", icon: "trophy", public: false },
+        { label: "Registration", href: "register.html", icon: "user-plus", public: false },
+        { label: "Schedule", href: "schedule.html", icon: "git-fork", public: true },
+        { label: "Results", href: "results.html", icon: "check-circle-2", public: true },
+        { label: "Medals", href: "medals.html", icon: "medal", public: true },
+        { label: "Activities", href: "activities.html", icon: "sparkles", public: false },
+        { label: "MVP", href: "mvp.html", icon: "crown", public: true },
+        { label: "Ceremony", href: "awards.html", icon: "award", public: false }
       ];
 
-      const fullMenus = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", active: true },
-        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
-        { label: "Registration", href: "register.html", icon: "user-plus", hover: "hover:text-sky-600" },
-        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", hover: "hover:text-purple-600" },
-        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
-        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
-        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
-        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
-      ];
-
-      const menus = currentUser ? fullMenus : publicMenus;
-
-      const buildLink = (m, isMobile = false) => {
-        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
-        if (m.active) {
+      document.getElementById("topNavLinks").innerHTML = ALL_SLOTS.map(slot => {
+        const allowed = Boolean(currentUser) || slot.public;
+        if (!allowed) {
           return `
-            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
-              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
-              <span>${m.label}</span>
+            <span title="Sign in with @ips.ac.th to access ${slot.label}" class="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-300 select-none cursor-not-allowed truncate">
+              <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
+              <span class="truncate">${slot.label}</span>
+            </span>
+          `;
+        }
+        if (slot.active) {
+          return `
+            <a href="${slot.href}" class="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm truncate">
+              <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">${slot.label}</span>
             </a>
           `;
         }
         return `
-          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
-            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
-            <span>${m.label}</span>
+          <a href="${slot.href}" class="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-600 hover:text-rose-600 hover:bg-white/80 transition truncate">
+            <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">${slot.label}</span>
           </a>
         `;
-      };
+      }).join("");
 
-      document.getElementById("topNavLinks").innerHTML = menus.map(m => buildLink(m, false)).join("");
-      document.getElementById("mobileNavLinks").innerHTML = menus.map(m => buildLink(m, true)).join("");
+      const mobileVisible = ALL_SLOTS.filter(s => Boolean(currentUser) || s.public);
+      document.getElementById("mobileNavLinks").innerHTML = mobileVisible.map(slot => {
+        if (slot.active) {
+          return `
+            <a href="${slot.href}" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
+              <span>${slot.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${slot.href}" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
+            <span>${slot.label}</span>
+          </a>
+        `;
+      }).join("");
     }
 
     function renderTodayMatches() {
@@ -955,20 +989,117 @@
       }).join("");
     }
 
+    // Calculate Activity / Spirit Awards Points & Trophies
+    function computeActivityStandings() {
+      const act = state.activitiesData;
+      const bonusMap = { RED: 0, BLUE: 0, GREEN: 0, YELLOW: 0 };
+      const trophyCards = [];
+      const includeInGrandTotal = Boolean(act && act.includeInGrandTotal);
+
+      if (!act || !Array.isArray(act.categories)) {
+        return { bonusMap, trophyCards, includeInGrandTotal };
+      }
+
+      const rankPts = [10, 7, 5, 3];
+
+      act.categories.forEach(cat => {
+        if (!cat.confirmed) return;
+        const houseTotals = { RED: 0, BLUE: 0, GREEN: 0, YELLOW: 0 };
+        const judges = Array.isArray(cat.judges) ? cat.judges : [];
+        const activeJudges = judges.filter(j => j.submitted);
+
+        ["RED", "BLUE", "GREEN", "YELLOW"].forEach(hId => {
+          let sum = 0;
+          activeJudges.forEach(j => {
+            const jScores = j.scores && j.scores[hId] ? j.scores[hId] : {};
+            Object.values(jScores).forEach(val => { sum += Number(val || 0); });
+          });
+          houseTotals[hId] = cat.scoringMode === "average" && activeJudges.length > 0
+            ? Number((sum / activeJudges.length).toFixed(2))
+            : Number(sum.toFixed(2));
+        });
+
+        const sorted = Object.entries(houseTotals).sort((a, b) => b[1] - a[1]);
+        if (sorted[0] && sorted[0][1] > 0) {
+          const winnerObj = getHouseObj(sorted[0][0]);
+          const nomineeInfo = cat.nominees && cat.nominees[sorted[0][0]] ? cat.nominees[sorted[0][0]] : "";
+          trophyCards.push({
+            title: cat.title,
+            winnerColor: winnerObj.colorName,
+            winnerName: winnerObj.name,
+            hex: winnerObj.hex,
+            score: sorted[0][1],
+            nomineeInfo
+          });
+
+          if (includeInGrandTotal) {
+            sorted.forEach(([hId, sc], idx) => {
+              if (sc > 0 && bonusMap[hId] !== undefined) {
+                bonusMap[hId] += rankPts[idx] || 0;
+              }
+            });
+          }
+        }
+      });
+
+      return { bonusMap, trophyCards, includeInGrandTotal };
+    }
+
     function computeHouseStats() {
       const houses = getHouses();
-      const stats = houses.map(h => ({ ...h, gold: 0, silver: 0, bronze: 0, points: 0 }));
+      const { bonusMap, trophyCards, includeInGrandTotal } = computeActivityStandings();
+      const stats = houses.map(h => ({
+        ...h,
+        gold: 0,
+        silver: 0,
+        bronze: 0,
+        sportPoints: 0,
+        activityPoints: bonusMap[h.colorName] || 0,
+        points: bonusMap[h.colorName] || 0
+      }));
 
       (state.sports || []).forEach(sp => {
         if (sp.standings) {
           const gObj = stats.find(h => isSameHouse(sp.standings.gold, h));
           const sObj = stats.find(h => isSameHouse(sp.standings.silver, h));
           const bObj = stats.find(h => isSameHouse(sp.standings.bronze, h));
-          if (gObj) { gObj.gold += 1; gObj.points += 3; }
-          if (sObj) { sObj.silver += 1; sObj.points += 2; }
-          if (bObj) { bObj.bronze += 1; bObj.points += 1; }
+          const b2Obj = sp.standings.bronze2 ? stats.find(h => isSameHouse(sp.standings.bronze2, h)) : null;
+          if (gObj) { gObj.gold += 1; gObj.sportPoints += 3; gObj.points += 3; }
+          if (sObj) { sObj.silver += 1; sObj.sportPoints += 2; sObj.points += 2; }
+          if (bObj) { bObj.bronze += 1; bObj.sportPoints += 1; bObj.points += 1; }
+          if (b2Obj) { b2Obj.bronze += 1; b2Obj.sportPoints += 1; b2Obj.points += 1; }
         }
       });
+
+      // Render Activity Trophies Section if any confirmed
+      const actSec = document.getElementById("activitySummarySection");
+      const actGrid = document.getElementById("activityTrophiesGrid");
+      const actBadge = document.getElementById("activityPointModeBadge");
+      const formulaSub = document.getElementById("pointsFormulaSubtitle");
+
+      if (trophyCards.length > 0) {
+        actSec.classList.remove("hidden");
+        actBadge.textContent = includeInGrandTotal ? "Included in Grand Champion (+10/7/5/3 pts)" : "Standalone Special Trophies";
+        actGrid.innerHTML = trophyCards.map(tc => `
+          <div class="rounded-2xl p-3.5 bg-white border border-indigo-100 shadow-sm flex items-start gap-3">
+            <span class="w-4 h-4 rounded-full mt-1 shrink-0 border border-slate-200" style="background-color: ${tc.hex}"></span>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold uppercase text-indigo-600 truncate">${tc.title}</p>
+              <p class="text-sm font-black text-slate-800 mt-0.5">${tc.winnerColor} HOUSE</p>
+              ${tc.nomineeInfo ? `<p class="text-[11px] font-bold text-rose-600 truncate">${tc.nomineeInfo}</p>` : ""}
+              <p class="text-[11px] text-slate-400 font-semibold mt-0.5">Score: ${tc.score} pts</p>
+            </div>
+          </div>
+        `).join("");
+      } else {
+        actSec.classList.add("hidden");
+      }
+
+      if (formulaSub) {
+        formulaSub.textContent = includeInGrandTotal
+          ? "Sport Medals (Gold=3, Silver=2, Bronze=1) + Activity Rank Bonus (1st=10, 2nd=7, 3rd=5, 4th=3)"
+          : "Counted per Sport Event (Gold = 3 pts • Silver = 2 pts • Bronze = 1 pt)";
+      }
 
       return stats.sort((a, b) => b.points - a.points || b.gold - a.gold || b.silver - a.silver);
     }
@@ -1015,7 +1146,7 @@
         document.getElementById("modeBadge").className = superAdmin
           ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300"
           : "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800";
-        document.getElementById("modeDesc").textContent = `Welcome, ${currentUser.name} (${currentUser.email}). All tournament modules, MVP analytics, Staff Directory, and Documents/Guidelines are unlocked.`;
+        document.getElementById("modeDesc").textContent = `Welcome, ${currentUser.name} (${currentUser.email}). All tournament modules, Activity Judging, MVP analytics, and Guidelines are unlocked.`;
         document.getElementById("staffRoleTag").textContent = `Role: ${roleLabel}${currentUser.duty ? " • Duty: " + currentUser.duty : ""}`;
 
         const canEditNotice = ["super_admin", "admin", "pe_teacher"].includes(currentUser.role) || /notice|announcer/i.test(currentUser.duty || "");
@@ -1025,7 +1156,7 @@
         authArea.innerHTML = `
           <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[100px]">${currentUser.name}</p>
+              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[95px]">${currentUser.name}</p>
               <p class="text-[9px] font-extrabold ${superAdmin ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
             <button onclick="handleSignOut()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition" title="Sign Out">Exit</button>
@@ -1045,10 +1176,10 @@
 
         document.getElementById("modeBadge").textContent = "Parent / Public Live Mode";
         document.getElementById("modeBadge").className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800";
-        document.getElementById("modeDesc").textContent = "Public visitors can view today's schedule, live results, house standings, and MVP rankings. Teachers & students sign in with @ips.ac.th to unlock management menus.";
+        document.getElementById("modeDesc").textContent = "Public visitors can view match schedules, brackets, live results, house standings, and MVP rankings. Teachers, judges & students sign in with @ips.ac.th.";
 
         authArea.innerHTML = `
-          <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+          <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
             <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
             <span>Sign In (@ips.ac.th)</span>
           </button>
@@ -1076,7 +1207,10 @@
               <span class="inline-flex items-center gap-1"><span class="text-2xl leading-none">🥈</span> ${h.silver}</span>
               <span class="inline-flex items-center gap-1"><span class="text-2xl leading-none">🥉</span> ${h.bronze}</span>
             </div>
-            <span class="font-black text-purple-600 text-lg">${h.points} pts</span>
+            <div class="text-right">
+              <span class="font-black text-purple-600 text-lg block leading-none">${h.points} pts</span>
+              ${h.activityPoints > 0 ? `<span class="text-[10px] font-bold text-indigo-600">+${h.activityPoints} Spirit</span>` : ""}
+            </div>
           </div>
         </div>
       `).join("");
@@ -1158,13 +1292,14 @@
       const tbody = document.getElementById("staffTableBody");
       const staff = state.staff || [];
       if (staff.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">No staff records synced yet. Click "Sync Sheet Now".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">No staff records synced yet. Click "Sync Sheet Now".</td></tr>`;
         return;
       }
       tbody.innerHTML = staff.map(s => `
         <tr class="hover:bg-pink-50/40">
           <td class="py-2.5 px-3 font-bold text-slate-800">${s.fullName || s.name || "-"}</td>
           <td class="py-2.5 px-3 text-slate-600">${s.email}</td>
+          <td class="py-2.5 px-3 font-extrabold text-indigo-700 uppercase">${(s.role || "teacher").replace("_", " ")}</td>
           <td class="py-2.5 px-3 font-semibold text-teal-700">${s.duty || "—"}</td>
         </tr>
       `).join("");
