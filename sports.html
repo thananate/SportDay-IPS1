@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sport List & Referees — IPS Sport Day Krungthonburi</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
@@ -35,60 +36,52 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-             onerror="this.onerror=null; this.src='IPS logo.png';"
-             alt="IPS Logo"
-             class="w-10 h-10 rounded-full object-contain border border-pink-200 bg-white p-0.5 shadow-sm" />
-        <div>
-          <span class="font-extrabold bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent text-sm sm:text-base tracking-tight block leading-tight">IPS Sport Day Krungthonburi</span>
-          <span class="text-[11px] text-slate-400 font-medium hidden sm:block">Sport List Management & Referee Assignments</span>
+  <!-- Top Navigation Bar (Standard 8-Menu Layout) -->
+  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+               onerror="this.onerror=null; this.src='IPS logo.png';"
+               alt="IPS Logo"
+               class="w-10 h-10 rounded-2xl object-contain bg-white p-0.5 shadow-sm border border-pink-200/80" />
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm tracking-tight bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-700">Menu 2</span>
+            </div>
+            <p class="text-[10px] text-slate-400 font-medium leading-none hidden sm:block truncate max-w-[210px]">Sport List Management & Referee Assignments</p>
+          </div>
+        </a>
+
+        <!-- Multi-Page Navigation (8 Menus in Exact Order) -->
+        <nav id="topNavMenu" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+          <!-- Populated dynamically by role -->
+        </nav>
+
+        <!-- Right Controls: Manage Houses + Add New Sport -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnManageHouses" onclick="openHousesModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold transition whitespace-nowrap">
+            <span>🎨 Houses</span>
+          </button>
+          <button id="btnAddSportTop" onclick="openSportModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+            <span>+ Add Sport</span>
+          </button>
         </div>
-      </a>
-
-      <!-- Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-1 bg-pink-50/70 p-1 rounded-xl border border-pink-100">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Dashboard</a>
-        <a href="sports.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm">Sport List</a>
-        <a href="register.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Registration</a>
-        <a href="schedule.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Schedule & Bracket</a>
-        <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Results</a>
-        <a href="medals.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Medals</a>
-        <a href="mvp.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">MVP</a>
-        <a href="awards.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Ceremony</a>
-      </nav>
-
-      <!-- Single Clean Action Pair: Manage Houses (Admin) + Add New Sport -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnManageHouses" onclick="openHousesModal()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
-          <span>🎨 Manage Houses</span>
-        </button>
-        <button id="btnAddSportTop" onclick="openSportModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
-          <span>+ Add New Sport</span>
-        </button>
       </div>
-    </div>
 
-    <!-- Mobile Menu Strip -->
-    <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs">
-      <a href="index.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Dashboard</a>
-      <a href="sports.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white">Sport List</a>
-      <a href="register.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Registration</a>
-      <a href="schedule.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Schedule</a>
-      <a href="results.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Results</a>
-      <a href="medals.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Medals</a>
-      <a href="mvp.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">MVP</a>
-      <a href="awards.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Ceremony</a>
+      <!-- Mobile Menu Strip -->
+      <nav id="mobileNavMenu" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-pink-100 text-xs">
+        <!-- Populated dynamically by role -->
+      </nav>
     </div>
   </header>
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Page Header & Filter Bar (Duplicate buttons removed) -->
+    <!-- Page Header & Filter Bar -->
     <div class="soft-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
@@ -108,7 +101,7 @@
       </div>
     </div>
 
-    <!-- Active Houses Overview Bar (Duplicate button removed) -->
+    <!-- Active Houses Overview Bar -->
     <div class="soft-card p-4 flex items-center gap-2 flex-wrap" id="activeHousesBar">
       <!-- Rendered by JS -->
     </div>
@@ -123,7 +116,6 @@
   <!-- Add / Edit Sport Event Modal -->
   <div id="sportModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
-      <!-- Modal Header -->
       <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-pink-50/80 via-purple-50/70 to-teal-50/60">
         <div>
           <h3 id="modalTitle" class="font-extrabold text-slate-800 text-lg">Add New Sport Event</h3>
@@ -132,7 +124,6 @@
         <button onclick="closeSportModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-100 flex items-center justify-center text-slate-500 hover:text-pink-600 font-bold transition">✕</button>
       </div>
 
-      <!-- Modal Body -->
       <form id="sportForm" onsubmit="saveSportEvent(event)" class="p-6 overflow-y-auto space-y-5 text-xs">
         <input type="hidden" id="editSportId" value="" />
 
@@ -166,9 +157,7 @@
             </div>
           </div>
 
-          <div id="sportHousesCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="sportHousesCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
 
         <!-- 1.1 Sport Name -->
@@ -307,7 +296,6 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-5 text-xs">
-        <!-- Create New House Form -->
         <form onsubmit="addNewHouse(event)" class="p-4 rounded-2xl bg-pink-50/60 border border-pink-100 space-y-3">
           <h4 class="font-extrabold text-slate-800">+ Add New House Color (Supports 5, 6, or More Teams)</h4>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -331,15 +319,12 @@
           </div>
         </form>
 
-        <!-- Existing Houses List -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <h4 class="font-extrabold text-slate-800">Configured Houses (<span id="houseTotalCount">4</span> Teams)</h4>
             <button type="button" onclick="resetDefaultHouses()" class="text-[11px] font-bold text-slate-400 hover:text-pink-600 underline">Reset to Default 4 Houses</button>
           </div>
-          <div id="manageHousesList" class="space-y-2">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="manageHousesList" class="space-y-2"></div>
         </div>
       </div>
 
@@ -367,6 +352,7 @@
 
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
+    const SUPER_ADMIN_EMAILS = ["thepsintopskul.thananate@ips.ac.th"];
 
     const DEFAULT_HOUSES = [
       { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185" },
@@ -395,7 +381,55 @@
     let currentUser = null;
     try {
       currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      if (currentUser && SUPER_ADMIN_EMAILS.includes((currentUser.email || "").toLowerCase())) {
+        currentUser.role = "super_admin";
+      }
     } catch (e) { currentUser = null; }
+
+    // Render Standard 8-Menu Header
+    function renderStandardHeader() {
+      const publicMenus = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
+      ];
+
+      const fullMenus = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Sport List", href: "sports.html", icon: "trophy", active: true },
+        { label: "Registration", href: "register.html", icon: "user-plus", hover: "hover:text-sky-600" },
+        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", hover: "hover:text-purple-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
+        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
+      ];
+
+      const menus = currentUser ? fullMenus : publicMenus;
+
+      const buildLink = (m, isMobile = false) => {
+        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
+        if (m.active) {
+          return `
+            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+              <span>${m.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+            <span>${m.label}</span>
+          </a>
+        `;
+      };
+
+      document.getElementById("topNavMenu").innerHTML = menus.map(m => buildLink(m, false)).join("");
+      document.getElementById("mobileNavMenu").innerHTML = menus.map(m => buildLink(m, true)).join("");
+      if (window.lucide) lucide.createIcons();
+    }
 
     function normalizeHouse(h, idx = 0) {
       if (!h) return null;
@@ -477,7 +511,8 @@
     }
 
     function checkAdminControls() {
-      const isAdmin = currentUser && (currentUser.role || "").toLowerCase() === "admin";
+      const role = (currentUser?.role || "").toLowerCase();
+      const isAdmin = ["super_admin", "admin"].includes(role);
       const btnTop = document.getElementById("btnManageHouses");
       if (isAdmin) {
         btnTop.classList.remove("hidden");
@@ -600,9 +635,9 @@
         document.getElementById("sportYearStage").value = sp.yearKeyStage || sp.yearGroup || "";
         document.getElementById("mainQuota").value = sp.mainQuota ?? sp.playersPerTeam ?? 5;
         document.getElementById("reserveQuota").value = sp.reserveQuota ?? sp.reserves ?? 2;
-        document.getElementById("includeReserves").checked = sp.includeReserves !== false;
+        document.getElementById("includeReserves").checked = sp.includeReserves !== false && sp.includeReserveMedals !== false;
         document.getElementById("tournamentFormat").value = sp.format || "Round Robin";
-        document.getElementById("bronzeQuota").value = String(sp.bronzeQuota || 1);
+        document.getElementById("bronzeQuota").value = String(sp.bronzeQuota || sp.bronzeCount || 1);
         document.getElementById("sportVenue").value = sp.venue || "";
         document.getElementById("sportDate").value = sp.date || "";
         document.getElementById("startTime").value = sp.startTime || "09:00";
@@ -646,18 +681,29 @@
       }
 
       const editId = document.getElementById("editSportId").value;
+      const genderVal = document.getElementById("sportGender").value;
+      const mainQ = parseInt(document.getElementById("mainQuota").value, 10) || 1;
+      const resQ = parseInt(document.getElementById("reserveQuota").value, 10) || 0;
+      const incRes = document.getElementById("includeReserves").checked;
+      const bronzeQ = parseInt(document.getElementById("bronzeQuota").value, 10) || 1;
+
       const sportObj = {
         id: editId || "sport_" + Date.now(),
         icon: document.getElementById("sportIconValue").value || "🏆",
         participatingHouses: selectedHouses,
         name: document.getElementById("sportName").value.trim(),
-        gender: document.getElementById("sportGender").value,
+        gender: genderVal,
+        sex: genderVal,
         yearKeyStage: document.getElementById("sportYearStage").value.trim(),
-        mainQuota: parseInt(document.getElementById("mainQuota").value, 10) || 1,
-        reserveQuota: parseInt(document.getElementById("reserveQuota").value, 10) || 0,
-        includeReserves: document.getElementById("includeReserves").checked,
+        mainQuota: mainQ,
+        playersPerTeam: mainQ,
+        reserveQuota: resQ,
+        reserves: resQ,
+        includeReserves: incRes,
+        includeReserveMedals: incRes,
         format: document.getElementById("tournamentFormat").value,
-        bronzeQuota: parseInt(document.getElementById("bronzeQuota").value, 10) || 1,
+        bronzeQuota: bronzeQ,
+        bronzeCount: bronzeQ,
         venue: document.getElementById("sportVenue").value.trim(),
         date: document.getElementById("sportDate").value,
         startTime: document.getElementById("startTime").value,
@@ -823,7 +869,7 @@
           <div class="col-span-full soft-card py-12 px-6 text-center">
             <div class="text-4xl mb-2">🏅</div>
             <h3 class="font-extrabold text-slate-800 text-base">No Sport Events Found</h3>
-            <p class="text-xs text-slate-500 mt-1">Click "+ Add New Sport" at the top right to create a sport division.</p>
+            <p class="text-xs text-slate-500 mt-1">Click "+ Add Sport" at the top right to create a sport division.</p>
           </div>
         `;
         return;
@@ -911,7 +957,7 @@
 
             <div class="pt-3 border-t border-pink-100 flex items-center justify-between text-xs">
               <span class="text-[11px] font-bold text-amber-700">
-                🏅 ${sp.includeReserves !== false ? "Reserves get medals" : "Main squad medals only"}
+                🏅 ${sp.includeReserves !== false && sp.includeReserveMedals !== false ? "Reserves get medals" : "Main squad medals only"}
               </span>
               <div class="flex items-center gap-1.5">
                 <button onclick="openSportModal('${sp.id}')" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 font-extrabold transition">Edit</button>
@@ -923,6 +969,7 @@
       }).join("");
     };
 
+    renderStandardHeader();
     saveState();
     checkAdminControls();
     renderActiveHousesBar();
