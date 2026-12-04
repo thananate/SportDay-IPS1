@@ -33,7 +33,7 @@
       box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
     }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(226, 232, 240, 0.85);
     }
@@ -46,69 +46,48 @@
 </head>
 <body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-700">
 
-  <!-- Top Sticky Navigation Bar -->
+  <!-- Top Sticky Navigation Bar (Standard 8-Menu Layout) -->
   <header class="glass-nav sticky top-0 z-40 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+      <div class="flex items-center justify-between h-16 gap-2">
         <!-- Brand Logo -->
-        <a href="index.html" class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
           <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
                onerror="this.onerror=null; this.src='IPS logo.png';"
                alt="IPS Logo"
-               class="w-11 h-11 rounded-2xl object-contain bg-white p-0.5 shadow-md border border-slate-200/80">
+               class="w-10 h-10 rounded-2xl object-contain bg-white p-0.5 shadow-sm border border-slate-200/80">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent">IPS Sport Day Krungthonburi</span>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 6</span>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 6</span>
             </div>
-            <p class="text-[11px] text-slate-500 leading-none">Medal Summary & Physical Procurement Report</p>
+            <p class="text-[10px] text-slate-500 leading-none hidden sm:block truncate max-w-[210px]">Medal Summary & Physical Procurement Report</p>
           </div>
         </a>
 
-        <!-- Multi-Page Navigation (All 7 Menus) -->
-        <nav class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80 overflow-x-auto max-w-full">
-          <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition whitespace-nowrap">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            <span>Dashboard</span>
-          </a>
-          <a href="sports.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition whitespace-nowrap">
-            <i data-lucide="trophy" class="w-4 h-4"></i>
-            <span>Sport List</span>
-          </a>
-          <a href="register.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-sky-600 hover:bg-white/70 transition whitespace-nowrap">
-            <i data-lucide="user-plus" class="w-4 h-4"></i>
-            <span>Registration</span>
-          </a>
-          <a href="schedule.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-purple-600 hover:bg-white/70 transition whitespace-nowrap">
-            <i data-lucide="git-fork" class="w-4 h-4"></i>
-            <span>Schedule & Bracket</span>
-          </a>
-          <a href="results.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-amber-600 hover:bg-white/70 transition whitespace-nowrap">
-            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-            <span>Results</span>
-          </a>
-          <a href="medals.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-md whitespace-nowrap">
-            <i data-lucide="medal" class="w-4 h-4"></i>
-            <span>Medals</span>
-          </a>
-          <a href="awards.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-600 hover:bg-white/70 transition whitespace-nowrap">
-            <i data-lucide="award" class="w-4 h-4"></i>
-            <span>Medal Ceremony</span>
-          </a>
+        <!-- Multi-Page Navigation (8 Menus in Exact Order) -->
+        <nav id="topNavMenu" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+          <!-- Populated dynamically by role -->
         </nav>
 
-        <!-- Export & Print Actions -->
-        <div class="flex items-center gap-2">
-          <button onclick="window.exportProcurementCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+        <!-- Right Controls: Export, Print & User Badge -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="window.exportProcurementCsv()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Export CSV</span>
           </button>
-          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="printer" class="w-3.5 h-3.5"></i>
             <span>Print</span>
           </button>
+          <div id="userBadgeArea"></div>
         </div>
       </div>
+
+      <!-- Mobile Navigation Strip -->
+      <nav id="mobileNavMenu" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70">
+        <!-- Populated dynamically by role -->
+      </nav>
     </div>
   </header>
 
@@ -211,22 +190,141 @@
     };
 
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
+    const USER_KEY = "ips_sportday_user_v2";
+    const SUPER_ADMIN_EMAILS = ["thepsintopskul.thananate@ips.ac.th"];
+
+    const DEFAULT_HOUSES = [
+      { id: "RED", colorName: "RED", name: "VASCO DA GAMA", hex: "#fb7185" },
+      { id: "BLUE", colorName: "BLUE", name: "MARCO POLO", hex: "#60a5fa" },
+      { id: "GREEN", colorName: "GREEN", name: "CHRISTOPHER COLUMBUS", hex: "#34d399" },
+      { id: "YELLOW", colorName: "YELLOW", name: "AMERIGO VESPUCCI", hex: "#fbbf24" }
+    ];
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const PUBLIC_STATE_DOC = doc(db, "sportday_public", "ips_krungthonburi_state");
 
+    // Get Current User
+    let currentUser = null;
+    try {
+      currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      if (currentUser && SUPER_ADMIN_EMAILS.includes((currentUser.email || "").toLowerCase())) {
+        currentUser.role = "super_admin";
+      }
+    } catch (e) {
+      currentUser = null;
+    }
+
+    // Render Standard 8-Menu Header
+    function renderStandardHeader() {
+      const publicMenus = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", active: true },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
+      ];
+
+      const fullMenus = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
+        { label: "Registration", href: "register.html", icon: "user-plus", hover: "hover:text-sky-600" },
+        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", hover: "hover:text-purple-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", active: true },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
+        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
+      ];
+
+      const menus = currentUser ? fullMenus : publicMenus;
+
+      const buildLink = (m, isMobile = false) => {
+        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
+        if (m.active) {
+          return `
+            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+              <span>${m.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+            <span>${m.label}</span>
+          </a>
+        `;
+      };
+
+      document.getElementById("topNavMenu").innerHTML = menus.map(m => buildLink(m, false)).join("");
+      document.getElementById("mobileNavMenu").innerHTML = menus.map(m => buildLink(m, true)).join("");
+
+      const badgeArea = document.getElementById("userBadgeArea");
+      if (currentUser) {
+        const roleLabel = (currentUser.role || "staff").replace("_", " ").toUpperCase();
+        const isSuper = currentUser.role === "super_admin";
+        badgeArea.innerHTML = `
+          <div class="hidden sm:flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200 ml-1">
+            <div class="text-right">
+              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[110px]">${currentUser.name}</p>
+              <p class="text-[9px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Normalize House Object (Prevents undefined & NaN)
+    function normalizeHouse(h, idx = 0) {
+      if (!h) return null;
+      const rawId = (h.id || "").toString().toUpperCase();
+      const rawName = (h.name || h.explorer || "").toString().toUpperCase();
+      let colorName = (h.colorName || h.code || "").toString().toUpperCase().trim();
+      let hex = h.hex || h.color || "";
+
+      if (!colorName || colorName === "UNDEFINED") {
+        if (rawId.includes("RED") || rawName.includes("VASCO")) { colorName = "RED"; hex = hex || "#fb7185"; }
+        else if (rawId.includes("BLUE") || rawName.includes("MARCO")) { colorName = "BLUE"; hex = hex || "#60a5fa"; }
+        else if (rawId.includes("GREEN") || rawName.includes("COLUMBUS")) { colorName = "GREEN"; hex = hex || "#34d399"; }
+        else if (rawId.includes("YELLOW") || rawName.includes("VESPUCCI")) { colorName = "YELLOW"; hex = hex || "#fbbf24"; }
+        else { colorName = `TEAM ${idx + 1}`; }
+      }
+      if (!hex) hex = "#c084fc";
+      const name = rawName && rawName !== "UNDEFINED" ? rawName : colorName;
+      const id = h.id && h.id !== "undefined" ? h.id : colorName;
+      return {
+        id,
+        colorName,
+        name,
+        fullName: `${colorName} : ${name}`,
+        hex
+      };
+    }
+
+    function normalizeHouseList(list) {
+      if (!Array.isArray(list) || list.length === 0) return DEFAULT_HOUSES.map((h, i) => normalizeHouse(h, i));
+      return list.map((h, i) => normalizeHouse(h, i)).filter(Boolean);
+    }
+
+    function isSameHouse(idA, houseObj) {
+      if (!idA || !houseObj) return false;
+      const a = idA.toString().toUpperCase().replace(/^H-/, "").trim();
+      const bId = houseObj.id.toString().toUpperCase().replace(/^H-/, "").trim();
+      const bCol = houseObj.colorName.toString().toUpperCase().trim();
+      return a === bId || a === bCol;
+    }
+
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          parsed.houses = normalizeHouseList(parsed.houses);
+          if (!Array.isArray(parsed.sports)) parsed.sports = [];
+          return parsed;
+        }
       } catch (e) {}
       return {
-        houses: [
-          { id: "h-red", code: "RED", explorer: "VASCO DA GAMA", fullName: "RED : VASCO DA GAMA", color: "#EF4444", gold: 2, silver: 1, bronze: 1 },
-          { id: "h-blue", code: "BLUE", explorer: "MARCO POLO", fullName: "BLUE : MARCO POLO", color: "#3B82F6", gold: 1, silver: 2, bronze: 1 },
-          { id: "h-green", code: "GREEN", explorer: "CHRISTOPHER COLUMBUS", fullName: "GREEN : CHRISTOPHER COLUMBUS", color: "#10B981", gold: 1, silver: 1, bronze: 2 },
-          { id: "h-yellow", code: "YELLOW", explorer: "AMERIGO VESPUCCI", fullName: "YELLOW : AMERIGO VESPUCCI", color: "#EAB308", gold: 1, silver: 1, bronze: 1 }
-        ],
+        houses: normalizeHouseList(DEFAULT_HOUSES),
         sports: [],
         registrations: []
       };
@@ -240,14 +338,41 @@
         onSnapshot(PUBLIC_STATE_DOC, (docSnap) => {
           if (docSnap.exists()) {
             const remote = docSnap.data();
-            if (remote.sports) appState.sports = remote.sports;
-            if (remote.houses) appState.houses = remote.houses;
-            if (remote.registrations) appState.registrations = remote.registrations;
+            if (Array.isArray(remote.sports)) appState.sports = remote.sports;
+            if (Array.isArray(remote.houses) && remote.houses.length > 0) {
+              appState.houses = normalizeHouseList(remote.houses);
+            }
+            if (Array.isArray(remote.registrations)) appState.registrations = remote.registrations;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             renderMedalsReport();
           }
         });
       } catch (e) {}
+    }
+
+    function computeHouseStandings() {
+      const houses = normalizeHouseList(appState.houses);
+      const stats = houses.map(h => ({
+        ...h,
+        gold: 0,
+        silver: 0,
+        bronze: 0,
+        totalEvents: 0,
+        points: 0
+      }));
+
+      (appState.sports || []).forEach(sp => {
+        if (sp.standings) {
+          const gObj = stats.find(h => isSameHouse(sp.standings.gold, h));
+          const sObj = stats.find(h => isSameHouse(sp.standings.silver, h));
+          const bObj = stats.find(h => isSameHouse(sp.standings.bronze, h));
+          if (gObj) { gObj.gold += 1; gObj.totalEvents += 1; gObj.points += 3; }
+          if (sObj) { sObj.silver += 1; sObj.totalEvents += 1; sObj.points += 2; }
+          if (bObj) { bObj.bronze += 1; bObj.totalEvents += 1; bObj.points += 1; }
+        }
+      });
+
+      return stats.sort((a, b) => b.points - a.points || b.gold - a.gold || b.silver - a.silver);
     }
 
     function computeProcurementData() {
@@ -256,10 +381,14 @@
       let totalBronze = 0;
 
       const rows = (appState.sports || []).map(sp => {
-        const perRank = sp.playersPerTeam + (sp.includeReserveMedals ? sp.reserves : 0);
+        const mainPlayers = Number(sp.playersPerTeam) || 1;
+        const reservePlayers = Number(sp.reserves) || 0;
+        const bronzeRanks = Number(sp.bronzeCount) || 1;
+
+        const perRank = mainPlayers + (sp.includeReserveMedals ? reservePlayers : 0);
         const goldQty = perRank;
         const silverQty = perRank;
-        const bronzeQty = perRank * (sp.bronzeCount || 1);
+        const bronzeQty = perRank * bronzeRanks;
         const subtotal = goldQty + silverQty + bronzeQty;
 
         totalGold += goldQty;
@@ -268,7 +397,7 @@
 
         return {
           sport: sp,
-          ruleSummary: `${sp.playersPerTeam} Main${sp.includeReserveMedals ? ` + ${sp.reserves} Reserve` : " (No Reserves)"} • ${sp.bronzeCount || 1} Bronze Rank`,
+          ruleSummary: `${mainPlayers} Main${sp.includeReserveMedals ? ` + ${reservePlayers} Reserve` : " (No Reserves)"} • ${bronzeRanks} Bronze Rank`,
           goldQty,
           silverQty,
           bronzeQty,
@@ -293,9 +422,9 @@
 
       data.rows.forEach(r => {
         lines.push([
-          `"${r.sport.name.replace(/"/g, '""')}"`,
-          `"${r.sport.sex}"`,
-          `"${r.sport.yearKeyStage}"`,
+          `"${(r.sport.name || "").replace(/"/g, '""')}"`,
+          `"${r.sport.sex || ""}"`,
+          `"${r.sport.yearKeyStage || ""}"`,
           `"${r.ruleSummary}"`,
           r.goldQty,
           r.silverQty,
@@ -346,18 +475,14 @@
       `;
 
       // Section 1: House Standings
-      const rankedHouses = (appState.houses || []).map(h => ({
-        ...h,
-        totalEvents: h.gold + h.silver + h.bronze,
-        points: h.gold * 3 + h.silver * 2 + h.bronze * 1
-      })).sort((a, b) => b.points - a.points || b.gold - a.gold);
+      const rankedHouses = computeHouseStandings();
 
       document.getElementById("house-standings-tbody").innerHTML = rankedHouses.map((h, idx) => `
         <tr class="hover:bg-indigo-50/40 transition">
           <td class="py-3.5 px-4 font-black text-slate-700">#${idx + 1}</td>
           <td class="py-3.5 px-4">
             <div class="flex items-center gap-2.5">
-              <span class="w-4 h-4 rounded-full shrink-0" style="background:${h.color}"></span>
+              <span class="w-4 h-4 rounded-full shrink-0 border border-slate-200" style="background:${h.hex}"></span>
               <span class="font-extrabold text-slate-800">${h.fullName}</span>
             </div>
           </td>
@@ -374,8 +499,8 @@
       // Section 2: Procurement Breakdown Table
       document.getElementById("procurement-tbody").innerHTML = proc.rows.map(r => `
         <tr class="hover:bg-slate-50 transition">
-          <td class="py-3.5 px-4 font-bold text-slate-800">${r.sport.name}</td>
-          <td class="py-3.5 px-4 text-xs text-slate-600">${r.sport.sex} • ${r.sport.yearKeyStage}</td>
+          <td class="py-3.5 px-4 font-bold text-slate-800">${r.sport.name || "Sport Event"}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-600">${r.sport.sex || ""} • ${r.sport.yearKeyStage || ""}</td>
           <td class="py-3.5 px-4 text-xs text-slate-500">${r.ruleSummary}</td>
           <td class="py-3.5 px-4 text-center font-extrabold text-amber-600">${r.goldQty}</td>
           <td class="py-3.5 px-4 text-center font-extrabold text-slate-500">${r.silverQty}</td>
@@ -398,6 +523,7 @@
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
+      renderStandardHeader();
       renderMedalsReport();
       await initFirestoreSync();
     });
