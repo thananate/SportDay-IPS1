@@ -9,6 +9,9 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    html {
+      overflow-y: scroll;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: linear-gradient(135deg, #fff5f7 0%, #f5f3ff 50%, #f0fdf9 100%);
@@ -21,47 +24,91 @@
       box-shadow: 0 8px 24px -4px rgba(244, 114, 182, 0.08), 0 4px 12px -2px rgba(167, 139, 250, 0.06);
       border: 1px solid rgba(251, 207, 232, 0.65);
     }
+
+    /* Official Squad Roster Print Layout */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-sport-block {
+        page-break-inside: avoid;
+        margin-bottom: 18px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        margin-top: 6px;
+      }
+      th, td {
+        border: 1px solid #cbd5e1;
+        padding: 5px 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f1f5f9 !important;
+        font-weight: 800;
+        color: #1e293b;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar (Standard 8-Menu Layout matching medals.html) -->
-  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-2">
-        <!-- Brand Logo -->
-        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
-          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-               onerror="this.onerror=null; this.src='IPS logo.png';"
-               alt="IPS Logo"
-               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm" />
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-sm tracking-tight whitespace-nowrap">IPS Sport Day Krungthonburi</span>
-              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 3</span>
-            </div>
-            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate max-w-[200px]">Student Athlete & House Squad Registration</span>
-          </div>
-        </a>
+  <!-- Top Navigation Bar (Locked Width Left & Right so Center 9-Slot Menu NEVER shifts & matches index.html) -->
+  <header class="no-print bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
 
-        <!-- Multi-Page Navigation (8 Menus in Exact Order) -->
-        <nav id="topNavMenu" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
-          <!-- Populated dynamically by role -->
+        <!-- Left: Fixed-Width Brand Logo & Title -->
+        <div class="flex items-center xl:w-[340px] shrink-0">
+          <a href="index.html" class="flex items-center gap-3">
+            <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+                 onerror="this.onerror=null; this.src='IPS logo.png';"
+                 alt="IPS Logo"
+                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-contain border border-slate-200/80 bg-white p-1 shadow-sm shrink-0" />
+            <div class="min-w-0">
+              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-base sm:text-lg tracking-tight block whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="text-xs text-slate-500 font-semibold hidden sm:block leading-tight whitespace-nowrap">Official House Standings & Live Portal</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Center: Fixed-Position 9-Slot Navigation Grid -->
+        <nav id="topNavMenu" class="hidden xl:grid grid-cols-9 gap-1 w-[920px] shrink-0 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
+          <!-- Populated in fixed slots -->
         </nav>
 
-        <!-- Auth Area -->
-        <div id="authArea" class="flex items-center gap-1.5 shrink-0"></div>
+        <!-- Far Right: Fixed-Width Auth Area -->
+        <div id="authArea" class="flex items-center justify-end gap-2 xl:w-[340px] shrink-0 ml-auto xl:ml-0"></div>
+
       </div>
 
-      <!-- Mobile Menu Strip -->
-      <nav id="mobileNavMenu" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
-        <!-- Populated dynamically by role -->
+      <!-- Tablet & Mobile Menu Strip -->
+      <nav id="mobileNavMenu" class="xl:hidden flex items-center gap-1.5 overflow-x-auto py-2.5 border-t border-slate-200/70 text-xs">
+        <!-- Populated dynamically -->
       </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <!-- Main Screen Content (Hidden on Print) -->
+  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- Page Header Banner -->
     <div class="soft-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -75,9 +122,17 @@
         </p>
       </div>
 
-      <button onclick="openRegisterModal('', '')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-extrabold text-xs shadow-sm transition self-start lg:self-auto">
-        + Register Athlete / Squad
-      </button>
+      <!-- Print Squad Rosters + Register Buttons -->
+      <div class="flex items-center gap-2.5 flex-wrap self-start lg:self-auto">
+        <button type="button" onclick="printSquadRosters()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-sm transition whitespace-nowrap">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Print Squad Rosters</span>
+        </button>
+
+        <button type="button" onclick="openRegisterModal('', '')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-extrabold text-xs shadow-sm transition whitespace-nowrap">
+          + Register Athlete / Squad
+        </button>
+      </div>
     </div>
 
     <!-- House Summary Cards -->
@@ -119,6 +174,11 @@
     </section>
 
   </main>
+
+  <!-- Printable Squad Roster Sheet (Shown ONLY when printing) -->
+  <section id="printRosterSheet" class="hidden print-only p-2">
+    <!-- Populated dynamically by printSquadRosters() -->
+  </section>
 
   <!-- Firebase & Storage Sync -->
   <script type="module">
@@ -281,71 +341,202 @@
       renderBoard();
     };
 
-    // Standard 8-Menu Navigation (Unified Rose-to-Amber Theme matching medals.html)
+    // Fixed-Slot 9-Menu Navigation (Exact match with index.html, sports.html, activities.html & awards.html)
     function renderStandardHeader() {
-      const publicMenus = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
-        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
-        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
-        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
+      const ALL_SLOTS = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", public: true },
+        { label: "Sport List", href: "sports.html", icon: "trophy", public: false },
+        { label: "Registration", href: "register.html", icon: "user-plus", public: false, active: true },
+        { label: "Schedule", href: "schedule.html", icon: "git-fork", public: true },
+        { label: "Results", href: "results.html", icon: "check-circle-2", public: true },
+        { label: "Medals", href: "medals.html", icon: "medal", public: true },
+        { label: "Activities", href: "activities.html", icon: "sparkles", public: false },
+        { label: "MVP", href: "mvp.html", icon: "crown", public: true },
+        { label: "Ceremony", href: "awards.html", icon: "award", public: false }
       ];
 
-      const fullMenus = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
-        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
-        { label: "Registration", href: "register.html", icon: "user-plus", active: true },
-        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", hover: "hover:text-purple-600" },
-        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
-        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
-        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
-        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
-      ];
-
-      const menus = currentUser ? fullMenus : publicMenus;
-
-      const buildLink = (m, isMobile = false) => {
-        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
-        if (m.active) {
+      document.getElementById("topNavMenu").innerHTML = ALL_SLOTS.map(slot => {
+        const allowed = Boolean(currentUser) || slot.public;
+        if (!allowed) {
           return `
-            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
-              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
-              <span>${m.label}</span>
+            <span title="Sign in with @ips.ac.th to access ${slot.label}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-medium text-slate-300 select-none cursor-not-allowed truncate">
+              <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">${slot.label}</span>
+            </span>
+          `;
+        }
+        if (slot.active) {
+          return `
+            <a href="${slot.href}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm truncate">
+              <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">${slot.label}</span>
             </a>
           `;
         }
         return `
-          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
-            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
-            <span>${m.label}</span>
+          <a href="${slot.href}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-white/80 transition truncate">
+            <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">${slot.label}</span>
           </a>
         `;
-      };
+      }).join("");
 
-      document.getElementById("topNavMenu").innerHTML = menus.map(m => buildLink(m, false)).join("");
-      document.getElementById("mobileNavMenu").innerHTML = menus.map(m => buildLink(m, true)).join("");
+      const mobileVisible = ALL_SLOTS.filter(s => Boolean(currentUser) || s.public);
+      document.getElementById("mobileNavMenu").innerHTML = mobileVisible.map(slot => {
+        if (slot.active) {
+          return `
+            <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
+              <span>${slot.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
+            <span>${slot.label}</span>
+          </a>
+        `;
+      }).join("");
 
       const authArea = document.getElementById("authArea");
       if (!currentUser) {
         authArea.innerHTML = `
-          <a href="index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
-            <span>Sign In</span>
+          <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition whitespace-nowrap">
+            <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[11px]">G</span>
+            <span>Sign In (@ips.ac.th)</span>
           </a>
         `;
       } else {
         const roleLabel = (currentUser.role || "staff").replace("_", " ").toUpperCase();
         const isSuper = currentUser.role === "super_admin";
         authArea.innerHTML = `
-          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[100px]">${currentUser.name}</p>
-              <p class="text-[9px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
+              <p class="text-xs font-extrabold text-slate-800 leading-none truncate max-w-[110px]">${currentUser.name}</p>
+              <p class="text-[10px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <button onclick="handleSignOut()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition">Exit</button>
+            <button onclick="handleSignOut()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-extrabold transition">Exit</button>
           </div>
         `;
       }
       if (window.lucide) lucide.createIcons();
     }
+
+    // Print Official Squad Rosters (Respects current House, Sport, and Gender filters)
+    window.printSquadRosters = function() {
+      const sportFilter = document.getElementById("filterSport").value;
+      const genderFilter = document.getElementById("filterGender").value;
+      const regs = state.registrations || [];
+      const houses = getHouses();
+
+      const filteredSports = (state.sports || []).filter(sp => {
+        if (sportFilter !== "ALL" && sp.id !== sportFilter) return false;
+        if (genderFilter !== "ALL" && getSportGender(sp) !== genderFilter) return false;
+        return true;
+      });
+
+      if (filteredSports.length === 0) {
+        Swal.fire("No Data", "No sport events match the current filter to print.", "info");
+        return;
+      }
+
+      const activeHouseObj = activeHouseTab !== "ALL"
+        ? houses.find(h => isSameHouse(activeHouseTab, h))
+        : null;
+
+      const filterSummary = [
+        activeHouseObj ? `House: ${activeHouseObj.colorName} (${activeHouseObj.name})` : "All Houses",
+        sportFilter !== "ALL" ? `Event: ${filteredSports[0].name}` : "All Sport Events",
+        genderFilter !== "ALL" ? `Gender: ${genderFilter}` : "All Genders"
+      ].join(" • ");
+
+      const blocksHtml = filteredSports.map(sp => {
+        const participatingHouses = getSportParticipatingHouses(sp);
+        const visibleHouses = activeHouseTab === "ALL"
+          ? participatingHouses
+          : participatingHouses.filter(h => isSameHouse(activeHouseTab, h));
+
+        const maxMain = getSportMainQuota(sp);
+        const maxRes = getSportReserveQuota(sp);
+
+        const houseSections = visibleHouses.map(h => {
+          const houseRegs = regs
+            .filter(r => r.sportId === sp.id && isSameHouse(r.houseId, h))
+            .sort((a, b) => (a.roleType === b.roleType ? 0 : a.roleType === "Main" ? -1 : 1));
+
+          const rows = houseRegs.length > 0
+            ? houseRegs.map((r, i) => `
+                <tr>
+                  <td style="width:32px; text-align:center;">${i + 1}</td>
+                  <td><strong>${r.athleteName}</strong></td>
+                  <td style="width:75px;">${r.yearGroup || "-"}</td>
+                  <td style="width:185px;">${r.athleteEmail}</td>
+                  <td style="width:75px; font-weight:700;">${r.roleType}</td>
+                  <td style="width:65px; text-align:center;">☐</td>
+                </tr>
+              `).join("")
+            : `<tr><td colspan="6" style="text-align:center; color:#64748b; font-style:italic;">No athletes registered yet</td></tr>`;
+
+          return `
+            <div style="margin-top:8px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:800; color:#1e293b; background:#f8fafc; padding:4px 8px; border:1px solid #cbd5e1; border-bottom:none;">
+                <span><span style="display:inline-block; width:9px; height:9px; border-radius:999px; background:${h.hex}; margin-right:6px;"></span>${h.colorName} — ${h.name}</span>
+                <span>Registered: ${houseRegs.length} / ${maxMain + maxRes} (${maxMain} Main + ${maxRes} Res)</span>
+              </div>
+              <table style="margin-top:0;">
+                <thead>
+                  <tr>
+                    <th style="width:32px; text-align:center;">#</th>
+                    <th>Athlete Full Name</th>
+                    <th style="width:75px;">Year</th>
+                    <th style="width:185px;">Email (@ips.ac.th)</th>
+                    <th style="width:75px;">Squad Slot</th>
+                    <th style="width:65px; text-align:center;">Check-In</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="print-sport-block">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">
+              <div style="font-size:14px; font-weight:800; color:#0f172a;">
+                ${getSportIcon(sp)} ${sp.name} <span style="font-size:11px; font-weight:700; color:#475569;">(${getSportGender(sp)} • ${getSportYearStage(sp)})</span>
+              </div>
+              <div style="font-size:10px; color:#475569;">
+                Venue: <strong>${sp.venue || "Main Field"}</strong> • Date: <strong>${sp.date || "TBD"}</strong> ${sp.startTime ? `(${sp.startTime})` : ""}
+              </div>
+            </div>
+            ${houseSections || `<p style="font-size:11px; color:#64748b; margin-top:6px;">Selected house is not participating in this sport.</p>`}
+          </div>
+        `;
+      }).join("");
+
+      const printedDate = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
+      document.getElementById("printRosterSheet").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #1e293b; padding-bottom:8px; margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png" onerror="this.style.display='none'" style="width:42px; height:42px; object-fit:contain;" />
+            <div>
+              <h1 style="font-size:16px; font-weight:800; margin:0; color:#0f172a;">IPS Sport Day Krungthonburi — Official Athlete Squad Rosters</h1>
+              <p style="font-size:11px; color:#475569; margin:2px 0 0 0;">${filterSummary}</p>
+            </div>
+          </div>
+          <div style="text-align:right; font-size:10px; color:#475569;">
+            <div><strong>Printed:</strong> ${printedDate}</div>
+            <div><strong>Total Events:</strong> ${filteredSports.length}</div>
+          </div>
+        </div>
+        ${blocksHtml}
+      `;
+
+      window.print();
+    };
 
     function populateSportFilter() {
       const select = document.getElementById("filterSport");
