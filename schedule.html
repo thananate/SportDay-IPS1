@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Schedule & Bracket — IPS Sport Day Krungthonburi</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
@@ -23,32 +25,38 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-             onerror="this.onerror=null; this.src='IPS logo.png';"
-             alt="IPS Logo"
-             class="w-10 h-10 rounded-full object-contain border border-pink-200 bg-white p-0.5 shadow-sm" />
-        <div>
-          <span class="font-extrabold bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent text-sm sm:text-base tracking-tight block leading-tight">IPS Sport Day Krungthonburi</span>
-          <span class="text-[11px] text-slate-400 font-medium hidden sm:block">Match Schedule, Random Draw & Tournament Brackets</span>
-        </div>
-      </a>
+  <!-- Top Navigation Bar (Standard 8-Menu Layout matching medals.html) -->
+  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+               onerror="this.onerror=null; this.src='IPS logo.png';"
+               alt="IPS Logo"
+               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm" />
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-sm tracking-tight whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 4</span>
+            </div>
+            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate max-w-[200px]">Match Schedule, Random Draw & Tournament Brackets</span>
+          </div>
+        </a>
 
-      <nav class="hidden lg:flex items-center gap-1 bg-pink-50/70 p-1 rounded-xl border border-pink-100">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Dashboard</a>
-        <a href="sports.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Sport List</a>
-        <a href="register.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Registration</a>
-        <a href="schedule.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm">Schedule & Bracket</a>
-        <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Results</a>
-        <a href="medals.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Medals</a>
-        <a href="mvp.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">MVP</a>
-        <a href="awards.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Medal Ceremony</a>
+        <!-- Multi-Page Navigation (8 Menus in Exact Order) -->
+        <nav id="topNavMenu" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+          <!-- Populated dynamically by role -->
+        </nav>
+
+        <!-- Auth Area -->
+        <div id="authArea" class="flex items-center gap-1.5 shrink-0"></div>
+      </div>
+
+      <!-- Mobile Menu Strip -->
+      <nav id="mobileNavMenu" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
+        <!-- Populated dynamically by role -->
       </nav>
-
-      <div id="authArea" class="shrink-0"></div>
     </div>
   </header>
 
@@ -58,15 +66,20 @@
     <!-- Page Header & Quick Filter -->
     <div class="soft-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
-        <h1 class="text-lg sm:text-xl font-extrabold text-slate-800">🗓️ Match Schedule & Random Bracket Generator</h1>
-        <p class="text-xs text-slate-500 mt-0.5">Click <b>Random Draw</b> on any sport division to automatically pair all 4 Houses, or click <b>Edit Match</b> to customize teams, times & scores.</p>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[11px] font-extrabold">Module 3 & 4</span>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-800">Match Schedule & Random Bracket Generator</h1>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">
+          Click <b>Random Draw</b> to pair participating houses and schedule both <b>Semi-Finals</b> and <b>Finals / 3rd Place Playoff</b> (auto-adapts to 1 Bronze or 2 Bronze rules).
+        </p>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <select id="filterSportSelect" onchange="renderSchedule()" class="px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs font-bold text-slate-700 focus:outline-none">
+        <select id="filterSportSelect" onchange="renderSchedule()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
           <option value="ALL">All Sport Divisions</option>
         </select>
-        <a href="sports.html" class="px-4 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 text-xs font-extrabold transition">
-          + Add / Manage Sports
+        <a href="sports.html" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition">
+          + Manage Sports
         </a>
       </div>
     </div>
@@ -79,14 +92,14 @@
   </main>
 
   <!-- Edit Match Modal -->
-  <div id="editMatchModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-pink-100 overflow-hidden">
-      <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-pink-50 to-purple-50">
+  <div id="editMatchModal" class="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-rose-50 to-amber-50">
         <div>
-          <h3 class="font-extrabold text-slate-800 text-base">✏️ Edit Match Details</h3>
-          <p id="editMatchSubtitle" class="text-xs text-slate-500">Update house teams, schedule time, venue, or status</p>
+          <h3 class="font-extrabold text-slate-800 text-base">Edit Match Details</h3>
+          <p id="editMatchSubtitle" class="text-xs text-slate-500">Update house teams, schedule date/time, venue, or status</p>
         </div>
-        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-100 flex items-center justify-center text-slate-500 font-bold">✕</button>
+        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-white hover:bg-rose-50 border border-slate-200 flex items-center justify-center text-slate-500 font-bold">✕</button>
       </div>
 
       <form onsubmit="saveEditedMatch(event)" class="p-6 space-y-4 text-xs">
@@ -95,51 +108,52 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-600 mb-1">House / Team A</label>
-            <select id="editTeamA" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold text-slate-800"></select>
+            <select id="editTeamA" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold text-slate-800"></select>
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">House / Team B</label>
-            <select id="editTeamB" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold text-slate-800"></select>
+            <select id="editTeamB" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold text-slate-800"></select>
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-600 mb-1">Date</label>
-            <input type="date" id="editMatchDate" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800" />
+            <input type="date" id="editMatchDate" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-slate-800" />
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">Time</label>
-            <input type="time" id="editMatchTime" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800" />
+            <input type="time" id="editMatchTime" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-slate-800" />
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">Venue / Court</label>
-            <input type="text" id="editMatchVenue" placeholder="e.g., Gym A" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800" />
+            <input type="text" id="editMatchVenue" placeholder="e.g., Gym A" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-slate-800" />
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-600 mb-1">Score A</label>
-            <input type="number" id="editScoreA" min="0" placeholder="-" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-extrabold text-slate-800" />
+            <input type="number" id="editScoreA" min="0" placeholder="-" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-extrabold text-slate-800" />
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">Score B</label>
-            <input type="number" id="editScoreB" min="0" placeholder="-" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-extrabold text-slate-800" />
+            <input type="number" id="editScoreB" min="0" placeholder="-" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-extrabold text-slate-800" />
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">Match Status</label>
-            <select id="editMatchStatus" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold text-slate-800">
+            <select id="editMatchStatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold text-slate-800">
               <option value="Scheduled">Scheduled</option>
               <option value="In Progress">In Progress (Live)</option>
               <option value="Confirmed">Confirmed (Final)</option>
+              <option value="Cancelled">Cancelled</option>
             </select>
           </div>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
           <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-extrabold shadow-sm">Save Match</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-extrabold shadow-sm">Save Match</button>
         </div>
       </form>
     </div>
@@ -148,7 +162,7 @@
   <!-- Firebase SDKs -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -162,7 +176,7 @@
 
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
-    const SUPER_ADMIN_EMAILS = ["thananate@ips.ac.th"];
+    const SUPER_ADMIN_EMAILS = ["thepsintopskul.thananate@ips.ac.th"];
 
     const DEFAULT_HOUSES = [
       { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185" },
@@ -186,10 +200,9 @@
       return r;
     }
 
-    // Fix undefined house names/codes across old & new formats
     function normalizeHouse(h, idx = 0) {
       if (!h) return null;
-      const rawId = (h.id || "").toString().toUpperCase();
+      const rawId = (h.id || "").toString().toUpperCase().replace(/^H-/, "");
       const rawName = (h.name || h.explorer || "").toString().toUpperCase();
       let colorName = (h.colorName || h.code || "").toString().toUpperCase().trim();
       let hex = h.hex || h.color || "";
@@ -203,7 +216,7 @@
       }
       if (!hex) hex = "#c084fc";
       const name = rawName && rawName !== "UNDEFINED" ? rawName : colorName;
-      const id = h.id && h.id !== "undefined" ? h.id : colorName;
+      const id = colorName;
       return { id, colorName, name, hex };
     }
 
@@ -252,9 +265,22 @@
       if (!houseId || houseId === "TBD" || houseId === "undefined") {
         return { id: "TBD", name: "To Be Determined", colorName: "TBD", hex: "#cbd5e1" };
       }
+      const key = houseId.toString().trim();
+      if (key.startsWith("Winner of") || key.startsWith("Loser of")) {
+        return { id: key, name: "Awaiting Semi-Final", colorName: key, hex: "#94a3b8" };
+      }
       const houses = getHouses();
-      const key = houseId.toString().toUpperCase().trim();
-      return houses.find(h => isSameHouse(key, h) || h.name.toUpperCase() === key) || { id: key, name: key, colorName: key, hex: "#c084fc" };
+      const upper = key.toUpperCase();
+      return houses.find(h => isSameHouse(upper, h) || h.name.toUpperCase() === upper) || { id: upper, name: upper, colorName: upper, hex: "#c084fc" };
+    }
+
+    function getSportParticipatingHouses(sp) {
+      const allHouses = getHouses();
+      if (Array.isArray(sp.participatingHouses) && sp.participatingHouses.length > 0) {
+        const matched = allHouses.filter(h => sp.participatingHouses.some(pid => isSameHouse(pid, h)));
+        if (matched.length > 0) return matched;
+      }
+      return allHouses;
     }
 
     function sanitizeForFirestore(val) {
@@ -290,7 +316,7 @@
 
     function getSportDivisionLabel(sp) {
       const parts = [
-        sp.category || sp.gender || "",
+        sp.category || sp.gender || sp.sex || "",
         sp.yearKeyStage || sp.yearGroup || sp.division || ""
       ].filter(v => v && v.toString().toLowerCase() !== "undefined");
       return parts.join(" • ");
@@ -313,129 +339,348 @@
       return copy;
     }
 
-    // Random Draw Generator (Fixes undefined House issue!)
-    window.generateRandomDraw = function(sportId) {
+    window.toggleFinalsDayInputs = function() {
+      const sameDay = document.getElementById("draw-same-day")?.checked;
+      const box = document.getElementById("draw-finals-box");
+      if (!box) return;
+      if (sameDay) {
+        box.classList.add("opacity-50", "pointer-events-none");
+      } else {
+        box.classList.remove("opacity-50", "pointer-events-none");
+      }
+    };
+
+    // Random Draw Generator with Next-Round / Finals Day Reminder Modal
+    window.generateRandomDraw = async function(sportId) {
       if (!canManageSchedule()) {
-        alert("Please sign in as Staff / PE Teacher / Admin first.");
+        Swal.fire("Staff Only", "Please sign in as Staff / PE Teacher / Admin first.", "warning");
         return;
       }
 
       const sport = (state.sports || []).find(s => s.id === sportId);
       if (!sport) return;
 
+      const participating = getSportParticipatingHouses(sport);
+      const format = (sport.format || sport.tournamentFormat || "Knockout").trim();
+      const formatLower = format.toLowerCase();
+      const bronzeCount = parseInt(sport.bronzeCount ?? 1, 10) === 2 ? 2 : 1;
+      const defaultDate = sport.date || new Date().toISOString().slice(0, 10);
+      const defaultTime = sport.startTime || "09:00";
+      const defaultInterval = parseInt(sport.matchDuration || sport.interval || 30, 10) || 30;
+      const defaultVenue = sport.venue || "Main Field";
+
       const existingMatches = (state.matches || []).filter(m => m.sportId === sportId);
-      if (existingMatches.length > 0) {
-        if (!confirm(`Re-draw matches for "${sport.name}"? This will replace existing fixtures for this sport.`)) {
-          return;
-        }
+
+      // Build clear preview of what matches will be generated based on Sport rules
+      let structureDesc = "";
+      if (formatLower.includes("round")) {
+        structureDesc = `Round Robin (${participating.length} Houses) — generates all head-to-head group matches.`;
+      } else if (participating.length === 2) {
+        structureDesc = `2-House Direct Final — generates 1 Gold Medal Final match.`;
+      } else {
+        structureDesc = bronzeCount === 1
+          ? `4-House Knockout (<strong>1 Bronze Rule</strong>):<br>• <b>Match #1:</b> Semi-Final 1 (A vs B)<br>• <b>Match #2:</b> Semi-Final 2 (C vs D)<br>• <b>Match #3:</b> 3rd Place Playoff (Loser #1 vs Loser #2)<br>• <b>Match #4:</b> Final (Winner #1 vs Winner #2)`
+          : `4-House Knockout (<strong>2 Bronze Rule</strong> — No 3rd Place Match):<br>• <b>Match #1:</b> Semi-Final 1 (A vs B)<br>• <b>Match #2:</b> Semi-Final 2 (C vs D)<br>• <b>Match #3:</b> Final (Winner #1 vs Winner #2)<br><span class="text-[11px] text-emerald-700">* Both Semi-Final losers automatically receive Bronze medals.</span>`;
       }
 
-      const houses = shuffleArray(getHouses());
-      const [h1, h2, h3, h4] = houses;
-      const format = (sport.format || sport.tournamentFormat || "Knockout").toLowerCase();
-      const baseDate = sport.date || new Date().toISOString().slice(0, 10);
-      const startTime = sport.startTime || "09:00";
-      const interval = parseInt(sport.matchDuration || sport.interval || 30, 10) || 30;
-      const venue = sport.venue || "Main Field";
+      const isMultiStageKnockout = !formatLower.includes("round") && participating.length >= 3;
 
+      const { value: formValues, isConfirmed } = await Swal.fire({
+        title: `Random Draw & Schedule — ${sport.name}`,
+        html: `
+          <div class="text-left space-y-3.5 text-xs pt-1">
+            ${existingMatches.length > 0 ? `
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-semibold">
+                ⚠️ This sport already has ${existingMatches.length} scheduled match(es). Confirming will re-draw and replace them.
+              </div>
+            ` : ""}
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-slate-700">Tournament Structure (${format})</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">${bronzeCount} Bronze</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">${structureDesc}</p>
+            </div>
+
+            <!-- Stage 1 Schedule -->
+            <div class="p-3 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-2.5">
+              <p class="font-extrabold text-rose-800">1. Opening / Semi-Final Stage Schedule</p>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Start Date</label>
+                  <input id="draw-date-1" type="date" value="${defaultDate}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">First Match Time</label>
+                  <input id="draw-time-1" type="time" value="${defaultTime}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Interval (Min)</label>
+                  <input id="draw-interval" type="number" min="5" max="180" value="${defaultInterval}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold">
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Venue / Court</label>
+                <input id="draw-venue-1" type="text" value="${defaultVenue}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold">
+              </div>
+            </div>
+
+            ${isMultiStageKnockout ? `
+              <!-- Stage 2: Finals & 3rd Place Reminder Box -->
+              <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-extrabold text-amber-900">2. Next Round (Final${bronzeCount === 1 ? " & 3rd Place" : ""}) Schedule</p>
+                  <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                    <input id="draw-same-day" type="checkbox" checked onchange="toggleFinalsDayInputs()" class="accent-rose-600 rounded">
+                    <span>Same Day (Auto-continue)</span>
+                  </label>
+                </div>
+                <p class="text-[11px] text-amber-800">Uncheck "Same Day" if the Final & 3rd Place Playoff will be played on a separate Finals Day.</p>
+
+                <div id="draw-finals-box" class="grid grid-cols-3 gap-2 opacity-50 pointer-events-none transition">
+                  <div>
+                    <label class="block font-bold text-slate-600 mb-1">Finals Date</label>
+                    <input id="draw-date-2" type="date" value="${defaultDate}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold">
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-600 mb-1">Finals Start Time</label>
+                    <input id="draw-time-2" type="time" value="${addMinutesToTime(defaultTime, defaultInterval * 2)}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold">
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-600 mb-1">Finals Venue</label>
+                    <input id="draw-venue-2" type="text" value="${defaultVenue}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold">
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonColor: "#e11d48",
+        confirmButtonText: "Generate Draw & Schedule",
+        cancelButtonText: "Cancel",
+        width: 540,
+        preConfirm: () => {
+          const date1 = document.getElementById("draw-date-1").value || defaultDate;
+          const time1 = document.getElementById("draw-time-1").value || defaultTime;
+          const interval = parseInt(document.getElementById("draw-interval").value, 10) || defaultInterval;
+          const venue1 = document.getElementById("draw-venue-1").value.trim() || defaultVenue;
+
+          let sameDay = true;
+          let date2 = date1;
+          let time2 = addMinutesToTime(time1, interval * 2);
+          let venue2 = venue1;
+
+          if (isMultiStageKnockout) {
+            sameDay = document.getElementById("draw-same-day").checked;
+            if (!sameDay) {
+              date2 = document.getElementById("draw-date-2").value || date1;
+              time2 = document.getElementById("draw-time-2").value || time1;
+              venue2 = document.getElementById("draw-venue-2").value.trim() || venue1;
+            }
+          }
+
+          return { date1, time1, interval, venue1, sameDay, date2, time2, venue2 };
+        }
+      });
+
+      if (!isConfirmed || !formValues) return;
+
+      const drawnHouses = shuffleArray(participating);
+      const stamp = Date.now();
       let newFixtures = [];
 
-      if (format.includes("round")) {
-        // 6-Match Round Robin (All 4 Houses play each other)
-        const pairings = [
-          { round: "Round 1", a: h1.id, b: h2.id },
-          { round: "Round 1", a: h3.id, b: h4.id },
-          { round: "Round 2", a: h1.id, b: h3.id },
-          { round: "Round 2", a: h2.id, b: h4.id },
-          { round: "Round 3", a: h1.id, b: h4.id },
-          { round: "Round 3", a: h2.id, b: h3.id }
-        ];
+      if (formatLower.includes("round")) {
+        // Round Robin: All participating houses play every other house once
+        const pairings = [];
+        for (let i = 0; i < drawnHouses.length; i++) {
+          for (let j = i + 1; j < drawnHouses.length; j++) {
+            pairings.push({ a: drawnHouses[i].id, b: drawnHouses[j].id });
+          }
+        }
 
         newFixtures = pairings.map((p, idx) => ({
-          id: `m_${sportId}_${Date.now()}_${idx + 1}`,
+          id: `m_${sportId}_${stamp}_${idx + 1}`,
           sportId: sport.id,
           sportName: sport.name,
           matchNo: idx + 1,
-          round: p.round,
+          round: `Round Robin #${idx + 1}`,
           teamA: p.a,
           teamB: p.b,
-          houseA: p.a,
-          houseB: p.b,
+          houseAId: p.a,
+          houseBId: p.b,
           scoreA: null,
           scoreB: null,
-          date: baseDate,
-          time: addMinutesToTime(startTime, idx * interval),
-          venue,
+          date: formValues.date1,
+          time: addMinutesToTime(formValues.time1, idx * formValues.interval),
+          venue: formValues.venue1,
           status: "Scheduled"
         }));
+      } else if (drawnHouses.length === 2) {
+        // Direct 2-House Final
+        const [h1, h2] = drawnHouses;
+        newFixtures = [{
+          id: `m_${sportId}_${stamp}_1`,
+          sportId: sport.id,
+          sportName: sport.name,
+          matchNo: 1,
+          round: "Final",
+          teamA: h1.id,
+          teamB: h2.id,
+          houseAId: h1.id,
+          houseBId: h2.id,
+          scoreA: null,
+          scoreB: null,
+          date: formValues.date1,
+          time: formValues.time1,
+          venue: formValues.venue1,
+          status: "Scheduled"
+        }];
       } else {
-        // Knockout (2 Semi-Finals + 1 Final)
-        newFixtures = [
-          {
-            id: `m_${sportId}_${Date.now()}_1`,
+        // 4-House Knockout Bracket (with 1 Bronze vs 2 Bronze rule)
+        const [h1, h2, h3, h4] = drawnHouses;
+        const sf1Id = `m_${sportId}_${stamp}_1`;
+        const sf2Id = `m_${sportId}_${stamp}_2`;
+        const thirdId = `m_${sportId}_${stamp}_3`;
+        const finalId = bronzeCount === 1 ? `m_${sportId}_${stamp}_4` : `m_${sportId}_${stamp}_3`;
+
+        const sf1 = {
+          id: sf1Id,
+          sportId: sport.id,
+          sportName: sport.name,
+          matchNo: 1,
+          round: "Semi-Final 1",
+          teamA: h1.id,
+          teamB: h2.id,
+          houseAId: h1.id,
+          houseBId: h2.id,
+          nextMatchId: finalId,
+          nextSlot: "houseAId",
+          loserNextMatchId: bronzeCount === 1 ? thirdId : null,
+          loserNextSlot: bronzeCount === 1 ? "houseAId" : null,
+          scoreA: null,
+          scoreB: null,
+          date: formValues.date1,
+          time: formValues.time1,
+          venue: formValues.venue1,
+          status: "Scheduled"
+        };
+
+        const sf2 = {
+          id: sf2Id,
+          sportId: sport.id,
+          sportName: sport.name,
+          matchNo: 2,
+          round: "Semi-Final 2",
+          teamA: h3.id,
+          teamB: h4.id,
+          houseAId: h3.id,
+          houseBId: h4.id,
+          nextMatchId: finalId,
+          nextSlot: "houseBId",
+          loserNextMatchId: bronzeCount === 1 ? thirdId : null,
+          loserNextSlot: bronzeCount === 1 ? "houseBId" : null,
+          scoreA: null,
+          scoreB: null,
+          date: formValues.date1,
+          time: addMinutesToTime(formValues.time1, formValues.interval),
+          venue: formValues.venue1,
+          status: "Scheduled"
+        };
+
+        newFixtures.push(sf1, sf2);
+
+        if (bronzeCount === 1) {
+          // Match #3: 3rd Place Playoff (Loser SF1 vs Loser SF2)
+          newFixtures.push({
+            id: thirdId,
             sportId: sport.id,
             sportName: sport.name,
-            matchNo: 1,
-            round: "Semi-Final",
-            teamA: h1.id,
-            teamB: h2.id,
-            houseA: h1.id,
-            houseB: h2.id,
+            matchNo: 3,
+            round: "3rd Place Playoff",
+            teamA: "Loser of Semi-Final 1",
+            teamB: "Loser of Semi-Final 2",
+            houseAId: null,
+            houseBId: null,
             scoreA: null,
             scoreB: null,
-            date: baseDate,
-            time: startTime,
-            venue,
+            date: formValues.date2,
+            time: formValues.time2,
+            venue: formValues.venue2,
             status: "Scheduled"
-          },
-          {
-            id: `m_${sportId}_${Date.now()}_2`,
+          });
+
+          // Match #4: Gold Medal Final (Winner SF1 vs Winner SF2)
+          newFixtures.push({
+            id: finalId,
             sportId: sport.id,
             sportName: sport.name,
-            matchNo: 2,
-            round: "Semi-Final",
-            teamA: h3.id,
-            teamB: h4.id,
-            houseA: h3.id,
-            houseB: h4.id,
+            matchNo: 4,
+            round: "Final",
+            teamA: "Winner of Semi-Final 1",
+            teamB: "Winner of Semi-Final 2",
+            houseAId: null,
+            houseBId: null,
             scoreA: null,
             scoreB: null,
-            date: baseDate,
-            time: addMinutesToTime(startTime, interval),
-            venue,
+            date: formValues.date2,
+            time: addMinutesToTime(formValues.time2, formValues.interval),
+            venue: formValues.venue2,
             status: "Scheduled"
-          },
-          {
-            id: `m_${sportId}_${Date.now()}_3`,
+          });
+        } else {
+          // 2 Bronze Rule: Match #3 is Gold Medal Final directly
+          newFixtures.push({
+            id: finalId,
             sportId: sport.id,
             sportName: sport.name,
             matchNo: 3,
             round: "Final",
-            teamA: "TBD",
-            teamB: "TBD",
-            houseA: "TBD",
-            houseB: "TBD",
+            teamA: "Winner of Semi-Final 1",
+            teamB: "Winner of Semi-Final 2",
+            houseAId: null,
+            houseBId: null,
             scoreA: null,
             scoreB: null,
-            date: baseDate,
-            time: addMinutesToTime(startTime, interval * 2),
-            venue,
+            date: formValues.date2,
+            time: formValues.time2,
+            venue: formValues.venue2,
             status: "Scheduled"
-          }
-        ];
+          });
+        }
       }
 
       state.matches = (state.matches || []).filter(m => m.sportId !== sportId).concat(newFixtures);
       saveState();
       renderSchedule();
+
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: `Generated ${newFixtures.length} matches for ${sport.name}!`,
+        showConfirmButton: false,
+        timer: 2400
+      });
     };
 
     window.clearSportMatches = function(sportId) {
       if (!canManageSchedule()) return;
-      if (!confirm("Clear all scheduled matches for this sport?")) return;
-      state.matches = (state.matches || []).filter(m => m.sportId !== sportId);
-      saveState();
-      renderSchedule();
+      Swal.fire({
+        title: "Clear Scheduled Matches?",
+        text: "This will remove all generated matches for this sport division.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#e11d48",
+        confirmButtonText: "Clear Matches"
+      }).then(res => {
+        if (res.isConfirmed) {
+          state.matches = (state.matches || []).filter(m => m.sportId !== sportId);
+          saveState();
+          renderSchedule();
+        }
+      });
     };
 
     window.openEditModal = function(matchId) {
@@ -452,10 +697,10 @@
       selA.innerHTML = optionsHtml;
       selB.innerHTML = optionsHtml;
 
-      const hA = getHouseObj(m.teamA || m.houseA);
-      const hB = getHouseObj(m.teamB || m.houseB);
-      selA.value = hA.id;
-      selB.value = hB.id;
+      const hA = getHouseObj(m.houseAId || m.teamA);
+      const hB = getHouseObj(m.houseBId || m.teamB);
+      selA.value = houses.some(h => h.id === hA.id) ? hA.id : "TBD";
+      selB.value = houses.some(h => h.id === hB.id) ? hB.id : "TBD";
 
       document.getElementById("editMatchId").value = m.id;
       document.getElementById("editMatchSubtitle").textContent = `${m.sportName || "Match"} • ${m.round || ""} #${m.matchNo || ""}`;
@@ -490,8 +735,8 @@
         ...state.matches[idx],
         teamA,
         teamB,
-        houseA: teamA,
-        houseB: teamB,
+        houseAId: teamA === "TBD" ? null : teamA,
+        houseBId: teamB === "TBD" ? null : teamB,
         date: document.getElementById("editMatchDate").value,
         time: document.getElementById("editMatchTime").value,
         venue: document.getElementById("editMatchVenue").value.trim(),
@@ -505,30 +750,80 @@
       renderSchedule();
     };
 
-    function renderAuth() {
+    window.handleSignOut = function() {
+      currentUser = null;
+      localStorage.removeItem(USER_KEY);
+      renderSchedule();
+    };
+
+    // Standard 8-Menu Navigation (Unified Rose-to-Amber Theme matching medals.html)
+    function renderStandardHeader() {
+      const publicMenus = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
+      ];
+
+      const fullMenus = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
+        { label: "Registration", href: "register.html", icon: "user-plus", hover: "hover:text-sky-600" },
+        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", active: true },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
+        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
+      ];
+
+      const menus = currentUser ? fullMenus : publicMenus;
+
+      const buildLink = (m, isMobile = false) => {
+        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
+        if (m.active) {
+          return `
+            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+              <span>${m.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+            <span>${m.label}</span>
+          </a>
+        `;
+      };
+
+      document.getElementById("topNavMenu").innerHTML = menus.map(m => buildLink(m, false)).join("");
+      document.getElementById("mobileNavMenu").innerHTML = menus.map(m => buildLink(m, true)).join("");
+
       const authArea = document.getElementById("authArea");
       if (currentUser) {
         const roleLabel = currentUser.role.replace("_", " ").toUpperCase();
+        const isSuper = currentUser.role === "super_admin";
         authArea.innerHTML = `
-          <div class="flex items-center gap-2 bg-pink-50 px-3 py-1.5 rounded-xl border border-pink-200">
+          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-xs font-extrabold text-slate-800 leading-none">${currentUser.name}</p>
-              <p class="text-[10px] font-extrabold text-pink-600 uppercase mt-0.5">${roleLabel}</p>
+              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[100px]">${currentUser.name}</p>
+              <p class="text-[9px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <a href="index.html" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-50 text-purple-600 border border-pink-200 text-xs font-bold transition">Home</a>
+            <button onclick="handleSignOut()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition">Exit</button>
           </div>
         `;
       } else {
         authArea.innerHTML = `
-          <a href="index.html" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-extrabold shadow-sm">
-            Sign In on Dashboard
+          <a href="index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+            <span>Sign In</span>
           </a>
         `;
       }
+      if (window.lucide) lucide.createIcons();
     }
 
     window.renderSchedule = function() {
-      renderAuth();
+      renderStandardHeader();
 
       const sports = state.sports || [];
       const matches = state.matches || [];
@@ -550,7 +845,7 @@
             <h3 class="font-extrabold text-slate-800 text-base">No Sports Created Yet</h3>
             <p class="text-xs text-slate-500">Go to <b>Sport List</b> first to add sports (e.g., Football, Basketball), then return here to draw brackets.</p>
             <div class="pt-2">
-              <a href="sports.html" class="inline-block px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-extrabold shadow-sm">Go to Sport List →</a>
+              <a href="sports.html" class="inline-block px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 text-white text-xs font-extrabold shadow-sm">Go to Sport List →</a>
             </div>
           </div>
         `;
@@ -563,30 +858,36 @@
         const spMatches = matches.filter(m => m.sportId === sp.id);
         const divLabel = getSportDivisionLabel(sp);
         const formatLabel = sp.format || sp.tournamentFormat || "Knockout";
+        const bronzeRule = parseInt(sp.bronzeCount ?? 1, 10) === 2 ? "2 Bronze" : "1 Bronze (3rd Place Match)";
 
         const cardsHtml = spMatches.length === 0
-          ? `<div class="col-span-full py-8 text-center bg-pink-50/40 rounded-2xl border border-dashed border-pink-200 text-xs text-slate-500">
-               No matchups drawn yet. Click <b>🔀 Random Draw</b> on the top right to pair the 4 Houses automatically!
+          ? `<div class="col-span-full py-8 text-center bg-slate-50/60 rounded-2xl border border-dashed border-slate-200 text-xs text-slate-500">
+               No matchups drawn yet. Click <b>Random Draw</b> on the top right to pair participating houses and schedule all rounds!
              </div>`
           : spMatches.map(m => {
-              const h1 = getHouseObj(m.teamA || m.houseA);
-              const h2 = getHouseObj(m.teamB || m.houseB);
+              const h1 = getHouseObj(m.houseAId || m.teamA);
+              const h2 = getHouseObj(m.houseBId || m.teamB);
               const s1 = m.scoreA !== null && m.scoreA !== undefined ? m.scoreA : "-";
               const s2 = m.scoreB !== null && m.scoreB !== undefined ? m.scoreB : "-";
 
+              let roundBadgeColor = "text-purple-700";
+              if ((m.round || "").includes("Final") && !(m.round || "").includes("Semi")) roundBadgeColor = "text-amber-700";
+              if ((m.round || "").includes("3rd Place")) roundBadgeColor = "text-orange-700";
+
               let badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600">Scheduled</span>`;
               if (m.status === "In Progress") badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">● Live</span>`;
-              else if (m.status === "Confirmed") badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-100 text-teal-800">✓ Final</span>`;
+              else if (m.status === "Confirmed") badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">✓ Final</span>`;
+              else if (m.status === "Cancelled") badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">Cancelled</span>`;
 
               return `
-                <div class="rounded-2xl border border-pink-100 bg-white p-4 space-y-3 shadow-sm hover:border-purple-200 transition">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-purple-600">#${m.matchNo || ""} • ${m.round || "Match"}</span>
-                    <div class="flex items-center gap-1.5">
+                <div class="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3 shadow-sm hover:border-rose-200 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold ${roundBadgeColor}">#${m.matchNo || ""} • ${m.round || "Match"}</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
                       <span class="text-[11px] font-bold text-slate-400">${m.time || ""}</span>
                       ${badge}
                       ${canManageSchedule() ? `
-                        <button onclick="openEditModal('${m.id}')" class="p-1 rounded-lg hover:bg-pink-50 text-slate-400 hover:text-pink-600 transition" title="Edit Match">✏️</button>
+                        <button onclick="openEditModal('${m.id}')" class="p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition" title="Edit Match">✏️</button>
                       ` : ""}
                     </div>
                   </div>
@@ -609,8 +910,9 @@
                     </div>
                   </div>
 
-                  <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold pt-1">
-                    <span>${m.date || ""} • ${m.venue || sp.venue || "Main Field"}</span>
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold pt-1 border-t border-slate-100">
+                    <span>📅 ${m.date || "TBD"}</span>
+                    <span>📍 ${m.venue || sp.venue || "Main Field"}</span>
                   </div>
                 </div>
               `;
@@ -618,12 +920,13 @@
 
         return `
           <section class="soft-card p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-pink-100">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 class="font-extrabold text-slate-800 text-base">${sp.name}</h2>
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-700">${formatLabel}</span>
-                  ${divLabel ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pink-100 text-pink-700">${divLabel}</span>` : ""}
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">${bronzeRule}</span>
+                  ${divLabel ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-700">${divLabel}</span>` : ""}
                 </div>
                 <p class="text-xs text-slate-500 mt-1">Venue: <b>${sp.venue || "Main Field"}</b> • Date: <b>${sp.date || "TBD"}</b> ${sp.startTime ? `(${sp.startTime})` : ""}</p>
               </div>
@@ -635,14 +938,14 @@
                       🗑️ Clear
                     </button>
                   ` : ""}
-                  <button onclick="generateRandomDraw('${sp.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-95 text-white text-xs font-extrabold shadow-sm transition">
+                  <button onclick="generateRandomDraw('${sp.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition">
                     🔀 Random Draw (${formatLabel})
                   </button>
                 </div>
               ` : ""}
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               ${cardsHtml}
             </div>
           </section>
