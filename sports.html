@@ -35,12 +35,48 @@
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
       transform: scale(1.05);
     }
+
+    /* Print Styling for Official Sport List Table */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+      th, td {
+        border: 1px solid #cbd5e1;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background-color: #f1f5f9 !important;
+        font-weight: 800;
+        color: #1e293b;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Navigation Bar (Locked Width Left & Right so Center 9-Slot Menu NEVER shifts & matches index.html) -->
-  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+  <header class="no-print bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
     <div class="w-full px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-3">
 
@@ -82,8 +118,8 @@
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <!-- Main Screen Content (Hidden on Print) -->
+  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- Page Header & Filter Bar -->
     <div class="soft-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -95,7 +131,13 @@
         <p class="text-xs text-slate-500 mt-1">Configure Gender, Year / Key Stage, Sport Icons, Participating Houses, Quotas & Referees</p>
       </div>
 
-      <div class="flex items-center gap-2">
+      <!-- Action & Filter Controls (Print Button placed neatly next to Filter) -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <button type="button" onclick="printSportList()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Print Sport List</span>
+        </button>
+
         <select id="filterGender" onchange="renderSports()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
           <option value="ALL">All Genders</option>
           <option value="Male">Male</option>
@@ -117,8 +159,13 @@
 
   </main>
 
+  <!-- Official Printable Sport List Sheet (Shown ONLY when printing) -->
+  <section id="printSportSheet" class="hidden print-only p-2">
+    <!-- Populated dynamically by printSportList() -->
+  </section>
+
   <!-- Add / Edit Sport Event Modal -->
-  <div id="sportModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div id="sportModal" class="no-print fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
       <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-pink-50/80 via-purple-50/70 to-teal-50/60">
         <div>
@@ -289,7 +336,7 @@
   </div>
 
   <!-- Admin: Manage Houses Modal -->
-  <div id="housesModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div id="housesModal" class="no-print fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
       <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-amber-50 via-pink-50 to-purple-50">
         <div>
@@ -568,6 +615,96 @@
       if (n.includes("swim")) return "🏊";
       return "🏆";
     }
+
+    // Print Official Sport List Table
+    window.printSportList = function() {
+      const genderFilter = document.getElementById("filterGender").value;
+      const list = (state.sports || []).filter(sp => genderFilter === "ALL" || (sp.gender || sp.sex) === genderFilter);
+      const allHouses = getHouses();
+
+      if (list.length === 0) {
+        alert("No sport events available to print.");
+        return;
+      }
+
+      const rowsHtml = list.map((sp, idx) => {
+        const icon = getSportIcon(sp);
+        const gender = sp.gender || sp.sex || "Mixed";
+        const yearStage = sp.yearKeyStage || sp.yearGroup || "All Years";
+        const mainQ = sp.mainQuota ?? sp.playersPerTeam ?? 5;
+        const resQ = sp.reserveQuota ?? sp.reserves ?? 2;
+        const houseIds = Array.isArray(sp.participatingHouses) && sp.participatingHouses.length > 0
+          ? sp.participatingHouses
+          : allHouses.map(h => h.id);
+
+        const houseNames = houseIds.map(hid => {
+          const cleanHid = hid.toString().toUpperCase().replace(/^H-/, "");
+          const hObj = allHouses.find(x =>
+            x.id.toUpperCase().replace(/^H-/, "") === cleanHid ||
+            x.colorName.toUpperCase() === cleanHid
+          );
+          return hObj ? hObj.colorName : cleanHid;
+        }).join(", ");
+
+        return `
+          <tr>
+            <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+            <td><strong>${icon} ${sp.name}</strong>${sp.notes ? `<div style="font-size:10px; color:#475569; margin-top:2px;">Note: ${sp.notes}</div>` : ""}</td>
+            <td>${gender}</td>
+            <td>${yearStage}</td>
+            <td>${houseNames}</td>
+            <td>${mainQ} Main + ${resQ} Res<br><span style="font-size:10px; color:#64748b;">(${sp.includeReserves !== false && sp.includeReserveMedals !== false ? "Reserves get medals" : "Main only"})</span></td>
+            <td>${sp.format || "Round Robin"}</td>
+            <td>${sp.date || "TBD"}<br>${sp.startTime || ""} - ${sp.endTime || ""}</td>
+            <td>${sp.venue || "Main Field"}</td>
+            <td>${sp.referee || "TBD"}</td>
+            <td>${sp.status || "Open"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const filterSubtitle = genderFilter === "ALL" ? "All Genders" : `Gender Filter: ${genderFilter}`;
+      const printedDate = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
+      document.getElementById("printSportSheet").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #1e293b; padding-bottom:10px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png" onerror="this.style.display='none'" style="width:46px; height:46px; object-fit:contain;" />
+            <div>
+              <h1 style="font-size:18px; font-weight:800; margin:0; color:#0f172a;">IPS Sport Day Krungthonburi — Official Sport List & Referees</h1>
+              <p style="font-size:12px; color:#475569; margin:2px 0 0 0;">${filterSubtitle} • Total Events: ${list.length}</p>
+            </div>
+          </div>
+          <div style="text-align:right; font-size:11px; color:#475569;">
+            <div><strong>Printed:</strong> ${printedDate}</div>
+            <div><strong>Active Houses:</strong> ${allHouses.map(h => h.colorName).join(" / ")}</div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32px; text-align:center;">#</th>
+              <th>Sport Event</th>
+              <th>Gender</th>
+              <th>Year / KS</th>
+              <th>Participating Houses</th>
+              <th>Quota / House</th>
+              <th>Format</th>
+              <th>Date & Time</th>
+              <th>Venue</th>
+              <th>Whistle / Referee</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+
+      window.print();
+    };
 
     function renderIconPresetGrid(activeEmoji = "⚽") {
       const grid = document.getElementById("iconPresetGrid");
