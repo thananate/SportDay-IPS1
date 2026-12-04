@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPS Sport Day Krungthonburi — Menu 5: Match Results & Score Recording</title>
+  <title>IPS Sport Day Krungthonburi — Match Results & Score Recording</title>
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +20,9 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    html {
+      overflow-y: scroll;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: linear-gradient(135deg, #fff5f7 0%, #f5f3ff 50%, #f0fdf9 100%);
@@ -32,43 +35,69 @@
       border: 1px solid rgba(251, 207, 232, 0.65);
       box-shadow: 0 8px 24px -4px rgba(244, 114, 182, 0.08), 0 4px 12px -2px rgba(167, 139, 250, 0.06);
     }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .glass-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        page-break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-rose-100 selection:text-rose-700">
 
-  <!-- Top Navigation Bar (Standard 8-Menu Layout matching medals.html) -->
-  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-2">
-        <!-- Brand Logo -->
-        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
-          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-               onerror="this.onerror=null; this.src='IPS logo.png';"
-               alt="IPS Logo"
-               class="w-10 h-10 rounded-2xl object-contain bg-white p-0.5 shadow-sm border border-slate-200/80">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-sm tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent whitespace-nowrap">IPS Sport Day Krungthonburi</span>
-              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 5</span>
-            </div>
-            <p class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate max-w-[200px]">Official Match Results & Live Score Recording</p>
-          </div>
-        </a>
+  <!-- Top Navigation Bar (Locked Width Left & Right so Center 9-Slot Menu NEVER shifts & matches index.html) -->
+  <header class="no-print bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
 
-        <!-- Multi-Page Navigation (8 Menus in Exact Order) -->
-        <nav id="topNavMenu" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
-          <!-- Populated dynamically by role -->
+        <!-- Left: Fixed-Width Brand Logo & Title -->
+        <div class="flex items-center xl:w-[340px] shrink-0">
+          <a href="index.html" class="flex items-center gap-3">
+            <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+                 onerror="this.onerror=null; this.src='IPS logo.png';"
+                 alt="IPS Logo"
+                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-contain border border-slate-200/80 bg-white p-1 shadow-sm shrink-0">
+            <div class="min-w-0">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent block whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="text-xs text-slate-500 font-semibold hidden sm:block leading-tight whitespace-nowrap">Official House Standings & Live Portal</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Center: Fixed-Position 9-Slot Navigation Grid -->
+        <nav id="topNavMenu" class="hidden xl:grid grid-cols-9 gap-1 w-[920px] shrink-0 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
+          <!-- Populated in fixed slots -->
         </nav>
 
-        <!-- Auth Control -->
-        <div id="auth-area" class="flex items-center gap-1.5 shrink-0">
+        <!-- Far Right: Fixed-Width Auth Area -->
+        <div id="auth-area" class="flex items-center justify-end gap-2 xl:w-[340px] shrink-0 ml-auto xl:ml-0">
           <!-- Populated dynamically -->
         </div>
+
       </div>
 
-      <!-- Mobile Menu Strip -->
-      <nav id="mobileNavMenu" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
-        <!-- Populated dynamically by role -->
+      <!-- Tablet & Mobile Menu Strip -->
+      <nav id="mobileNavMenu" class="xl:hidden flex items-center gap-1.5 overflow-x-auto py-2.5 border-t border-slate-200/70 text-xs">
+        <!-- Populated dynamically -->
       </nav>
     </div>
   </header>
@@ -76,8 +105,25 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
+    <!-- Official Print Header (Shown ONLY when printing) -->
+    <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png" onerror="this.style.display='none'" class="w-12 h-12 object-contain" />
+          <div>
+            <h1 class="text-lg font-extrabold text-slate-900">IPS Sport Day Krungthonburi — Official Match Results Report</h1>
+            <p class="text-xs text-slate-500" id="printFilterSummary">Official Match Scores, Winners & Status</p>
+          </div>
+        </div>
+        <div class="text-right text-xs text-slate-600">
+          <p class="font-bold">Official Score Sheet</p>
+          <p id="printTimestamp"></p>
+        </div>
+      </div>
+    </div>
+
     <!-- Header Banner -->
-    <div class="glass-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="no-print glass-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2">
           <i data-lucide="check-circle-2" class="w-6 h-6 text-rose-600"></i>
@@ -96,8 +142,8 @@
       </div>
     </div>
 
-    <!-- Filter Bar -->
-    <section class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- Filter & Print Bar -->
+    <section class="no-print glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2.5">
         <select id="filter-result-sport" onchange="window.renderResultsBoard()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold bg-white">
           <option value="all">All Sport Events</option>
@@ -112,8 +158,14 @@
         </select>
       </div>
 
-      <div id="result-stats-pill" class="text-xs font-bold text-slate-600">
-        <!-- Populated by JS -->
+      <div class="flex items-center gap-3">
+        <div id="result-stats-pill" class="text-xs font-bold text-slate-600">
+          <!-- Populated by JS -->
+        </div>
+        <button type="button" onclick="window.printResultsReport()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Print Results</span>
+        </button>
       </div>
     </section>
 
@@ -646,72 +698,104 @@
       window.renderResultsBoard();
     };
 
-    // Standard 8-Menu Navigation (Unified Rose-to-Amber Theme matching medals.html)
+    // Fixed-Slot 9-Menu Navigation (Exact match with all other pages)
     function renderStandardHeader() {
       const user = appState.currentUser;
-      const publicMenus = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
-        { label: "Results", href: "results.html", icon: "check-circle-2", active: true },
-        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
-        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
+      const ALL_SLOTS = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", public: true },
+        { label: "Sport List", href: "sports.html", icon: "trophy", public: false },
+        { label: "Registration", href: "register.html", icon: "user-plus", public: false },
+        { label: "Schedule", href: "schedule.html", icon: "git-fork", public: true },
+        { label: "Results", href: "results.html", icon: "check-circle-2", public: true, active: true },
+        { label: "Medals", href: "medals.html", icon: "medal", public: true },
+        { label: "Activities", href: "activities.html", icon: "sparkles", public: false },
+        { label: "MVP", href: "mvp.html", icon: "crown", public: true },
+        { label: "Ceremony", href: "awards.html", icon: "award", public: false }
       ];
 
-      const fullMenus = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
-        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
-        { label: "Registration", href: "register.html", icon: "user-plus", hover: "hover:text-sky-600" },
-        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", hover: "hover:text-purple-600" },
-        { label: "Results", href: "results.html", icon: "check-circle-2", active: true },
-        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
-        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
-        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
-      ];
-
-      const menus = user ? fullMenus : publicMenus;
-
-      const buildLink = (m, isMobile = false) => {
-        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
-        if (m.active) {
+      document.getElementById("topNavMenu").innerHTML = ALL_SLOTS.map(slot => {
+        const allowed = Boolean(user) || slot.public;
+        if (!allowed) {
           return `
-            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
-              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
-              <span>${m.label}</span>
+            <span title="Sign in with @ips.ac.th to access ${slot.label}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-medium text-slate-300 select-none cursor-not-allowed truncate">
+              <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">${slot.label}</span>
+            </span>
+          `;
+        }
+        if (slot.active) {
+          return `
+            <a href="${slot.href}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm truncate">
+              <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">${slot.label}</span>
             </a>
           `;
         }
         return `
-          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
-            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
-            <span>${m.label}</span>
+          <a href="${slot.href}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-white/80 transition truncate">
+            <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">${slot.label}</span>
           </a>
         `;
-      };
+      }).join("");
 
-      document.getElementById("topNavMenu").innerHTML = menus.map(m => buildLink(m, false)).join("");
-      document.getElementById("mobileNavMenu").innerHTML = menus.map(m => buildLink(m, true)).join("");
+      const mobileVisible = ALL_SLOTS.filter(s => Boolean(user) || s.public);
+      document.getElementById("mobileNavMenu").innerHTML = mobileVisible.map(slot => {
+        if (slot.active) {
+          return `
+            <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
+              <span>${slot.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
+            <span>${slot.label}</span>
+          </a>
+        `;
+      }).join("");
 
       const authArea = document.getElementById("auth-area");
       if (!user) {
         authArea.innerHTML = `
-          <button onclick="window.triggerSignIn()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
-            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-            <span>Sign In</span>
+          <button onclick="window.triggerSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition whitespace-nowrap">
+            <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[11px]">G</span>
+            <span>Sign In (@ips.ac.th)</span>
           </button>
         `;
       } else {
         const roleLabel = normalizeRole(user.email, user.role).replace("_", " ").toUpperCase();
         const isSuper = roleLabel === "SUPER ADMIN";
         authArea.innerHTML = `
-          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[100px]">${user.name}</p>
-              <p class="text-[9px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
+              <p class="text-xs font-extrabold text-slate-800 leading-none truncate max-w-[110px]">${user.name}</p>
+              <p class="text-[10px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <button onclick="window.logoutUser()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition" title="Sign Out">Exit</button>
+            <button onclick="window.logoutUser()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-extrabold transition" title="Sign Out">Exit</button>
           </div>
         `;
       }
     }
+
+    window.printResultsReport = function() {
+      const spSel = document.getElementById("filter-result-sport");
+      const stSel = document.getElementById("filter-result-status");
+      const sportText = spSel ? spSel.options[spSel.selectedIndex].text : "All Sport Events";
+      const statusText = stSel ? stSel.options[stSel.selectedIndex].text : "All Statuses";
+
+      const summaryEl = document.getElementById("printFilterSummary");
+      if (summaryEl) {
+        summaryEl.textContent = `${sportText} • ${statusText}`;
+      }
+      const tsEl = document.getElementById("printTimestamp");
+      if (tsEl) {
+        tsEl.textContent = "Printed: " + new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+      }
+      window.print();
+    };
 
     function populateSportDropdown() {
       const select = document.getElementById("filter-result-sport");
@@ -803,7 +887,7 @@
             </div>
 
             <!-- 4 Referee Action Buttons: Save / Confirm / Edit / Cancel -->
-            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+            <div class="no-print mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
               ${(m.status !== "Confirmed" && m.status !== "Cancelled") ? `
                 <button onclick="window.saveLiveMatchScore('${m.id}')" ${!teamsReady ? "disabled" : ""} class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white disabled:opacity-40 font-bold text-xs transition flex items-center gap-1">
                   <i data-lucide="save" class="w-3.5 h-3.5"></i>
