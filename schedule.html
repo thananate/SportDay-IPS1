@@ -9,6 +9,9 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    html {
+      overflow-y: scroll;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: linear-gradient(135deg, #fff5f7 0%, #f5f3ff 50%, #f0fdf9 100%);
@@ -21,41 +24,67 @@
       box-shadow: 0 8px 24px -4px rgba(244, 114, 182, 0.08), 0 4px 12px -2px rgba(167, 139, 250, 0.06);
       border: 1px solid rgba(251, 207, 232, 0.65);
     }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .soft-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        page-break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar (Standard 8-Menu Layout matching medals.html) -->
-  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-2">
-        <!-- Brand Logo -->
-        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
-          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-               onerror="this.onerror=null; this.src='IPS logo.png';"
-               alt="IPS Logo"
-               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm" />
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-sm tracking-tight whitespace-nowrap">IPS Sport Day Krungthonburi</span>
-              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 4</span>
-            </div>
-            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate max-w-[200px]">Match Schedule, Random Draw & Tournament Brackets</span>
-          </div>
-        </a>
+  <!-- Top Navigation Bar (Locked Width Left & Right so Center 9-Slot Menu NEVER shifts & matches index.html) -->
+  <header class="no-print bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
 
-        <!-- Multi-Page Navigation (8 Menus in Exact Order) -->
-        <nav id="topNavMenu" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
-          <!-- Populated dynamically by role -->
+        <!-- Left: Fixed-Width Brand Logo & Title -->
+        <div class="flex items-center xl:w-[340px] shrink-0">
+          <a href="index.html" class="flex items-center gap-3">
+            <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+                 onerror="this.onerror=null; this.src='IPS logo.png';"
+                 alt="IPS Logo"
+                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-contain border border-slate-200/80 bg-white p-1 shadow-sm shrink-0" />
+            <div class="min-w-0">
+              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-base sm:text-lg tracking-tight block whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="text-xs text-slate-500 font-semibold hidden sm:block leading-tight whitespace-nowrap">Official House Standings & Live Portal</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Center: Fixed-Position 9-Slot Navigation Grid -->
+        <nav id="topNavMenu" class="hidden xl:grid grid-cols-9 gap-1 w-[920px] shrink-0 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
+          <!-- Populated in fixed slots -->
         </nav>
 
-        <!-- Auth Area -->
-        <div id="authArea" class="flex items-center gap-1.5 shrink-0"></div>
+        <!-- Far Right: Fixed-Width Auth Area -->
+        <div id="authArea" class="flex items-center justify-end gap-2 xl:w-[340px] shrink-0 ml-auto xl:ml-0"></div>
+
       </div>
 
-      <!-- Mobile Menu Strip -->
-      <nav id="mobileNavMenu" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
-        <!-- Populated dynamically by role -->
+      <!-- Tablet & Mobile Menu Strip -->
+      <nav id="mobileNavMenu" class="xl:hidden flex items-center gap-1.5 overflow-x-auto py-2.5 border-t border-slate-200/70 text-xs">
+        <!-- Populated dynamically -->
       </nav>
     </div>
   </header>
@@ -63,8 +92,25 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
+    <!-- Official Print Header (Shown ONLY when printing) -->
+    <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png" onerror="this.style.display='none'" class="w-12 h-12 object-contain" />
+          <div>
+            <h1 class="text-lg font-extrabold text-slate-900">IPS Sport Day Krungthonburi — Official Match Schedule & Brackets</h1>
+            <p class="text-xs text-slate-500" id="printFilterSummary">Tournament Matchups, Dates, Times & Venues</p>
+          </div>
+        </div>
+        <div class="text-right text-xs text-slate-600">
+          <p class="font-bold">Official Schedule</p>
+          <p id="printTimestamp"></p>
+        </div>
+      </div>
+    </div>
+
     <!-- Page Header & Quick Filter -->
-    <div class="soft-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="no-print soft-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[11px] font-extrabold">Module 3 & 4</span>
@@ -75,6 +121,10 @@
         </p>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="window.printSchedule()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Print Schedule</span>
+        </button>
         <select id="filterSportSelect" onchange="renderSchedule()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
           <option value="ALL">All Sport Divisions</option>
         </select>
@@ -92,7 +142,7 @@
   </main>
 
   <!-- Edit Match Modal -->
-  <div id="editMatchModal" class="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div id="editMatchModal" class="no-print fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-rose-50 to-amber-50">
         <div>
@@ -371,7 +421,6 @@
 
       const existingMatches = (state.matches || []).filter(m => m.sportId === sportId);
 
-      // Build clear preview of what matches will be generated based on Sport rules
       let structureDesc = "";
       if (formatLower.includes("round")) {
         structureDesc = `Round Robin (${participating.length} Houses) — generates all head-to-head group matches.`;
@@ -492,7 +541,6 @@
       let newFixtures = [];
 
       if (formatLower.includes("round")) {
-        // Round Robin: All participating houses play every other house once
         const pairings = [];
         for (let i = 0; i < drawnHouses.length; i++) {
           for (let j = i + 1; j < drawnHouses.length; j++) {
@@ -518,7 +566,6 @@
           status: "Scheduled"
         }));
       } else if (drawnHouses.length === 2) {
-        // Direct 2-House Final
         const [h1, h2] = drawnHouses;
         newFixtures = [{
           id: `m_${sportId}_${stamp}_1`,
@@ -538,7 +585,6 @@
           status: "Scheduled"
         }];
       } else {
-        // 4-House Knockout Bracket (with 1 Bronze vs 2 Bronze rule)
         const [h1, h2, h3, h4] = drawnHouses;
         const sf1Id = `m_${sportId}_${stamp}_1`;
         const sf2Id = `m_${sportId}_${stamp}_2`;
@@ -592,7 +638,6 @@
         newFixtures.push(sf1, sf2);
 
         if (bronzeCount === 1) {
-          // Match #3: 3rd Place Playoff (Loser SF1 vs Loser SF2)
           newFixtures.push({
             id: thirdId,
             sportId: sport.id,
@@ -611,7 +656,6 @@
             status: "Scheduled"
           });
 
-          // Match #4: Gold Medal Final (Winner SF1 vs Winner SF2)
           newFixtures.push({
             id: finalId,
             sportId: sport.id,
@@ -630,7 +674,6 @@
             status: "Scheduled"
           });
         } else {
-          // 2 Bronze Rule: Match #3 is Gold Medal Final directly
           newFixtures.push({
             id: finalId,
             sportId: sport.id,
@@ -756,71 +799,101 @@
       renderSchedule();
     };
 
-    // Standard 8-Menu Navigation (Unified Rose-to-Amber Theme matching medals.html)
+    // Fixed-Slot 9-Menu Navigation (Exact match with index.html, sports.html, register.html, medals.html, activities.html, mvp.html & awards.html)
     function renderStandardHeader() {
-      const publicMenus = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
-        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
-        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
-        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
+      const ALL_SLOTS = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", public: true },
+        { label: "Sport List", href: "sports.html", icon: "trophy", public: false },
+        { label: "Registration", href: "register.html", icon: "user-plus", public: false },
+        { label: "Schedule", href: "schedule.html", icon: "git-fork", public: true, active: true },
+        { label: "Results", href: "results.html", icon: "check-circle-2", public: true },
+        { label: "Medals", href: "medals.html", icon: "medal", public: true },
+        { label: "Activities", href: "activities.html", icon: "sparkles", public: false },
+        { label: "MVP", href: "mvp.html", icon: "crown", public: true },
+        { label: "Ceremony", href: "awards.html", icon: "award", public: false }
       ];
 
-      const fullMenus = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
-        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
-        { label: "Registration", href: "register.html", icon: "user-plus", hover: "hover:text-sky-600" },
-        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", active: true },
-        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
-        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
-        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
-        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
-      ];
-
-      const menus = currentUser ? fullMenus : publicMenus;
-
-      const buildLink = (m, isMobile = false) => {
-        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
-        if (m.active) {
+      document.getElementById("topNavMenu").innerHTML = ALL_SLOTS.map(slot => {
+        const allowed = Boolean(currentUser) || slot.public;
+        if (!allowed) {
           return `
-            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
-              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
-              <span>${m.label}</span>
+            <span title="Sign in with @ips.ac.th to access ${slot.label}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-medium text-slate-300 select-none cursor-not-allowed truncate">
+              <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">${slot.label}</span>
+            </span>
+          `;
+        }
+        if (slot.active) {
+          return `
+            <a href="${slot.href}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm truncate">
+              <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">${slot.label}</span>
             </a>
           `;
         }
         return `
-          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
-            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
-            <span>${m.label}</span>
+          <a href="${slot.href}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-white/80 transition truncate">
+            <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">${slot.label}</span>
           </a>
         `;
-      };
+      }).join("");
 
-      document.getElementById("topNavMenu").innerHTML = menus.map(m => buildLink(m, false)).join("");
-      document.getElementById("mobileNavMenu").innerHTML = menus.map(m => buildLink(m, true)).join("");
+      const mobileVisible = ALL_SLOTS.filter(s => Boolean(currentUser) || s.public);
+      document.getElementById("mobileNavMenu").innerHTML = mobileVisible.map(slot => {
+        if (slot.active) {
+          return `
+            <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
+              <span>${slot.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
+            <span>${slot.label}</span>
+          </a>
+        `;
+      }).join("");
 
       const authArea = document.getElementById("authArea");
       if (currentUser) {
         const roleLabel = currentUser.role.replace("_", " ").toUpperCase();
         const isSuper = currentUser.role === "super_admin";
         authArea.innerHTML = `
-          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[100px]">${currentUser.name}</p>
-              <p class="text-[9px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
+              <p class="text-xs font-extrabold text-slate-800 leading-none truncate max-w-[110px]">${currentUser.name}</p>
+              <p class="text-[10px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <button onclick="handleSignOut()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition">Exit</button>
+            <button onclick="handleSignOut()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-extrabold transition">Exit</button>
           </div>
         `;
       } else {
         authArea.innerHTML = `
-          <a href="index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
-            <span>Sign In</span>
+          <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition whitespace-nowrap">
+            <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[11px]">G</span>
+            <span>Sign In (@ips.ac.th)</span>
           </a>
         `;
       }
       if (window.lucide) lucide.createIcons();
     }
+
+    window.printSchedule = function() {
+      const sel = document.getElementById("filterSportSelect");
+      const filterText = sel ? sel.options[sel.selectedIndex].text : "All Sport Divisions";
+      const summaryEl = document.getElementById("printFilterSummary");
+      if (summaryEl) {
+        summaryEl.textContent = `Filter: ${filterText} • Tournament Matchups, Dates, Times & Venues`;
+      }
+      const tsEl = document.getElementById("printTimestamp");
+      if (tsEl) {
+        tsEl.textContent = "Printed: " + new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+      }
+      window.print();
+    };
 
     window.renderSchedule = function() {
       renderStandardHeader();
@@ -887,7 +960,7 @@
                       <span class="text-[11px] font-bold text-slate-400">${m.time || ""}</span>
                       ${badge}
                       ${canManageSchedule() ? `
-                        <button onclick="openEditModal('${m.id}')" class="p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition" title="Edit Match">✏️</button>
+                        <button onclick="openEditModal('${m.id}')" class="no-print p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition" title="Edit Match">✏️</button>
                       ` : ""}
                     </div>
                   </div>
@@ -932,7 +1005,7 @@
               </div>
 
               ${canManageSchedule() ? `
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="no-print flex items-center gap-2 shrink-0">
                   ${spMatches.length > 0 ? `
                     <button onclick="clearSportMatches('${sp.id}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition">
                       🗑️ Clear
