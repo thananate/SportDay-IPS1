@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPS Sport Day Krungthonburi — Official Portal</title>
+  <title>Activities & Judging — IPS Sport Day Krungthonburi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -21,403 +21,154 @@
       box-shadow: 0 8px 24px -4px rgba(244, 114, 182, 0.08), 0 4px 12px -2px rgba(167, 139, 250, 0.06);
       border: 1px solid rgba(251, 207, 232, 0.65);
     }
-    .marquee-wrap {
-      overflow-x: hidden;
-      overflow-y: visible;
-      white-space: nowrap;
-      position: relative;
-      padding: 0.45rem 0;
-    }
-    .marquee-text {
-      display: inline-block;
-      padding-left: 100%;
-      line-height: 1.4;
-      padding-bottom: 0.15em;
-      animation: marqueeAnim 24s linear infinite;
-    }
-    .marquee-wrap:hover .marquee-text { animation-play-state: paused; }
-    @keyframes marqueeAnim { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar (Fixed-Slot 9-Menu Layout — No Shifting) -->
+  <!-- Top Navigation Bar (Left: Large Brand | Center: Fixed 9-Slot Menu | Far Right: Auth) -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
-      <div class="flex items-center justify-between h-16 gap-2">
-        <!-- Brand (Clean without Menu badge) -->
-        <a href="index.html" class="flex items-center gap-2.5 shrink-0 w-[210px] xl:w-[235px]">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Left: Larger Brand Logo & Title -->
+        <a href="index.html" class="flex items-center gap-3 shrink-0">
           <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
                onerror="this.onerror=null; this.src='IPS logo.png';"
                alt="IPS Logo"
-               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm shrink-0" />
+               class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-contain border border-slate-200/80 bg-white p-1 shadow-sm shrink-0" />
           <div class="min-w-0">
-            <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-xs sm:text-sm tracking-tight block truncate">IPS Sport Day Krungthonburi</span>
-            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate">Official House Standings & Live Portal</span>
+            <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-base sm:text-lg tracking-tight block whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+            <span class="text-xs text-slate-500 font-semibold hidden sm:block leading-tight whitespace-nowrap">Parade, Cheering, Drum Major & Spirit Judging</span>
           </div>
         </a>
 
-        <!-- Fixed-Position 9-Slot Navigation Grid -->
-        <nav id="topNavLinks" class="hidden lg:grid grid-cols-9 gap-1 flex-1 max-w-[920px] bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+        <!-- Center: Fixed-Position 9-Slot Navigation Grid (Never shifts) -->
+        <nav id="topNavLinks" class="hidden xl:grid grid-cols-9 gap-1 flex-1 max-w-[940px] mx-auto bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
           <!-- Populated in fixed slots -->
         </nav>
 
-        <!-- Right Controls -->
-        <div class="flex items-center justify-end gap-1.5 shrink-0 min-w-[165px] xl:min-w-[210px]">
-          <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1 px-2 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-bold transition whitespace-nowrap" title="Staff Directory & Duty Sheet">
-            <i data-lucide="users" class="w-3.5 h-3.5"></i>
-            <span class="hidden 2xl:inline">Staff</span>
-          </button>
+        <!-- Far Right: Auth Control -->
+        <div id="authArea" class="flex items-center justify-end gap-2 shrink-0 ml-auto xl:ml-0"></div>
 
-          <button id="btnDocsGuidelines" onclick="openDocsModal()" class="hidden items-center gap-1 px-2 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-[11px] font-bold transition whitespace-nowrap" title="Documents & Duties Guidelines">
-            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-            <span class="hidden 2xl:inline">Docs</span>
-          </button>
-
-          <div id="authArea">
-            <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
-              <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
-              <span>Sign In (@ips.ac.th)</span>
-            </button>
-          </div>
-        </div>
       </div>
 
-      <!-- Mobile Menu Strip -->
-      <nav id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
+      <!-- Tablet & Mobile Menu Strip -->
+      <nav id="mobileNavLinks" class="xl:hidden flex items-center gap-1.5 overflow-x-auto py-2.5 border-t border-slate-200/70 text-xs">
         <!-- Populated dynamically -->
       </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- Live Notice Marquee Banner -->
-    <div id="liveNoticeBar" class="bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-purple-200/60 flex items-center gap-4 transition-all">
-      <span id="liveNoticeBadge" class="px-3.5 py-2 rounded-xl bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-yellow-200 animate-ping"></span>
-        Live Notice
-      </span>
-      <div id="liveNoticeWrap" class="marquee-wrap flex-1 text-2xl sm:text-4xl font-black tracking-tight leading-relaxed py-2">
-        <div id="liveNoticeText" class="marquee-text">
-          Welcome to IPS Sport Day Krungthonburi! Follow live house standings, tournament results, and MVP rankings.
-        </div>
+  <!-- Restricted Lock Screen (When not signed in) -->
+  <div id="lockScreen" class="hidden max-w-lg mx-auto my-16 px-4">
+    <div class="soft-card p-8 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
+        <i data-lucide="lock" class="w-7 h-7"></i>
       </div>
-      <button id="btnEditNotice" onclick="editLiveNotice()" class="hidden shrink-0 px-3.5 py-2 rounded-xl bg-white/25 hover:bg-white/35 text-xs font-extrabold transition">
-        Edit Notice
-      </button>
-    </div>
-
-    <!-- Access Mode & Login Portal Banner -->
-    <div class="soft-card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div id="modeIconWrap" class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="font-extrabold text-slate-800 text-sm sm:text-base">Portal Access & Login</h2>
-            <span id="modeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">Parent / Public Live Mode</span>
-          </div>
-          <p id="modeDesc" class="text-xs text-slate-500 mt-0.5">Public visitors can view match schedules, brackets, live results, house standings, and MVP rankings. Teachers, judges & students sign in with @ips.ac.th.</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
-        <a href="schedule.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-purple-100 hover:bg-purple-200/80 text-purple-700 border border-purple-200 text-xs font-extrabold transition">
-          Schedule & Brackets
-        </a>
-        <a href="results.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200/80 text-sky-700 border border-sky-200 text-xs font-extrabold transition">
-          Live Results
-        </a>
-        <a href="medals.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
-          Medal Summary
-        </a>
-        <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition">
-          <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
-          <span>Staff / Judge / Student Sign In</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Staff / Judge / Student Quick Module Launcher -->
-    <section id="staffModulesSection" class="hidden space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Internal Tournament Modules (@ips.ac.th Authorized)</h3>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button onclick="openDocsModal()" class="px-3 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[11px] font-extrabold transition">
-            📄 Documents & Duties Guidelines (<span id="docBadgeCount">0</span>)
-          </button>
-
-          <!-- Super Admin Data Controls -->
-          <button id="btnSuperBackup" onclick="handleSuperBackupData()" class="hidden px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-200 text-[11px] font-extrabold transition">
-            💾 Backup Data
-          </button>
-          <button id="btnSuperRestore" onclick="triggerRestoreFile()" class="hidden px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold transition">
-            ♻️ Restore Backup
-          </button>
-          <input type="file" id="restoreFileInput" accept=".json" class="hidden" onchange="handleSuperRestoreData(event)" />
-          <button id="btnAdminResetAll" onclick="handleAdminResetAll()" class="hidden px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-200 text-[11px] font-extrabold transition">
-            ⚠️ Reset All Data
-          </button>
-
-          <span id="staffRoleTag" class="text-xs font-bold text-rose-600"></span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
-        <a href="sports.html" class="soft-card p-4 hover:border-purple-300 transition group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xs">1</span>
-            <span class="text-[11px] font-bold text-purple-500 group-hover:translate-x-0.5 transition">Open →</span>
-          </div>
-          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Sport List</h4>
-          <p class="text-[11px] text-slate-500 mt-1">Configure sports, rules & referees.</p>
-        </a>
-
-        <a href="register.html" class="soft-card p-4 hover:border-teal-300 transition group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center font-bold text-xs">2</span>
-            <span class="text-[11px] font-bold text-teal-600 group-hover:translate-x-0.5 transition">Open →</span>
-          </div>
-          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Registration</h4>
-          <p class="text-[11px] text-slate-500 mt-1">Register @ips.ac.th student squads.</p>
-        </a>
-
-        <a href="schedule.html" class="soft-card p-4 hover:border-amber-300 transition group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xs">3</span>
-            <span class="text-[11px] font-bold text-amber-600 group-hover:translate-x-0.5 transition">Open →</span>
-          </div>
-          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Schedule & Bracket</h4>
-          <p class="text-[11px] text-slate-500 mt-1">Draw matchups & court timetables.</p>
-        </a>
-
-        <a href="activities.html" class="soft-card p-4 hover:border-indigo-300 transition group border-indigo-200 bg-indigo-50/30">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">🎭</span>
-            <span class="text-[11px] font-bold text-indigo-600 group-hover:translate-x-0.5 transition">Open →</span>
-          </div>
-          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Activities & Judging</h4>
-          <p class="text-[11px] text-slate-500 mt-1">Parade, Cheering, Drum Major & Sport Boy/Girl.</p>
-        </a>
-
-        <a href="awards.html" class="soft-card p-4 hover:border-pink-300 transition group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-xs">🏅</span>
-            <span class="text-[11px] font-bold text-pink-600 group-hover:translate-x-0.5 transition">Open →</span>
-          </div>
-          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">Medal Ceremony</h4>
-          <p class="text-[11px] text-slate-500 mt-1">Roll call & individual medal pickup.</p>
-        </a>
-
-        <a href="mvp.html" class="soft-card p-4 hover:border-rose-300 transition group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xs">👑</span>
-            <span class="text-[11px] font-bold text-rose-600 group-hover:translate-x-0.5 transition">Open →</span>
-          </div>
-          <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm">MVP Leaderboard</h4>
-          <p class="text-[11px] text-slate-500 mt-1">Overall, Year Group & House MVPs.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- Special Activity & Spirit Trophies Summary (Shown when Activity Scores exist) -->
-    <section id="activitySummarySection" class="hidden soft-card p-5 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-2">
-            <span>🎭 Parade, Cheering & Spirit Awards</span>
-            <span id="activityPointModeBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-700">Standalone Trophies</span>
-          </h3>
-          <p class="text-xs text-slate-500">Official judging results for Parade, Cheering, Drum Major & Sport Boy/Girl</p>
-        </div>
-        <a href="activities.html" class="text-xs font-extrabold text-indigo-600 hover:underline">View Judging Sheet →</a>
-      </div>
-      <div id="activityTrophiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-    </section>
-
-    <!-- Today's Competition & Live Match Schedule -->
-    <section class="soft-card p-5 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
-            <h3 class="font-extrabold text-slate-800 text-base">Today's Matches & Live Schedule</h3>
-            <span id="todayDateBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold"></span>
-          </div>
-          <p class="text-xs text-slate-500 mt-0.5">Live fixture list, venues, and real-time match scores</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-bold border border-slate-200">
-            <button id="btnFilterToday" onclick="setMatchFilter('today')" class="px-3 py-1.5 rounded-lg bg-white text-rose-600 shadow-sm transition">Today</button>
-            <button id="btnFilterAll" onclick="setMatchFilter('all')" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 transition">All Fixtures</button>
-          </div>
-          <a href="schedule.html" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-extrabold transition">
-            Full Brackets →
-          </a>
-        </div>
-      </div>
-
-      <div id="todayMatchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- Dynamic IPS House Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="houseCardsGrid"></section>
-
-    <!-- KPI Summary Row -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="soft-card p-5 flex items-center justify-between">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-purple-400">Total Sport Events</p>
-          <p id="kpiTotalSports" class="text-2xl font-extrabold text-slate-800 mt-1">0</p>
-          <p class="text-xs text-slate-500 mt-0.5">Official tournament divisions</p>
-        </div>
-        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center font-extrabold text-lg">🏆</div>
-      </div>
-
-      <div class="soft-card p-5 flex items-center justify-between">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-500">Current House Leader</p>
-          <p id="kpiLeaderName" class="text-lg font-extrabold text-slate-800 mt-1">TBD</p>
-          <p id="kpiLeaderPts" class="text-xs text-rose-600 font-bold mt-0.5">0 Total Points</p>
-        </div>
-        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-extrabold text-lg">👑</div>
-      </div>
-
-      <div class="soft-card p-5 flex items-center justify-between">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-teal-500">Matches Completed</p>
-          <p id="kpiMatchesDone" class="text-2xl font-extrabold text-slate-800 mt-1">0 / 0</p>
-          <a href="results.html" class="text-xs text-teal-600 font-bold hover:underline mt-0.5 inline-block">View Match Results →</a>
-        </div>
-        <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center font-extrabold text-lg">📊</div>
-      </div>
-    </section>
-
-    <!-- Charts Section -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div class="soft-card p-5 lg:col-span-2">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="font-extrabold text-slate-800 text-base">House Standings & Event Medals</h3>
-            <p id="pointsFormulaSubtitle" class="text-xs text-slate-500">Counted per Sport Event (Gold = 3 pts • Silver = 2 pts • Bronze = 1 pt)</p>
-          </div>
-          <a href="medals.html" class="text-xs font-bold text-rose-600 hover:underline">Full Medal Breakdown →</a>
-        </div>
-        <div class="h-72">
-          <canvas id="houseBarChart"></canvas>
-        </div>
-      </div>
-
-      <div class="soft-card p-5 flex flex-col">
-        <h3 class="font-extrabold text-slate-800 text-base">Official House Leaderboard</h3>
-        <p class="text-xs text-slate-500 mb-4">Ranked by total points & event gold medals</p>
-        <div id="leaderboardList" class="space-y-3 flex-1"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Staff Directory Modal -->
-  <div id="staffModal" class="fixed inset-0 bg-purple-950/30 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
-      <div class="p-5 border-b border-pink-100 flex items-center justify-between bg-pink-50/50">
-        <div>
-          <h3 class="font-extrabold text-slate-800 text-base">IPS Staff Directory & Duty Assignments</h3>
-          <p class="text-xs text-slate-500">Synced directly from Google Sheet (Column D: Role • Column F: Duty)</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="syncGoogleSheetStaff(true)" class="px-3 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold transition">
-            Sync Sheet Now
-          </button>
-          <button onclick="closeStaffModal()" class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 flex items-center justify-center text-pink-700 font-bold">✕</button>
-        </div>
-      </div>
-      <div class="p-5 overflow-y-auto flex-1">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="border-b border-pink-100 text-slate-400 uppercase">
-              <th class="py-2.5 px-3">Full Name</th>
-              <th class="py-2.5 px-3">Email (@ips.ac.th)</th>
-              <th class="py-2.5 px-3">System Role</th>
-              <th class="py-2.5 px-3">Duty Assign (Col F)</th>
-            </tr>
-          </thead>
-          <tbody id="staffTableBody" class="divide-y divide-pink-50"></tbody>
-        </table>
+      <h2 class="text-xl font-black text-slate-900">Judging Committee & Staff Area</h2>
+      <p class="text-xs sm:text-sm text-slate-500">Please sign in with your <b>@ips.ac.th</b> account to enter Parade, Cheering, Drum Major, and Sport Boy & Girl scores.</p>
+      <div class="pt-2 flex items-center justify-center gap-3">
+        <a href="index.html" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Back to Dashboard</a>
+        <button onclick="handleSignIn()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 text-white text-xs font-extrabold shadow-md">Sign In (@ips.ac.th)</button>
       </div>
     </div>
   </div>
 
-  <!-- Documents & Duties Guidelines Modal -->
-  <div id="docsModal" class="fixed inset-0 bg-purple-950/35 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
-      <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-purple-50 via-pink-50 to-teal-50">
-        <div>
-          <h3 class="font-extrabold text-slate-800 text-base sm:text-lg">📄 Documents & Duties Guidelines</h3>
-          <p class="text-xs text-slate-500">Upload, read, or download staff duties manuals, sport rules, and venue guidelines</p>
-        </div>
-        <button onclick="closeDocsModal()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 border border-pink-100 flex items-center justify-center text-slate-500 hover:text-pink-600 font-bold transition">✕</button>
+  <!-- Main Content -->
+  <main id="mainContent" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Header & Admin Settings Bar -->
+    <div class="soft-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-6 h-6 text-indigo-600"></i>
+          <span>Parade, Cheering & Spirit Judging</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Committee Judges enter scores within their assigned quota per category. Admins can customize categories, sub-criteria, judge score limits & Grand Champion integration.
+        </p>
       </div>
 
-      <div class="p-6 overflow-y-auto space-y-5 text-xs flex-1">
-        <form onsubmit="handleUploadDocument(event)" class="p-4 rounded-2xl bg-pink-50/50 border border-pink-100 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="font-extrabold text-slate-800">+ Upload New Document or Duties Guideline</h4>
-            <span class="text-[11px] font-semibold text-slate-400">Direct File (≤ 700 KB) or External Drive Link</span>
-          </div>
+      <div id="adminControlsBar" class="hidden flex-wrap items-center gap-2">
+        <label class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900 cursor-pointer">
+          <input type="checkbox" id="chkIncludeGrandTotal" onchange="toggleIncludeGrandTotal()" class="accent-indigo-600 rounded">
+          <span>Add Rank Points to Grand Champion (+10/7/5/3)</span>
+        </label>
+        <button onclick="openAddCategoryModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition">
+          + Add Main Category
+        </button>
+      </div>
+    </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block font-bold text-slate-600 mb-1">Document Title *</label>
-              <input type="text" id="docTitleInput" required placeholder="e.g., Referee & Track Duties Manual" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-semibold text-slate-800" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-600 mb-1">Category *</label>
-              <select id="docCategoryInput" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white font-bold text--slate-700">
-                <option value="Duties Guideline">Duties Guideline</option>
-                <option value="Sport Rules">Sport Rules</option>
-                <option value="Schedule & Map">Schedule & Map</option>
-                <option value="General Document">General Document</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-bold text-slate-600 mb-1">Choose File (PDF / Doc / Image)</label>
-              <input type="file" id="docFileInput" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-extrabold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200 cursor-pointer bg-white rounded-xl border border-pink-200 p-1" />
-            </div>
-          </div>
+    <!-- Categories & Judging Cards Container -->
+    <div id="categoriesContainer" class="space-y-6"></div>
 
-          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-            <div class="flex-1">
-              <input type="url" id="docUrlInput" placeholder="Or paste Google Drive / OneDrive share link (optional if file selected)" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-slate-700" />
-            </div>
-            <button type="submit" id="btnSubmitDoc" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-extrabold shadow-sm transition shrink-0">
-              ⬆ Upload Document
-            </button>
-          </div>
-        </form>
+  </main>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2 flex-1">
-            <input type="text" id="docSearchInput" oninput="renderDocsList()" placeholder="🔍 Search title, category, or uploader..." class="w-full sm:max-w-xs px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300" />
-            <span id="docTotalLabel" class="text-[11px] font-bold text-slate-400 shrink-0">0 files</span>
-          </div>
+  <!-- Modal: Add / Edit Main Category & Sub-Criteria -->
+  <div id="categoryModal" class="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50">
+        <div>
+          <h3 id="catModalTitle" class="font-extrabold text-slate-800 text-base">Configure Judging Category</h3>
+          <p class="text-xs text-slate-500">Define main title, sub-criteria, scoring method & judge score quotas</p>
+        </div>
+        <button onclick="closeCategoryModal()" class="w-8 h-8 rounded-full bg-white hover:bg-rose-50 border border-slate-200 flex items-center justify-center text-slate-500 font-bold">✕</button>
+      </div>
 
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold text-slate-500">Sort by:</span>
-            <select id="docSortSelect" onchange="renderDocsList()" class="px-3 py-2 rounded-xl border border-purple-200 bg-purple-50/60 text-purple-800 text-xs font-extrabold focus:outline-none">
-              <option value="newest">🕒 Latest First (Newest Top)</option>
-              <option value="oldest">📅 Oldest First</option>
-              <option value="name">🔤 Name (A → Z)</option>
+      <form onsubmit="saveCategoryConfig(event)" class="p-6 overflow-y-auto space-y-4 text-xs flex-1">
+        <input type="hidden" id="editCatId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">Main Category Title *</label>
+            <input type="text" id="catTitleInput" required placeholder="e.g., คะแนนเชียร์ (Cheering)" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-slate-800" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Score Aggregation *</label>
+            <select id="catScoringMode" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-slate-800 bg-white">
+              <option value="sum">Sum by Judge Quota (รวมคะแนนตามโควตา)</option>
+              <option value="average">Average Across Judges (เฉลี่ยเท่ากัน)</option>
             </select>
           </div>
         </div>
 
-        <div id="docsFileList" class="space-y-2.5"></div>
-      </div>
+        <div class="flex items-center gap-4">
+          <label class="inline-flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="catHasNominees" class="accent-rose-600 rounded">
+            <span>Include Student Representative Name Field (e.g., Sport Boy & Girl)</span>
+          </label>
+        </div>
+
+        <!-- Sub-criteria Builder -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-800">Sub-Criteria & Weight Ratio (หัวข้อย่อย)</span>
+            <button type="button" onclick="addSubCriterionRow()" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-extrabold text-[11px]">
+              + Add Sub-Criterion
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">Example: A. คะแนนกองเชียร์ (50%) + B. คะแนนทีมโชว์ (50%). Each judge's quota will split proportionally across sub-criteria.</p>
+          <div id="subCriteriaRows" class="space-y-2"></div>
+        </div>
+
+        <!-- Assigned Judges & Individual Quota Builder -->
+        <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-amber-900">Assigned Judges & Max Points per Judge (โควตาคะแนนกรรมการ)</span>
+            <button type="button" onclick="addJudgeRow()" class="px-3 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 font-extrabold text-[11px]">
+              + Assign Judge
+            </button>
+          </div>
+          <p class="text-[11px] text-amber-800">Set the exact maximum points each judge can award in this category (e.g., Judge 1 = 40 pts, Judge 2 = 30 pts, Judge 3 = 30 pts).</p>
+          <div id="judgeRows" class="space-y-2"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCategoryModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 text-white font-extrabold shadow-sm">Save Category</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -436,11 +187,9 @@
       appId: "1:846806009232:web:54c269b1609e231bb19f15"
     };
 
-    const SHEET_ID = "1jCi_4xsaysWc_v7aVP2CDCNtVYiRNyk8r8WBAWyQsKY";
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
     const SUPER_ADMIN_EMAILS = ["thepsintopskul.thananate@ips.ac.th"];
-    const DEFAULT_NOTICE = "Welcome to IPS Sport Day Krungthonburi! Follow live house standings, tournament results, and MVP rankings.";
 
     const DEFAULT_HOUSES = [
       { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185" },
@@ -449,12 +198,68 @@
       { id: "YELLOW", name: "AMERIGO VESPUCCI", colorName: "YELLOW", hex: "#fbbf24" }
     ];
 
+    const DEFAULT_ACTIVITIES_DATA = {
+      includeInGrandTotal: false,
+      categories: [
+        {
+          id: "cat_parade",
+          title: "คะแนนพาเหรด (Parade)",
+          scoringMode: "sum",
+          hasNominees: false,
+          confirmed: false,
+          subCriteria: [
+            { id: "sub_parade_1", label: "คะแนนรวมขบวนพาเหรด (Parade Overall)", weight: 100 }
+          ],
+          judges: [],
+          nominees: { RED: "", BLUE: "", GREEN: "", YELLOW: "" }
+        },
+        {
+          id: "cat_cheering",
+          title: "คะแนนเชียร์ (Cheering)",
+          scoringMode: "sum",
+          hasNominees: false,
+          confirmed: false,
+          subCriteria: [
+            { id: "sub_cheer_a", label: "A. คะแนนกองเชียร์ (Stand Cheering)", weight: 50 },
+            { id: "sub_cheer_b", label: "B. คะแนนทีมโชว์ (Show Team)", weight: 50 }
+          ],
+          judges: [],
+          nominees: { RED: "", BLUE: "", GREEN: "", YELLOW: "" }
+        },
+        {
+          id: "cat_drummajor",
+          title: "คะแนนดรัมเมเยอร์ (Drum Major)",
+          scoringMode: "sum",
+          hasNominees: true,
+          confirmed: false,
+          subCriteria: [
+            { id: "sub_drum_1", label: "คะแนนดรัมเมเยอร์ (Drum Major Performance)", weight: 100 }
+          ],
+          judges: [],
+          nominees: { RED: "", BLUE: "", GREEN: "", YELLOW: "" }
+        },
+        {
+          id: "cat_sportboygirl",
+          title: "คะแนน Sport Boy & Sport Girl",
+          scoringMode: "sum",
+          hasNominees: true,
+          confirmed: false,
+          subCriteria: [
+            { id: "sub_sbg_a", label: "a. Attitude (บุคลิกภาพและการตอบคำถาม)", weight: 50 },
+            { id: "sub_sbg_b", label: "b. Dress (การแต่งกาย)", weight: 50 }
+          ],
+          judges: [],
+          nominees: { RED: "", BLUE: "", GREEN: "", YELLOW: "" }
+        }
+      ]
+    };
+
     let app, auth, db;
     try {
       app = initializeApp(firebaseConfig);
       auth = getAuth(app);
       db = getFirestore(app);
-    } catch (e) { console.warn("Firebase init warning:", e); }
+    } catch (e) {}
 
     function normalizeRole(email, rawRole) {
       const cleanEmail = (email || "").toLowerCase().trim();
@@ -465,85 +270,32 @@
       return r;
     }
 
-    function normalizeHouse(h, idx = 0) {
-      if (!h) return null;
-      const rawId = (h.id || "").toString().toUpperCase();
-      const rawName = (h.name || h.explorer || "").toString().toUpperCase();
-      let colorName = (h.colorName || h.code || "").toString().toUpperCase().trim();
-      let hex = h.hex || h.color || "";
-
-      if (!colorName || colorName === "UNDEFINED") {
-        if (rawId.includes("RED") || rawName.includes("VASCO")) { colorName = "RED"; hex = hex || "#fb7185"; }
-        else if (rawId.includes("BLUE") || rawName.includes("MARCO")) { colorName = "BLUE"; hex = hex || "#60a5fa"; }
-        else if (rawId.includes("GREEN") || rawName.includes("COLUMBUS")) { colorName = "GREEN"; hex = hex || "#34d399"; }
-        else if (rawId.includes("YELLOW") || rawName.includes("VESPUCCI")) { colorName = "YELLOW"; hex = hex || "#fbbf24"; }
-        else { colorName = `TEAM ${idx + 1}`; }
-      }
-      if (!hex) hex = "#c084fc";
-      const name = rawName && rawName !== "UNDEFINED" ? rawName : colorName;
-      const id = h.id && h.id !== "undefined" ? h.id : colorName;
-      return { id, colorName, name, hex };
-    }
-
-    function normalizeHouseList(list) {
-      if (!Array.isArray(list) || list.length === 0) return [...DEFAULT_HOUSES];
-      return list.map((h, i) => normalizeHouse(h, i)).filter(Boolean);
-    }
-
     let state = loadState();
     let currentUser = null;
     try {
       currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null") || state.currentUser || null;
       if (currentUser && currentUser.email) {
         currentUser.role = normalizeRole(currentUser.email, currentUser.role);
-        localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
       }
     } catch (e) { currentUser = null; }
-
-    let chartInstance = null;
-    let matchFilterMode = "today";
-    let ignoreSnapshotUntil = 0;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (!parsed.notice || typeof parsed.notice !== "string") parsed.notice = DEFAULT_NOTICE;
-          parsed.houses = normalizeHouseList(parsed.houses);
-          if (!Array.isArray(parsed.sports)) parsed.sports = [];
-          if (!Array.isArray(parsed.matches)) parsed.matches = [];
-          if (!Array.isArray(parsed.staff)) parsed.staff = [];
-          if (!Array.isArray(parsed.registrations)) parsed.registrations = [];
-          if (!Array.isArray(parsed.documents)) parsed.documents = [];
-          if (!parsed.activitiesData) parsed.activitiesData = null;
+          if (!parsed.activitiesData || !Array.isArray(parsed.activitiesData.categories)) {
+            parsed.activitiesData = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES_DATA));
+          }
+          if (!Array.isArray(parsed.staff)) parsed.staff = parsed.staffDirectory || [];
           return parsed;
         }
       } catch (e) {}
       return {
-        notice: DEFAULT_NOTICE,
         houses: [...DEFAULT_HOUSES],
         staff: [],
-        sports: [],
-        registrations: [],
-        matches: [],
-        documents: [],
-        activitiesData: null,
-        awards: {}
+        activitiesData: JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES_DATA))
       };
-    }
-
-    function getHouses() {
-      state.houses = normalizeHouseList(state.houses);
-      return state.houses;
-    }
-
-    function isSameHouse(idA, houseObj) {
-      if (!idA || !houseObj) return false;
-      const a = idA.toString().toUpperCase().replace(/^H-/, "");
-      const bId = houseObj.id.toString().toUpperCase().replace(/^H-/, "");
-      const bCol = houseObj.colorName.toString().toUpperCase();
-      return a === bId || a === bCol;
     }
 
     function sanitizeForFirestore(val) {
@@ -551,303 +303,44 @@
       if (Array.isArray(val)) return val.map(sanitizeForFirestore);
       if (val && typeof val === "object") {
         const out = {};
-        Object.keys(val).forEach(k => {
-          out[k] = sanitizeForFirestore(val[k]);
-        });
+        Object.keys(val).forEach(k => { out[k] = sanitizeForFirestore(val[k]); });
         return out;
       }
       return val;
     }
 
-    async function saveState(forceOverwrite = false) {
-      if (!state.notice) state.notice = DEFAULT_NOTICE;
-      state.houses = getHouses();
-      if (!Array.isArray(state.documents)) state.documents = [];
-      state.currentUser = currentUser;
+    async function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-
       if (db && currentUser) {
-        ignoreSnapshotUntil = Date.now() + 3000;
         const payload = sanitizeForFirestore({
-          notice: state.notice || DEFAULT_NOTICE,
-          houses: state.houses,
-          sports: state.sports || [],
-          matches: state.matches || [],
-          registrations: state.registrations || [],
-          staffDirectory: state.staff || [],
-          documents: state.documents || [],
-          activitiesData: state.activitiesData || null,
-          awards: state.awards || {}
+          activitiesData: state.activitiesData
         });
         try {
-          await setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, forceOverwrite ? {} : { merge: true });
-        } catch (err) {
-          console.error("Firestore sync error:", err);
-        }
+          await setDoc(doc(db, "sportday_public", "ips_krungthonburi_state"), payload, { merge: true });
+        } catch (e) {}
       }
     }
 
-    function isSuperAdmin() {
-      return currentUser && normalizeRole(currentUser.email, currentUser.role) === "super_admin";
+    function isAdminUser() {
+      return currentUser && ["super_admin", "admin"].includes(currentUser.role);
     }
 
-    window.handleSuperBackupData = function() {
-      if (!isSuperAdmin()) {
-        alert("Access Denied: Only Super Admin can backup tournament data.");
-        return;
-      }
-
-      const now = new Date();
-      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}_${String(now.getHours()).padStart(2, "0")}-${String(now.getMinutes()).padStart(2, "0")}`;
-
-      const backupPayload = {
-        exportedAt: now.toISOString(),
-        exportedBy: currentUser.email,
-        portal: "IPS Sport Day Krungthonburi",
-        data: {
-          notice: state.notice || DEFAULT_NOTICE,
-          houses: getHouses(),
-          sports: state.sports || [],
-          matches: state.matches || [],
-          registrations: state.registrations || [],
-          activitiesData: state.activitiesData || null,
-          awards: state.awards || {},
-          documents: state.documents || [],
-          staff: state.staff || []
-        }
-      };
-
-      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `IPS_SportDay_Backup_${stamp}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    };
-
-    window.triggerRestoreFile = function() {
-      if (!isSuperAdmin()) {
-        alert("Access Denied: Only Super Admin can restore backup data.");
-        return;
-      }
-      document.getElementById("restoreFileInput").click();
-    };
-
-    window.handleSuperRestoreData = function(e) {
-      const file = e.target.files && e.target.files[0];
-      e.target.value = "";
-      if (!file || !isSuperAdmin()) return;
-
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const restored = parsed.data || parsed;
-
-          if (!restored || typeof restored !== "object" || !Array.isArray(restored.sports) || !Array.isArray(restored.matches)) {
-            alert("Invalid backup file format. Please select a valid IPS_SportDay_Backup JSON file.");
-            return;
-          }
-
-          const ok = confirm(
-            `♻️ Restore Backup File?\n\n` +
-            `File: ${file.name}\n` +
-            `• Sports: ${restored.sports.length} events\n` +
-            `• Matches: ${restored.matches.length} fixtures\n` +
-            `• Registrations: ${(restored.registrations || []).length} athletes\n\n` +
-            `This will overwrite current live data. Continue?`
-          );
-          if (!ok) return;
-
-          state.notice = restored.notice || state.notice || DEFAULT_NOTICE;
-          state.houses = normalizeHouseList(restored.houses || state.houses);
-          state.sports = restored.sports || [];
-          state.matches = restored.matches || [];
-          state.registrations = restored.registrations || [];
-          state.activitiesData = restored.activitiesData || null;
-          state.awards = restored.awards || {};
-          if (Array.isArray(restored.documents)) state.documents = restored.documents;
-
-          await saveState(true);
-          renderAll();
-          alert("✅ Backup data restored successfully!");
-        } catch (err) {
-          alert("Failed to read backup file: " + err.message);
-        }
-      };
-      reader.readAsText(file);
-    };
-
-    window.handleAdminResetAll = async function() {
-      if (!isSuperAdmin()) {
-        alert("Access Denied: Only Super Admin accounts can reset all tournament data.");
-        return;
-      }
-
-      const firstConfirm = confirm(
-        "⚠️ SUPER ADMIN WARNING: Reset All Tournament Data?\n\n" +
-        "This will permanently clear all sports, matches, registrations, activity judging scores, and medal pickup records.\n\n" +
-        "Click OK to continue."
-      );
-      if (!firstConfirm) return;
-
-      const typed = prompt('Type "RESET" in all caps to confirm clearing all tournament data:');
-      if (typed !== "RESET") {
-        alert("Reset cancelled.");
-        return;
-      }
-
-      state.sports = [];
-      state.matches = [];
-      state.registrations = [];
-      state.activitiesData = null;
-      state.awards = {};
-
-      await saveState(true);
-      renderAll();
-      alert("✅ All tournament data has been cleared!");
-    };
-
-    function getHouseObj(houseId) {
-      if (!houseId || houseId === "TBD" || houseId === "undefined") {
-        return { id: "TBD", name: "To Be Determined", colorName: "TBD", hex: "#cbd5e1" };
-      }
-      const houses = getHouses();
-      const key = houseId.toString().toUpperCase().trim();
-      return houses.find(h => isSameHouse(key, h) || h.name.toUpperCase() === key) || { id: key, name: key, colorName: key, hex: "#c084fc" };
+    function getSubMaxForJudge(cat, judge, sub) {
+      const totalWeight = (cat.subCriteria || []).reduce((acc, s) => acc + (Number(s.weight) || 0), 0) || 100;
+      const jMax = Number(judge.maxQuota) || 100;
+      return Number(((jMax * (Number(sub.weight) || 0)) / totalWeight).toFixed(2));
     }
 
-    function getTodayISO() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    window.setMatchFilter = function(mode) {
-      matchFilterMode = mode;
-      renderTodayMatches();
-    };
-
-    window.syncGoogleSheetStaff = async function(notify = false) {
-      try {
-        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
-        const res = await fetch(url);
-        const text = await res.text();
-        const json = JSON.parse(text.substring(47).slice(0, -2));
-        const rows = json.table.rows || [];
-        const staffList = [];
-
-        rows.forEach((r, idx) => {
-          const c = r.c || [];
-          const email = (c[0]?.v || "").toString().trim().toLowerCase();
-          const fullName = (c[1]?.v || "").toString().trim();
-          const department = (c[2]?.v || "").toString().trim();
-          const rawRole = (c[3]?.v || "teacher").toString().trim().toLowerCase();
-          const duty = (c[5]?.v || "").toString().trim();
-          const role = normalizeRole(email, rawRole || (duty.toLowerCase().includes("judge") ? "judge" : "teacher"));
-          const activeRaw = (c[4]?.v ?? true).toString().trim().toUpperCase();
-
-          if (idx === 0 && email === "email") return;
-          if (!email || !email.includes("@")) return;
-          if (activeRaw === "FALSE") return;
-
-          staffList.push({ email, fullName, name: fullName, department, role, systemRole: role, duty });
-        });
-
-        if (staffList.length > 0) {
-          state.staff = staffList;
-          state.staffDirectory = staffList;
-          await saveState(false);
-          renderStaffTable();
-          if (notify) alert(`Synced ${staffList.length} active staff & judges from Google Sheet.`);
-        }
-      } catch (err) {
-        console.warn("Google Sheet sync error:", err);
-      }
-    };
-
-    window.handleSignIn = async function() {
-      await syncGoogleSheetStaff(false);
-      if (!auth) {
-        alert("Authentication service is initializing. Please refresh and try again.");
-        return;
-      }
-      try {
-        const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({ hd: "ips.ac.th", prompt: "select_account" });
-        const result = await signInWithPopup(auth, provider);
-        const email = (result.user.email || "").toLowerCase().trim();
-        verifyAndSetUser(email, result.user.displayName || email.split("@")[0]);
-      } catch (err) {
-        alert("Google Sign-In failed: " + (err.message || err.code));
-      }
-    };
-
-    function verifyAndSetUser(email, displayName) {
-      const list = state.staff || state.staffDirectory || [];
-      const matchedStaff = list.find(s => (s.email || "").toLowerCase() === email);
-      const isStudentFormat = /^[a-z0-9._-]+\.[a-z]{3}@ips\.ac\.th$/i.test(email);
-
-      if (matchedStaff) {
-        currentUser = {
-          email,
-          name: matchedStaff.fullName || matchedStaff.name || displayName,
-          department: matchedStaff.department || "",
-          role: normalizeRole(email, matchedStaff.role || matchedStaff.systemRole),
-          duty: matchedStaff.duty || ""
-        };
-      } else if (SUPER_ADMIN_EMAILS.includes(email)) {
-        currentUser = {
-          email,
-          name: displayName,
-          department: "Administration",
-          role: "super_admin",
-          duty: "System Super Admin"
-        };
-      } else if (isStudentFormat) {
-        currentUser = {
-          email,
-          name: displayName,
-          department: "Student",
-          role: "student",
-          duty: "Athlete"
-        };
-      } else {
-        if (auth) signOut(auth).catch(() => {});
-        currentUser = null;
-        localStorage.removeItem(USER_KEY);
-        renderAll();
-        alert(`Access Denied: "${email}" was not found in the IPS Staff Directory Google Sheet.`);
-        return;
-      }
-
-      localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
-      saveState(false);
-      renderAll();
-    }
-
-    window.handleSignOut = async function() {
-      if (auth) await signOut(auth).catch(() => {});
-      currentUser = null;
-      localStorage.removeItem(USER_KEY);
-      renderAll();
-    };
-
-    // Fixed-Slot 9-Menu Navigation (Never shifts position whether logged in or out!)
+    // Fixed-Slot 9-Menu Navigation (Larger font + fixed position)
     function renderNavigation() {
       const ALL_SLOTS = [
-        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", public: true, active: true },
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", public: true },
         { label: "Sport List", href: "sports.html", icon: "trophy", public: false },
         { label: "Registration", href: "register.html", icon: "user-plus", public: false },
         { label: "Schedule", href: "schedule.html", icon: "git-fork", public: true },
         { label: "Results", href: "results.html", icon: "check-circle-2", public: true },
         { label: "Medals", href: "medals.html", icon: "medal", public: true },
-        { label: "Activities", href: "activities.html", icon: "sparkles", public: false },
+        { label: "Activities", href: "activities.html", icon: "sparkles", public: false, active: true },
         { label: "MVP", href: "mvp.html", icon: "crown", public: true },
         { label: "Ceremony", href: "awards.html", icon: "award", public: false }
       ];
@@ -856,22 +349,22 @@
         const allowed = Boolean(currentUser) || slot.public;
         if (!allowed) {
           return `
-            <span title="Sign in with @ips.ac.th to access ${slot.label}" class="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-300 select-none cursor-not-allowed truncate">
-              <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
+            <span title="Sign in with @ips.ac.th to access ${slot.label}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-medium text-slate-300 select-none cursor-not-allowed truncate">
+              <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
               <span class="truncate">${slot.label}</span>
             </span>
           `;
         }
         if (slot.active) {
           return `
-            <a href="${slot.href}" class="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm truncate">
+            <a href="${slot.href}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm truncate">
               <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
               <span class="truncate">${slot.label}</span>
             </a>
           `;
         }
         return `
-          <a href="${slot.href}" class="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-600 hover:text-rose-600 hover:bg-white/80 transition truncate">
+          <a href="${slot.href}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-white/80 transition truncate">
             <i data-lucide="${slot.icon}" class="w-3.5 h-3.5 shrink-0"></i>
             <span class="truncate">${slot.label}</span>
           </a>
@@ -882,662 +375,572 @@
       document.getElementById("mobileNavLinks").innerHTML = mobileVisible.map(slot => {
         if (slot.active) {
           return `
-            <a href="${slot.href}" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+            <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
               <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
               <span>${slot.label}</span>
             </a>
           `;
         }
         return `
-          <a href="${slot.href}" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white/80 transition whitespace-nowrap shrink-0">
+          <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white/80 transition whitespace-nowrap shrink-0">
             <i data-lucide="${slot.icon}" class="w-3.5 h-3.5"></i>
             <span>${slot.label}</span>
           </a>
         `;
       }).join("");
-    }
 
-    function renderTodayMatches() {
-      const todayISO = getTodayISO();
-      const dateBadge = document.getElementById("todayDateBadge");
-      if (dateBadge) dateBadge.textContent = todayISO;
-
-      const btnToday = document.getElementById("btnFilterToday");
-      const btnAll = document.getElementById("btnFilterAll");
-      if (matchFilterMode === "today") {
-        btnToday.className = "px-3 py-1.5 rounded-lg bg-white text-rose-600 shadow-sm transition";
-        btnAll.className = "px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 transition";
-      } else {
-        btnAll.className = "px-3 py-1.5 rounded-lg bg-white text-rose-600 shadow-sm transition";
-        btnToday.className = "px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 transition";
-      }
-
-      const allMatches = state.matches || [];
-      const todayMatches = allMatches.filter(m => (m.date || "").trim() === todayISO);
-
-      let displayList = matchFilterMode === "today" ? todayMatches : allMatches;
-      let fallbackNotice = "";
-
-      if (matchFilterMode === "today" && todayMatches.length === 0 && allMatches.length > 0) {
-        displayList = allMatches.slice(0, 6);
-        fallbackNotice = `<div class="col-span-full px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">No matches dated exactly <b>${todayISO}</b>. Showing scheduled tournament fixtures:</div>`;
-      }
-
-      const grid = document.getElementById("todayMatchesGrid");
-      if (!displayList || displayList.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full py-8 text-center bg-slate-50/60 rounded-2xl border border-dashed border-slate-200">
-            <p class="text-sm font-bold text-slate-600">No matches scheduled yet</p>
-            <p class="text-xs text-slate-400 mt-1">Once PE teachers generate brackets in Schedule & Bracket, today's games will appear here automatically.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = fallbackNotice + displayList.map(m => {
-        const sport = (state.sports || []).find(s => s.id === m.sportId) || {};
-        const sportTitle = m.sportName || sport.name || "Sport Match";
-        const division = sport.yearKeyStage || sport.yearGroup || sport.division || "";
-        const h1 = getHouseObj(m.teamA || m.houseA);
-        const h2 = getHouseObj(m.teamB || m.houseB);
-        const s1 = m.scoreA ?? "-";
-        const s2 = m.scoreB ?? "-";
-
-        let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-700">Scheduled</span>`;
-        let cardBorder = "border-pink-100";
-        if (m.status === "In Progress") {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 animate-pulse">● Live Now</span>`;
-          cardBorder = "border-amber-300";
-        } else if (m.status === "Confirmed") {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-100 text-teal-800">✓ Final</span>`;
-          cardBorder = "border-teal-200";
-        }
-
-        return `
-          <div class="rounded-2xl border ${cardBorder} bg-pink-50/30 p-4 flex flex-col justify-between gap-3 hover:bg-white transition">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-[11px] font-extrabold uppercase tracking-wide text-purple-600">${sportTitle} ${division ? "• " + division : ""}</span>
-                <p class="text-xs font-bold text-slate-800 mt-0.5">${m.round || "Match"} ${m.matchNo ? "#" + m.matchNo : ""}</p>
-              </div>
-              ${statusBadge}
-            </div>
-
-            <div class="bg-white rounded-xl p-3 border border-pink-100/80 space-y-2">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full shrink-0 border border-slate-200" style="background-color: ${h1.hex}"></span>
-                  <span class="text-xs font-extrabold text-slate-800">${h1.colorName} <span class="font-semibold text-slate-400">(${h1.name})</span></span>
-                </div>
-                <span class="text-sm font-extrabold text-slate-800">${s1}</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full shrink-0 border border-slate-200" style="background-color: ${h2.hex}"></span>
-                  <span class="text-xs font-extrabold text-slate-800">${h2.colorName} <span class="font-semibold text-slate-400">(${h2.name})</span></span>
-                </div>
-                <span class="text-sm font-extrabold text-slate-800">${s2}</span>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold">
-              <span>🕒 ${m.date || "Today"} ${m.time ? "• " + m.time : ""}</span>
-              <span>📍 ${m.venue || sport.venue || "Main Field"}</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // Calculate Activity / Spirit Awards Points & Trophies
-    function computeActivityStandings() {
-      const act = state.activitiesData;
-      const bonusMap = { RED: 0, BLUE: 0, GREEN: 0, YELLOW: 0 };
-      const trophyCards = [];
-      const includeInGrandTotal = Boolean(act && act.includeInGrandTotal);
-
-      if (!act || !Array.isArray(act.categories)) {
-        return { bonusMap, trophyCards, includeInGrandTotal };
-      }
-
-      const rankPts = [10, 7, 5, 3];
-
-      act.categories.forEach(cat => {
-        if (!cat.confirmed) return;
-        const houseTotals = { RED: 0, BLUE: 0, GREEN: 0, YELLOW: 0 };
-        const judges = Array.isArray(cat.judges) ? cat.judges : [];
-        const activeJudges = judges.filter(j => j.submitted);
-
-        ["RED", "BLUE", "GREEN", "YELLOW"].forEach(hId => {
-          let sum = 0;
-          activeJudges.forEach(j => {
-            const jScores = j.scores && j.scores[hId] ? j.scores[hId] : {};
-            Object.values(jScores).forEach(val => { sum += Number(val || 0); });
-          });
-          houseTotals[hId] = cat.scoringMode === "average" && activeJudges.length > 0
-            ? Number((sum / activeJudges.length).toFixed(2))
-            : Number(sum.toFixed(2));
-        });
-
-        const sorted = Object.entries(houseTotals).sort((a, b) => b[1] - a[1]);
-        if (sorted[0] && sorted[0][1] > 0) {
-          const winnerObj = getHouseObj(sorted[0][0]);
-          const nomineeInfo = cat.nominees && cat.nominees[sorted[0][0]] ? cat.nominees[sorted[0][0]] : "";
-          trophyCards.push({
-            title: cat.title,
-            winnerColor: winnerObj.colorName,
-            winnerName: winnerObj.name,
-            hex: winnerObj.hex,
-            score: sorted[0][1],
-            nomineeInfo
-          });
-
-          if (includeInGrandTotal) {
-            sorted.forEach(([hId, sc], idx) => {
-              if (sc > 0 && bonusMap[hId] !== undefined) {
-                bonusMap[hId] += rankPts[idx] || 0;
-              }
-            });
-          }
-        }
-      });
-
-      return { bonusMap, trophyCards, includeInGrandTotal };
-    }
-
-    function computeHouseStats() {
-      const houses = getHouses();
-      const { bonusMap, trophyCards, includeInGrandTotal } = computeActivityStandings();
-      const stats = houses.map(h => ({
-        ...h,
-        gold: 0,
-        silver: 0,
-        bronze: 0,
-        sportPoints: 0,
-        activityPoints: bonusMap[h.colorName] || 0,
-        points: bonusMap[h.colorName] || 0
-      }));
-
-      (state.sports || []).forEach(sp => {
-        if (sp.standings) {
-          const gObj = stats.find(h => isSameHouse(sp.standings.gold, h));
-          const sObj = stats.find(h => isSameHouse(sp.standings.silver, h));
-          const bObj = stats.find(h => isSameHouse(sp.standings.bronze, h));
-          const b2Obj = sp.standings.bronze2 ? stats.find(h => isSameHouse(sp.standings.bronze2, h)) : null;
-          if (gObj) { gObj.gold += 1; gObj.sportPoints += 3; gObj.points += 3; }
-          if (sObj) { sObj.silver += 1; sObj.sportPoints += 2; sObj.points += 2; }
-          if (bObj) { bObj.bronze += 1; bObj.sportPoints += 1; bObj.points += 1; }
-          if (b2Obj) { b2Obj.bronze += 1; b2Obj.sportPoints += 1; b2Obj.points += 1; }
-        }
-      });
-
-      // Render Activity Trophies Section if any confirmed
-      const actSec = document.getElementById("activitySummarySection");
-      const actGrid = document.getElementById("activityTrophiesGrid");
-      const actBadge = document.getElementById("activityPointModeBadge");
-      const formulaSub = document.getElementById("pointsFormulaSubtitle");
-
-      if (trophyCards.length > 0) {
-        actSec.classList.remove("hidden");
-        actBadge.textContent = includeInGrandTotal ? "Included in Grand Champion (+10/7/5/3 pts)" : "Standalone Special Trophies";
-        actGrid.innerHTML = trophyCards.map(tc => `
-          <div class="rounded-2xl p-3.5 bg-white border border-indigo-100 shadow-sm flex items-start gap-3">
-            <span class="w-4 h-4 rounded-full mt-1 shrink-0 border border-slate-200" style="background-color: ${tc.hex}"></span>
-            <div class="min-w-0">
-              <p class="text-[11px] font-extrabold uppercase text-indigo-600 truncate">${tc.title}</p>
-              <p class="text-sm font-black text-slate-800 mt-0.5">${tc.winnerColor} HOUSE</p>
-              ${tc.nomineeInfo ? `<p class="text-[11px] font-bold text-rose-600 truncate">${tc.nomineeInfo}</p>` : ""}
-              <p class="text-[11px] text-slate-400 font-semibold mt-0.5">Score: ${tc.score} pts</p>
-            </div>
-          </div>
-        `).join("");
-      } else {
-        actSec.classList.add("hidden");
-      }
-
-      if (formulaSub) {
-        formulaSub.textContent = includeInGrandTotal
-          ? "Sport Medals (Gold=3, Silver=2, Bronze=1) + Activity Rank Bonus (1st=10, 2nd=7, 3rd=5, 4th=3)"
-          : "Counted per Sport Event (Gold = 3 pts • Silver = 2 pts • Bronze = 1 pt)";
-      }
-
-      return stats.sort((a, b) => b.points - a.points || b.gold - a.gold || b.silver - a.silver);
-    }
-
-    function renderAll() {
-      renderNavigation();
-
-      const btnStaffSheet = document.getElementById("btnStaffSheet");
-      const btnDocsGuidelines = document.getElementById("btnDocsGuidelines");
-      const staffModulesSection = document.getElementById("staffModulesSection");
-      const btnEditNotice = document.getElementById("btnEditNotice");
-      const btnSuperBackup = document.getElementById("btnSuperBackup");
-      const btnSuperRestore = document.getElementById("btnSuperRestore");
-      const btnAdminResetAll = document.getElementById("btnAdminResetAll");
-      const btnBannerSignIn = document.getElementById("btnBannerSignIn");
       const authArea = document.getElementById("authArea");
-
-      const docCount = (state.documents || []).length;
-      const docBadgeEl = document.getElementById("docBadgeCount");
-      if (docBadgeEl) docBadgeEl.textContent = docCount;
-
       if (currentUser) {
-        const superAdmin = isSuperAdmin();
         const roleLabel = currentUser.role.replace("_", " ").toUpperCase();
-
-        btnStaffSheet.classList.remove("hidden");
-        btnStaffSheet.classList.add("flex");
-        btnDocsGuidelines.classList.remove("hidden");
-        btnDocsGuidelines.classList.add("flex");
-        staffModulesSection.classList.remove("hidden");
-        btnBannerSignIn.classList.add("hidden");
-
-        if (superAdmin) {
-          btnSuperBackup.classList.remove("hidden");
-          btnSuperRestore.classList.remove("hidden");
-          btnAdminResetAll.classList.remove("hidden");
-        } else {
-          btnSuperBackup.classList.add("hidden");
-          btnSuperRestore.classList.add("hidden");
-          btnAdminResetAll.classList.add("hidden");
-        }
-
-        document.getElementById("modeBadge").textContent = `Signed In: ${roleLabel}`;
-        document.getElementById("modeBadge").className = superAdmin
-          ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300"
-          : "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800";
-        document.getElementById("modeDesc").textContent = `Welcome, ${currentUser.name} (${currentUser.email}). All tournament modules, Activity Judging, MVP analytics, and Guidelines are unlocked.`;
-        document.getElementById("staffRoleTag").textContent = `Role: ${roleLabel}${currentUser.duty ? " • Duty: " + currentUser.duty : ""}`;
-
-        const canEditNotice = ["super_admin", "admin", "pe_teacher"].includes(currentUser.role) || /notice|announcer/i.test(currentUser.duty || "");
-        if (canEditNotice) btnEditNotice.classList.remove("hidden");
-        else btnEditNotice.classList.add("hidden");
-
+        const isSuper = currentUser.role === "super_admin";
         authArea.innerHTML = `
-          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[95px]">${currentUser.name}</p>
-              <p class="text-[9px] font-extrabold ${superAdmin ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
+              <p class="text-xs font-extrabold text-slate-800 leading-none truncate max-w-[110px]">${currentUser.name}</p>
+              <p class="text-[10px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <button onclick="handleSignOut()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition" title="Sign Out">Exit</button>
+            <button onclick="handleSignOut()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-extrabold transition">Exit</button>
           </div>
         `;
       } else {
-        btnStaffSheet.classList.add("hidden");
-        btnStaffSheet.classList.remove("flex");
-        btnDocsGuidelines.classList.add("hidden");
-        btnDocsGuidelines.classList.remove("flex");
-        staffModulesSection.classList.add("hidden");
-        btnEditNotice.classList.add("hidden");
-        btnSuperBackup.classList.add("hidden");
-        btnSuperRestore.classList.add("hidden");
-        btnAdminResetAll.classList.add("hidden");
-        btnBannerSignIn.classList.remove("hidden");
-
-        document.getElementById("modeBadge").textContent = "Parent / Public Live Mode";
-        document.getElementById("modeBadge").className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800";
-        document.getElementById("modeDesc").textContent = "Public visitors can view match schedules, brackets, live results, house standings, and MVP rankings. Teachers, judges & students sign in with @ips.ac.th.";
-
         authArea.innerHTML = `
-          <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
-            <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
+          <button onclick="handleSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition whitespace-nowrap">
+            <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[11px]">G</span>
             <span>Sign In (@ips.ac.th)</span>
           </button>
         `;
       }
+    }
 
-      document.getElementById("liveNoticeText").textContent = state.notice || DEFAULT_NOTICE;
+    window.handleSignIn = async function() {
+      if (!auth) return;
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ hd: "ips.ac.th", prompt: "select_account" });
+        const result = await signInWithPopup(auth, provider);
+        const email = (result.user.email || "").toLowerCase().trim();
+        const list = state.staff || state.staffDirectory || [];
+        const matched = list.find(s => (s.email || "").toLowerCase() === email);
+        const isStudent = /^[a-z0-9._-]+\.[a-z]{3}@ips\.ac\.th$/i.test(email);
 
-      renderTodayMatches();
+        if (!matched && !isStudent && !SUPER_ADMIN_EMAILS.includes(email)) {
+          await signOut(auth);
+          Swal.fire("Access Denied", "Only authorized @ips.ac.th accounts are allowed.", "error");
+          return;
+        }
 
-      const rankedHouses = computeHouseStats();
-      document.getElementById("houseCardsGrid").innerHTML = rankedHouses.map((h, i) => `
-        <div class="soft-card p-5 border-t-4" style="border-top-color: ${h.hex}">
-          <div class="flex items-center justify-between">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pink-50 border border-pink-100 text-slate-800">
-              <span class="w-2.5 h-2.5 rounded-full border border-slate-200" style="background-color: ${h.hex}"></span>
-              <span>${h.colorName} HOUSE</span>
-            </span>
-            <span class="text-xs font-extrabold text-slate-400">Rank #${i + 1}</span>
-          </div>
-          <h4 class="font-extrabold text-slate-800 text-base mt-2.5 truncate">${h.name}</h4>
-          <div class="mt-3.5 pt-3.5 border-t border-pink-100/70 flex items-center justify-between">
-            <div class="flex items-center gap-3.5 font-extrabold text-base text-slate-700">
-              <span class="inline-flex items-center gap-1"><span class="text-2xl leading-none">🥇</span> ${h.gold}</span>
-              <span class="inline-flex items-center gap-1"><span class="text-2xl leading-none">🥈</span> ${h.silver}</span>
-              <span class="inline-flex items-center gap-1"><span class="text-2xl leading-none">🥉</span> ${h.bronze}</span>
-            </div>
-            <div class="text-right">
-              <span class="font-black text-purple-600 text-lg block leading-none">${h.points} pts</span>
-              ${h.activityPoints > 0 ? `<span class="text-[10px] font-bold text-indigo-600">+${h.activityPoints} Spirit</span>` : ""}
-            </div>
-          </div>
-        </div>
-      `).join("");
+        currentUser = matched
+          ? { email, name: matched.fullName || matched.name, role: normalizeRole(email, matched.role || matched.systemRole), duty: matched.duty || "" }
+          : { email, name: result.user.displayName || email.split("@")[0], role: normalizeRole(email, "student"), duty: "" };
 
-      document.getElementById("kpiTotalSports").textContent = (state.sports || []).length;
-      if (rankedHouses.length > 0 && rankedHouses[0].points > 0) {
-        document.getElementById("kpiLeaderName").textContent = `${rankedHouses[0].colorName}: ${rankedHouses[0].name}`;
-        document.getElementById("kpiLeaderPts").textContent = `${rankedHouses[0].points} Total Points`;
+        localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+        renderActivitiesBoard();
+      } catch (e) {
+        Swal.fire("Sign In Error", e.message, "error");
+      }
+    };
+
+    window.handleSignOut = async function() {
+      if (auth) await signOut(auth).catch(() => {});
+      currentUser = null;
+      localStorage.removeItem(USER_KEY);
+      renderActivitiesBoard();
+    };
+
+    window.toggleIncludeGrandTotal = async function() {
+      if (!isAdminUser()) return;
+      state.activitiesData.includeInGrandTotal = document.getElementById("chkIncludeGrandTotal").checked;
+      await saveState();
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: state.activitiesData.includeInGrandTotal
+          ? "Rank points (+10/7/5/3) will be added to Grand Champion!"
+          : "Switched to Standalone Trophies only.",
+        showConfirmButton: false,
+        timer: 2200
+      });
+    };
+
+    window.submitJudgeScores = async function(catId, judgeEmail) {
+      const cat = (state.activitiesData.categories || []).find(c => c.id === catId);
+      if (!cat) return;
+      const judge = (cat.judges || []).find(j => j.email.toLowerCase() === judgeEmail.toLowerCase());
+      if (!judge) return;
+
+      const isSelf = currentUser && currentUser.email.toLowerCase() === judge.email.toLowerCase();
+      if (!isSelf && !isAdminUser()) {
+        Swal.fire("Permission Denied", "You can only submit scores for your own judge slot.", "warning");
+        return;
+      }
+
+      if (cat.confirmed && !isAdminUser()) {
+        Swal.fire("Locked", "This category has been finalized and confirmed by Admin.", "info");
+        return;
+      }
+
+      const newScores = { RED: {}, BLUE: {}, GREEN: {}, YELLOW: {} };
+      let validationErr = "";
+
+      ["RED", "BLUE", "GREEN", "YELLOW"].forEach(hId => {
+        (cat.subCriteria || []).forEach(sub => {
+          const maxSub = getSubMaxForJudge(cat, judge, sub);
+          const inp = document.getElementById(`sc_${cat.id}_${judge.email}_${hId}_${sub.id}`);
+          const val = Number(inp ? inp.value : 0);
+          if (val < 0 || val > maxSub) {
+            validationErr = `Score for ${hId} (${sub.label}) must be between 0 and ${maxSub}.`;
+          }
+          newScores[hId][sub.id] = val;
+        });
+      });
+
+      if (validationErr) {
+        Swal.fire("Exceeds Judge Quota", validationErr, "error");
+        return;
+      }
+
+      judge.scores = newScores;
+      judge.submitted = true;
+      judge.submittedAt = new Date().toTimeString().slice(0, 5);
+
+      await saveState();
+      renderActivitiesBoard();
+
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: `Scores saved for ${judge.name}!`,
+        showConfirmButton: false,
+        timer: 2000
+      });
+    };
+
+    window.saveNomineeNames = async function(catId) {
+      const cat = (state.activitiesData.categories || []).find(c => c.id === catId);
+      if (!cat) return;
+      if (!cat.nominees) cat.nominees = {};
+      ["RED", "BLUE", "GREEN", "YELLOW"].forEach(hId => {
+        const el = document.getElementById(`nom_${cat.id}_${hId}`);
+        if (el) cat.nominees[hId] = el.value.trim();
+      });
+      await saveState();
+      Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Representative names saved!", showConfirmButton: false, timer: 1600 });
+    };
+
+    window.toggleConfirmCategory = async function(catId) {
+      if (!isAdminUser()) {
+        Swal.fire("Admin Only", "Only Super Admin or Admin can finalize and confirm category results.", "warning");
+        return;
+      }
+      const cat = (state.activitiesData.categories || []).find(c => c.id === catId);
+      if (!cat) return;
+
+      cat.confirmed = !cat.confirmed;
+      await saveState();
+      renderActivitiesBoard();
+    };
+
+    window.openAddCategoryModal = function() {
+      if (!isAdminUser()) return;
+      document.getElementById("catModalTitle").textContent = "+ Add Main Judging Category";
+      document.getElementById("editCatId").value = "";
+      document.getElementById("catTitleInput").value = "";
+      document.getElementById("catScoringMode").value = "sum";
+      document.getElementById("catHasNominees").checked = false;
+
+      document.getElementById("subCriteriaRows").innerHTML = "";
+      addSubCriterionRow("เกณฑ์หลัก (Main Criterion)", 100);
+
+      document.getElementById("judgeRows").innerHTML = "";
+      addJudgeRow();
+
+      document.getElementById("categoryModal").classList.remove("hidden");
+      document.getElementById("categoryModal").classList.add("flex");
+    };
+
+    window.openEditCategoryModal = function(catId) {
+      if (!isAdminUser()) return;
+      const cat = (state.activitiesData.categories || []).find(c => c.id === catId);
+      if (!cat) return;
+
+      document.getElementById("catModalTitle").textContent = `Edit Category: ${cat.title}`;
+      document.getElementById("editCatId").value = cat.id;
+      document.getElementById("catTitleInput").value = cat.title;
+      document.getElementById("catScoringMode").value = cat.scoringMode || "sum";
+      document.getElementById("catHasNominees").checked = Boolean(cat.hasNominees);
+
+      document.getElementById("subCriteriaRows").innerHTML = "";
+      (cat.subCriteria || []).forEach(s => addSubCriterionRow(s.label, s.weight, s.id));
+
+      document.getElementById("judgeRows").innerHTML = "";
+      if (Array.isArray(cat.judges) && cat.judges.length > 0) {
+        cat.judges.forEach(j => addJudgeRow(j.email, j.maxQuota));
       } else {
-        document.getElementById("kpiLeaderName").textContent = "Tied / Starting";
-        document.getElementById("kpiLeaderPts").textContent = "0 Total Points";
+        addJudgeRow();
       }
 
-      const allMatches = state.matches || [];
-      const doneMatches = allMatches.filter(m => m.status === "Confirmed").length;
-      document.getElementById("kpiMatchesDone").textContent = `${doneMatches} / ${allMatches.length}`;
+      document.getElementById("categoryModal").classList.remove("hidden");
+      document.getElementById("categoryModal").classList.add("flex");
+    };
 
-      document.getElementById("leaderboardList").innerHTML = rankedHouses.map((h, i) => `
-        <div class="p-3 rounded-2xl bg-pink-50/50 border border-pink-100 flex items-center justify-between">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-7 h-7 rounded-xl bg-white font-extrabold text-xs flex items-center justify-center shadow-sm text-slate-700 shrink-0">#${i + 1}</span>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-slate-200" style="background-color: ${h.hex}"></span>
-                <p class="font-extrabold text-xs text-slate-800 truncate">${h.colorName} — ${h.name}</p>
-              </div>
-              <p class="text-xs font-bold text-slate-600 mt-1 flex items-center gap-2">
-                <span><span class="text-base">🥇</span> ${h.gold}</span>
-                <span><span class="text-base">🥈</span> ${h.silver}</span>
-                <span><span class="text-base">🥉</span> ${h.bronze}</span>
-              </p>
-            </div>
-          </div>
-          <span class="font-extrabold text-sm text-purple-600 shrink-0 ml-2">${h.points} pts</span>
+    window.closeCategoryModal = function() {
+      document.getElementById("categoryModal").classList.add("hidden");
+      document.getElementById("categoryModal").classList.remove("flex");
+    };
+
+    window.addSubCriterionRow = function(label = "", weight = 50, subId = "") {
+      const container = document.getElementById("subCriteriaRows");
+      const row = document.createElement("div");
+      row.className = "flex items-center gap-2";
+      row.dataset.subId = subId || ("sub_" + Date.now() + "_" + Math.floor(Math.random() * 1000));
+      row.innerHTML = `
+        <input type="text" placeholder="Sub-criterion label (e.g., a. Attitude)" value="${label}" required class="sub-label flex-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold">
+        <div class="flex items-center gap-1 shrink-0">
+          <input type="number" min="1" max="100" value="${weight}" required class="sub-weight w-16 px-2 py-1.5 rounded-xl border border-slate-200 bg-white font-bold text-center">
+          <span class="text-slate-500 font-bold">%</span>
         </div>
-      `).join("");
-
-      renderChart(rankedHouses);
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function renderChart(rankedHouses) {
-      const ctx = document.getElementById("houseBarChart");
-      if (!ctx || typeof Chart === "undefined") return;
-      if (chartInstance) chartInstance.destroy();
-
-      const ordered = getHouses().map(base => rankedHouses.find(r => r.id === base.id) || { ...base, gold: 0, silver: 0, bronze: 0, points: 0 });
-      chartInstance = new Chart(ctx, {
-        type: "bar",
-        data: {
-          labels: ordered.map(h => `${h.colorName} (${h.name})`),
-          datasets: [
-            { label: "Gold (Events)", data: ordered.map(h => h.gold), backgroundColor: "#fcd34d", borderRadius: 8 },
-            { label: "Silver (Events)", data: ordered.map(h => h.silver), backgroundColor: "#cbd5e1", borderRadius: 8 },
-            { label: "Bronze (Events)", data: ordered.map(h => h.bronze), backgroundColor: "#fdba74", borderRadius: 8 },
-            { label: "Total Points", data: ordered.map(h => h.points), backgroundColor: "#c084fc", borderRadius: 8 }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11, weight: "bold" } } } },
-          scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
-        }
-      });
-    }
-
-    window.openStaffModal = function() {
-      if (!currentUser) return;
-      renderStaffTable();
-      document.getElementById("staffModal").classList.remove("hidden");
-      document.getElementById("staffModal").classList.add("flex");
-    };
-    window.closeStaffModal = function() {
-      document.getElementById("staffModal").classList.add("hidden");
-      document.getElementById("staffModal").classList.remove("flex");
-    };
-    function renderStaffTable() {
-      const tbody = document.getElementById("staffTableBody");
-      const staff = state.staff || [];
-      if (staff.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">No staff records synced yet. Click "Sync Sheet Now".</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = staff.map(s => `
-        <tr class="hover:bg-pink-50/40">
-          <td class="py-2.5 px-3 font-bold text-slate-800">${s.fullName || s.name || "-"}</td>
-          <td class="py-2.5 px-3 text-slate-600">${s.email}</td>
-          <td class="py-2.5 px-3 font-extrabold text-indigo-700 uppercase">${(s.role || "teacher").replace("_", " ")}</td>
-          <td class="py-2.5 px-3 font-semibold text-teal-700">${s.duty || "—"}</td>
-        </tr>
-      `).join("");
-    }
-
-    window.openDocsModal = function() {
-      if (!currentUser) return;
-      renderDocsList();
-      document.getElementById("docsModal").classList.remove("hidden");
-      document.getElementById("docsModal").classList.add("flex");
+        <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1 rounded-lg text-rose-500 hover:bg-rose-50 font-bold">✕</button>
+      `;
+      container.appendChild(row);
     };
 
-    window.closeDocsModal = function() {
-      document.getElementById("docsModal").classList.add("hidden");
-      document.getElementById("docsModal").classList.remove("flex");
+    window.addJudgeRow = function(selectedEmail = "", maxQuota = 50) {
+      const container = document.getElementById("judgeRows");
+      const staffList = state.staff || state.staffDirectory || [];
+      const optionsHtml = `<option value="">-- Select Staff / Judge --</option>` +
+        staffList.map(s => `<option value="${s.email}" ${s.email.toLowerCase() === selectedEmail.toLowerCase() ? "selected" : ""}>${s.fullName || s.name} (${s.email})</option>`).join("");
+
+      const row = document.createElement("div");
+      row.className = "flex flex-wrap sm:flex-nowrap items-center gap-2";
+      row.innerHTML = `
+        <select required class="judge-select flex-1 px-3 py-1.5 rounded-xl border border-amber-200 bg-white font-semibold text-slate-800">
+          ${optionsHtml}
+        </select>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="text-[11px] font-bold text-amber-900">Max Quota:</span>
+          <input type="number" min="1" max="1000" value="${maxQuota}" required class="judge-quota w-20 px-2 py-1.5 rounded-xl border border-amber-200 bg-white font-extrabold text-center text-slate-800">
+          <span class="text-[11px] font-bold text-slate-500">pts</span>
+        </div>
+        <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1 rounded-lg text-rose-500 hover:bg-rose-50 font-bold">✕</button>
+      `;
+      container.appendChild(row);
     };
 
-    function readFileAsDataURL(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(new Error("Failed to read file"));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function formatFileSize(bytes) {
-      if (!bytes) return "";
-      if (bytes < 1024) return bytes + " B";
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-    }
-
-    window.handleUploadDocument = async function(e) {
+    window.saveCategoryConfig = async function(e) {
       e.preventDefault();
-      if (!currentUser) return;
+      if (!isAdminUser()) return;
 
-      const title = document.getElementById("docTitleInput").value.trim();
-      const category = document.getElementById("docCategoryInput").value;
-      const fileInput = document.getElementById("docFileInput");
-      const urlInput = document.getElementById("docUrlInput").value.trim();
-      const file = fileInput.files && fileInput.files[0];
+      const editId = document.getElementById("editCatId").value;
+      const title = document.getElementById("catTitleInput").value.trim();
+      const scoringMode = document.getElementById("catScoringMode").value;
+      const hasNominees = document.getElementById("catHasNominees").checked;
 
-      if (!title) { alert("Please enter a Document Title."); return; }
-      if (!file && !urlInput) { alert("Please attach a file or paste a Google Drive / document link."); return; }
+      const subRows = [...document.querySelectorAll("#subCriteriaRows > div")];
+      const subCriteria = subRows.map(r => ({
+        id: r.dataset.subId,
+        label: r.querySelector(".sub-label").value.trim(),
+        weight: Number(r.querySelector(".sub-weight").value) || 50
+      })).filter(s => s.label);
 
-      let fileData = null, fileName = "", fileSize = 0, mimeType = "";
-
-      if (file) {
-        if (file.size > 720 * 1024) {
-          alert("File size exceeds 700 KB for direct cloud sync. Please upload to Google Drive and paste the link.");
-          return;
-        }
-        try {
-          fileData = await readFileAsDataURL(file);
-          fileName = file.name;
-          fileSize = file.size;
-          mimeType = file.type;
-        } catch (err) {
-          alert("Could not process selected file.");
-          return;
-        }
+      if (subCriteria.length === 0) {
+        Swal.fire("Required", "Please add at least 1 scoring criterion.", "warning");
+        return;
       }
 
-      const now = Date.now();
-      const nowStr = new Date(now).toLocaleString("en-GB", {
-        day: "2-digit", month: "short", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
+      const staffList = state.staff || state.staffDirectory || [];
+      const judgeRows = [...document.querySelectorAll("#judgeRows > div")];
+      const existingCat = editId ? (state.activitiesData.categories || []).find(c => c.id === editId) : null;
+
+      const judges = judgeRows.map(r => {
+        const email = r.querySelector(".judge-select").value.trim().toLowerCase();
+        const maxQuota = Number(r.querySelector(".judge-quota").value) || 100;
+        if (!email) return null;
+        const st = staffList.find(s => s.email.toLowerCase() === email);
+        const prevJudge = existingCat && Array.isArray(existingCat.judges)
+          ? existingCat.judges.find(pj => pj.email.toLowerCase() === email)
+          : null;
+        return {
+          email,
+          name: st ? (st.fullName || st.name) : email.split("@")[0],
+          maxQuota,
+          submitted: prevJudge ? Boolean(prevJudge.submitted) : false,
+          submittedAt: prevJudge ? (prevJudge.submittedAt || "") : "",
+          scores: prevJudge && prevJudge.scores ? prevJudge.scores : { RED: {}, BLUE: {}, GREEN: {}, YELLOW: {} }
+        };
+      }).filter(Boolean);
+
+      if (existingCat) {
+        existingCat.title = title;
+        existingCat.scoringMode = scoringMode;
+        existingCat.hasNominees = hasNominees;
+        existingCat.subCriteria = subCriteria;
+        existingCat.judges = judges;
+      } else {
+        state.activitiesData.categories.push({
+          id: "cat_" + Date.now(),
+          title,
+          scoringMode,
+          hasNominees,
+          confirmed: false,
+          subCriteria,
+          judges,
+          nominees: { RED: "", BLUE: "", GREEN: "", YELLOW: "" }
+        });
+      }
+
+      await saveState();
+      closeCategoryModal();
+      renderActivitiesBoard();
+    };
+
+    window.deleteCategory = async function(catId) {
+      if (!isAdminUser()) return;
+      const res = await Swal.fire({
+        title: "Delete Judging Category?",
+        text: "All judge scores in this category will be removed.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#e11d48",
+        confirmButtonText: "Delete"
       });
-
-      const docRecord = {
-        id: "doc_" + now,
-        title,
-        category,
-        fileName: fileName || (urlInput ? "External Document Link" : "Document"),
-        fileSize,
-        mimeType,
-        fileData,
-        externalUrl: urlInput || "",
-        uploadedBy: currentUser.name,
-        uploadedEmail: currentUser.email,
-        uploadedAt: now,
-        uploadedDateText: nowStr
-      };
-
-      if (!Array.isArray(state.documents)) state.documents = [];
-      state.documents.unshift(docRecord);
-      await saveState(false);
-
-      document.getElementById("docTitleInput").value = "";
-      document.getElementById("docFileInput").value = "";
-      document.getElementById("docUrlInput").value = "";
-
-      renderDocsList();
-      renderAll();
+      if (res.isConfirmed) {
+        state.activitiesData.categories = (state.activitiesData.categories || []).filter(c => c.id !== catId);
+        await saveState();
+        renderActivitiesBoard();
+      }
     };
 
-    window.previewDocument = function(docId) {
-      const item = (state.documents || []).find(d => d.id === docId);
-      if (!item) return;
+    window.renderActivitiesBoard = function() {
+      renderNavigation();
 
-      if (item.externalUrl) {
-        window.open(item.externalUrl, "_blank", "noopener");
+      const lockScreen = document.getElementById("lockScreen");
+      const mainContent = document.getElementById("mainContent");
+
+      if (!currentUser) {
+        lockScreen.classList.remove("hidden");
+        mainContent.classList.add("hidden");
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
-      if (item.fileData) {
-        const win = window.open("", "_blank");
-        if (!win) { alert("Popup blocked. Please use Download."); return; }
-        if ((item.mimeType || "").startsWith("image/")) {
-          win.document.write(`<html><head><title>${item.title}</title></head><body style="margin:0;background:#1e293b;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${item.fileData}" style="max-width:96vw;max-height:96vh;border-radius:12px;" /></body></html>`);
-        } else if (item.mimeType === "application/pdf") {
-          win.document.write(`<html><head><title>${item.title}</title></head><body style="margin:0;height:100vh;"><iframe src="${item.fileData}" style="width:100%;height:100%;border:none;"></iframe></body></html>`);
-        } else {
-          const a = document.createElement("a");
-          a.href = item.fileData;
-          a.download = item.fileName || item.title;
-          a.click();
-          win.close();
-        }
-      }
-    };
+      lockScreen.classList.add("hidden");
+      mainContent.classList.remove("hidden");
 
-    window.downloadDocument = function(docId) {
-      const item = (state.documents || []).find(d => d.id === docId);
-      if (!item) return;
-
-      if (item.fileData) {
-        const a = document.createElement("a");
-        a.href = item.fileData;
-        a.download = item.fileName || item.title;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      } else if (item.externalUrl) {
-        window.open(item.externalUrl, "_blank", "noopener");
-      }
-    };
-
-    window.deleteDocument = async function(docId) {
-      if (!confirm("Remove this document from the list?")) return;
-      state.documents = (state.documents || []).filter(d => d.id !== docId);
-      await saveState(false);
-      renderDocsList();
-      renderAll();
-    };
-
-    window.renderDocsList = function() {
-      const listEl = document.getElementById("docsFileList");
-      const query = (document.getElementById("docSearchInput").value || "").toLowerCase().trim();
-      const sortMode = document.getElementById("docSortSelect").value || "newest";
-
-      let items = [...(state.documents || [])];
-
-      if (query) {
-        items = items.filter(d =>
-          (d.title || "").toLowerCase().includes(query) ||
-          (d.category || "").toLowerCase().includes(query) ||
-          (d.fileName || "").toLowerCase().includes(query) ||
-          (d.uploadedBy || "").toLowerCase().includes(query)
-        );
+      const adminBar = document.getElementById("adminControlsBar");
+      if (isAdminUser()) {
+        adminBar.classList.remove("hidden");
+        adminBar.classList.add("flex");
+        document.getElementById("chkIncludeGrandTotal").checked = Boolean(state.activitiesData.includeInGrandTotal);
+      } else {
+        adminBar.classList.add("hidden");
+        adminBar.classList.remove("flex");
       }
 
-      if (sortMode === "newest") items.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
-      else if (sortMode === "oldest") items.sort((a, b) => (a.uploadedAt || 0) - (b.uploadedAt || 0));
-      else if (sortMode === "name") items.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+      const HOUSES = [
+        { id: "RED", label: "RED", name: "VASCO DA GAMA", hex: "#fb7185" },
+        { id: "BLUE", label: "BLUE", name: "MARCO POLO", hex: "#60a5fa" },
+        { id: "GREEN", label: "GREEN", name: "COLUMBUS", hex: "#34d399" },
+        { id: "YELLOW", label: "YELLOW", name: "VESPUCCI", hex: "#fbbf24" }
+      ];
 
-      document.getElementById("docTotalLabel").textContent = `${items.length} file${items.length === 1 ? "" : "s"}`;
+      const categories = state.activitiesData.categories || [];
+      const container = document.getElementById("categoriesContainer");
 
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="py-10 text-center bg-pink-50/30 rounded-2xl border border-dashed border-pink-200"><div class="text-3xl mb-1.5">📂</div><p class="font-extrabold text-slate-700 text-sm">No Documents or Guidelines Found</p></div>`;
-        return;
-      }
+      container.innerHTML = categories.map(cat => {
+        const judges = cat.judges || [];
+        const totalPool = cat.scoringMode === "average"
+          ? (judges[0]?.maxQuota || 100)
+          : judges.reduce((sum, j) => sum + (Number(j.maxQuota) || 0), 0);
 
-      const canAdminDelete = currentUser && ["super_admin", "admin"].includes(currentUser.role);
+        const houseTotals = { RED: 0, BLUE: 0, GREEN: 0, YELLOW: 0 };
+        const submittedJudges = judges.filter(j => j.submitted);
+        HOUSES.forEach(h => {
+          let sum = 0;
+          submittedJudges.forEach(j => {
+            const jSc = (j.scores && j.scores[h.id]) || {};
+            Object.values(jSc).forEach(v => { sum += Number(v || 0); });
+          });
+          houseTotals[h.id] = cat.scoringMode === "average" && submittedJudges.length > 0
+            ? Number((sum / submittedJudges.length).toFixed(2))
+            : Number(sum.toFixed(2));
+        });
 
-      listEl.innerHTML = items.map(d => {
-        let catBadge = "bg-purple-100 text-purple-700";
-        if (d.category === "Duties Guideline") catBadge = "bg-teal-100 text-teal-800";
-        else if (d.category === "Sport Rules") catBadge = "bg-amber-100 text-amber-800";
-        else if (d.category === "Schedule & Map") catBadge = "bg-sky-100 text-sky-700";
+        const sortedHouses = [...HOUSES].sort((a, b) => houseTotals[b.id] - houseTotals[a.id]);
 
-        const canDelete = canAdminDelete || (currentUser && d.uploadedEmail === currentUser.email);
+        const visibleJudges = isAdminUser()
+          ? judges
+          : judges.filter(j => j.email.toLowerCase() === currentUser.email.toLowerCase());
+
+        const judgesHtml = judges.length === 0
+          ? `<div class="p-4 rounded-2xl bg-amber-50/70 border border-dashed border-amber-300 text-xs text-amber-800">
+               No judges assigned yet. ${isAdminUser() ? 'Click <b>⚙️ Judges & Quota</b> to assign judges and set their point quotas.' : 'Waiting for Admin to assign committee judges.'}
+             </div>`
+          : visibleJudges.length === 0
+          ? `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+               You are not assigned as a judge for this category (${judges.length} judge(s) assigned). View live summary below.
+             </div>`
+          : visibleJudges.map(j => {
+              const locked = cat.confirmed && !isAdminUser();
+              return `
+                <div class="rounded-2xl border ${j.submitted ? "border-emerald-200 bg-emerald-50/30" : "border-indigo-200 bg-indigo-50/20"} p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-extrabold text-slate-800">Judge: ${j.name}</span>
+                      <span class="ml-2 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">Your Max Quota: ${j.maxQuota} pts</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      ${j.submitted
+                        ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">✓ Submitted (${j.submittedAt || "Saved"})</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">Pending Score</span>`
+                      }
+                    </div>
+                  </div>
+
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr class="border-b border-slate-200 text-slate-500">
+                          <th class="py-2 pr-3">Criterion (Max Points for You)</th>
+                          ${HOUSES.map(h => `
+                            <th class="py-2 px-2 text-center">
+                              <span class="inline-flex items-center gap-1 font-extrabold text-slate-800">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background:${h.hex}"></span>
+                                ${h.label}
+                              </span>
+                            </th>
+                          `).join("")}
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100">
+                        ${(cat.subCriteria || []).map(sub => {
+                          const maxSub = getSubMaxForJudge(cat, j, sub);
+                          return `
+                            <tr>
+                              <td class="py-2.5 pr-3 font-bold text-slate-700">
+                                ${sub.label}
+                                <span class="block text-[10px] font-extrabold text-indigo-600">Max: ${maxSub} pts</span>
+                              </td>
+                              ${HOUSES.map(h => {
+                                const curVal = (j.scores && j.scores[h.id] && j.scores[h.id][sub.id] !== undefined)
+                                  ? j.scores[h.id][sub.id]
+                                  : "";
+                                return `
+                                  <td class="py-2 px-2 text-center">
+                                    <input id="sc_${cat.id}_${j.email}_${h.id}_${sub.id}"
+                                           type="number" step="0.5" min="0" max="${maxSub}"
+                                           value="${curVal}"
+                                           ${locked ? "disabled" : ""}
+                                           placeholder="0 - ${maxSub}"
+                                           class="w-20 text-center py-1.5 px-2 rounded-xl border border-slate-300 bg-white font-extrabold text-slate-800 focus:border-indigo-500 focus:outline-none disabled:bg-slate-100">
+                                  </td>
+                                `;
+                              }).join("")}
+                            </tr>
+                          `;
+                        }).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  ${!locked ? `
+                    <div class="flex justify-end">
+                      <button onclick="submitJudgeScores('${cat.id}', '${j.email}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                        Save & Submit My Scores
+                      </button>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("");
 
         return `
-          <div class="p-3.5 rounded-2xl bg-white border border-pink-100 hover:border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
-            <div class="flex items-start gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-100 to-purple-100 text-purple-700 flex items-center justify-center text-lg shrink-0 font-bold">${d.externalUrl && !d.fileData ? "🔗" : "📄"}</div>
-              <div class="min-w-0">
+          <section class="soft-card p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${catBadge}">${d.category || "Document"}</span>
-                  <span class="text-[11px] font-semibold text-slate-400">🕒 ${d.uploadedDateText || "Recent"}</span>
+                  <h2 class="text-base sm:text-lg font-extrabold text-slate-800">${cat.title}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-700">
+                    ${cat.scoringMode === "average" ? "Average Mode" : `Quota Sum (Total ${totalPool} pts)`}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${cat.confirmed ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                    ${cat.confirmed ? "✓ Official Confirmed" : `Judges Submitted: ${submittedJudges.length} / ${judges.length}`}
+                  </span>
                 </div>
-                <h5 class="font-extrabold text-slate-800 text-sm mt-1 truncate">${d.title}</h5>
-                <p class="text-[11px] text-slate-500 mt-0.5 truncate">File: <b>${d.fileName}</b> ${d.fileSize ? `(${formatFileSize(d.fileSize)})` : ""} • Uploaded by <b>${d.uploadedBy || "Staff"}</b></p>
+                <p class="text-xs text-slate-500 mt-1">
+                  Criteria: ${(cat.subCriteria || []).map(s => `${s.label} (${s.weight}%)`).join(" • ")}
+                </p>
+              </div>
+
+              ${isAdminUser() ? `
+                <div class="flex items-center gap-2 flex-wrap shrink-0">
+                  <button onclick="openEditCategoryModal('${cat.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    ⚙️ Judges & Quota
+                  </button>
+                  <button onclick="toggleConfirmCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-xl ${cat.confirmed ? "bg-amber-100 text-amber-800" : "bg-emerald-600 text-white"} text-xs font-extrabold shadow-sm transition">
+                    ${cat.confirmed ? "Reopen Editing" : "✓ Confirm Final Result"}
+                  </button>
+                  <button onclick="deleteCategory('${cat.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+                    🗑️
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+
+            ${cat.hasNominees ? `
+              <div class="p-3.5 rounded-2xl bg-pink-50/50 border border-pink-100 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-rose-700">House Student Representatives (Optional)</span>
+                  <button onclick="saveNomineeNames('${cat.id}')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">Save Names</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                  ${HOUSES.map(h => `
+                    <div class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-pink-200">
+                      <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${h.hex}"></span>
+                      <input id="nom_${cat.id}_${h.id}" type="text" value="${(cat.nominees && cat.nominees[h.id]) || ""}" placeholder="${h.label} Representative..." class="w-full text-xs font-semibold text-slate-800 focus:outline-none">
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="space-y-3">
+              ${judgesHtml}
+            </div>
+
+            <div class="pt-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Live Combined Standings — ${cat.title}</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${sortedHouses.map((h, idx) => `
+                  <div class="p-3 rounded-xl border ${idx === 0 && houseTotals[h.id] > 0 ? "border-amber-300 bg-amber-50/60" : "border-slate-200 bg-white"} flex items-center justify-between">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="text-xs font-black text-slate-400">#${idx + 1}</span>
+                      <span class="w-3 h-3 rounded-full shrink-0" style="background:${h.hex}"></span>
+                      <span class="text-xs font-extrabold text-slate-800 truncate">${h.label}</span>
+                    </div>
+                    <span class="text-sm font-black text-indigo-700">${houseTotals[h.id]}</span>
+                  </div>
+                `).join("")}
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-              <button type="button" onclick="previewDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-[11px] transition">👁 View / Read</button>
-              <button type="button" onclick="downloadDocument('${d.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-extrabold text-[11px] transition">⬇ Download</button>
-              ${canDelete ? `<button type="button" onclick="deleteDocument('${d.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px] transition">✕</button>` : ""}
-            </div>
-          </div>
+          </section>
         `;
       }).join("");
+
+      if (window.lucide) lucide.createIcons();
     };
 
-    window.editLiveNotice = async function() {
-      if (!currentUser) return;
-      const next = prompt("Enter Live Notice announcement text:", state.notice || DEFAULT_NOTICE);
-      if (next !== null && next.trim() !== "") {
-        state.notice = next.trim();
-        await saveState(false);
-        renderAll();
-      }
-    };
-
-    renderAll();
-    syncGoogleSheetStaff(false);
+    renderActivitiesBoard();
 
     if (db) {
       onSnapshot(doc(db, "sportday_public", "ips_krungthonburi_state"), (snap) => {
-        if (Date.now() < ignoreSnapshotUntil) return;
         if (snap.exists()) {
           const remote = snap.data();
-          if (remote.notice) state.notice = remote.notice;
-          if (Array.isArray(remote.houses) && remote.houses.length > 0) state.houses = normalizeHouseList(remote.houses);
-          if (Array.isArray(remote.sports)) state.sports = remote.sports;
-          if (Array.isArray(remote.matches)) state.matches = remote.matches;
-          if (Array.isArray(remote.registrations)) state.registrations = remote.registrations;
+          if (remote.activitiesData) state.activitiesData = remote.activitiesData;
           if (Array.isArray(remote.staffDirectory)) state.staff = remote.staffDirectory;
-          if (Array.isArray(remote.documents)) state.documents = remote.documents;
-          if (remote.awards) state.awards = remote.awards;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          renderAll();
-          if (!document.getElementById("docsModal").classList.contains("hidden")) {
-            renderDocsList();
-          }
+          renderActivitiesBoard();
         }
       });
     }
