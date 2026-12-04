@@ -6,6 +6,7 @@
   <title>Athlete Registration — IPS Sport Day Krungthonburi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
@@ -24,44 +25,38 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-             onerror="this.onerror=null; this.src='IPS logo.png';"
-             alt="IPS Logo"
-             class="w-10 h-10 rounded-full object-contain border border-pink-200 bg-white p-0.5 shadow-sm" />
-        <div>
-          <span class="font-extrabold bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent text-sm sm:text-base tracking-tight block leading-tight">IPS Sport Day Krungthonburi</span>
-          <span class="text-[11px] text-slate-400 font-medium hidden sm:block">Student Athlete & House Squad Registration</span>
-        </div>
-      </a>
+  <!-- Top Navigation Bar (Standard 8-Menu Layout matching medals.html) -->
+  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+               onerror="this.onerror=null; this.src='IPS logo.png';"
+               alt="IPS Logo"
+               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm" />
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-sm tracking-tight whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 3</span>
+            </div>
+            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate max-w-[200px]">Student Athlete & House Squad Registration</span>
+          </div>
+        </a>
 
-      <!-- Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-1 bg-pink-50/70 p-1 rounded-xl border border-pink-100">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Dashboard</a>
-        <a href="sports.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Sport List</a>
-        <a href="register.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm">Registration</a>
-        <a href="schedule.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Schedule & Bracket</a>
-        <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Results</a>
-        <a href="medals.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Medals</a>
-        <a href="awards.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-pink-600 hover:bg-white/80 transition">Medal Ceremony</a>
+        <!-- Multi-Page Navigation (8 Menus in Exact Order) -->
+        <nav id="topNavMenu" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+          <!-- Populated dynamically by role -->
+        </nav>
+
+        <!-- Auth Area -->
+        <div id="authArea" class="flex items-center gap-1.5 shrink-0"></div>
+      </div>
+
+      <!-- Mobile Menu Strip -->
+      <nav id="mobileNavMenu" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
+        <!-- Populated dynamically by role -->
       </nav>
-
-      <!-- Auth Area -->
-      <div id="authArea" class="flex items-center gap-2 shrink-0"></div>
-    </div>
-
-    <!-- Mobile Menu Strip -->
-    <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs">
-      <a href="index.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Dashboard</a>
-      <a href="sports.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Sport List</a>
-      <a href="register.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white">Registration</a>
-      <a href="schedule.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Schedule</a>
-      <a href="results.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Results</a>
-      <a href="medals.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Medals</a>
-      <a href="awards.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Ceremony</a>
     </div>
   </header>
 
@@ -72,7 +67,7 @@
     <div class="soft-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-extrabold">Module 2</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-extrabold">Module 2</span>
           <h1 class="font-extrabold text-slate-800 text-lg sm:text-xl">Athlete & House Squad Registration</h1>
         </div>
         <p class="text-xs text-slate-500 mt-1">
@@ -80,7 +75,7 @@
         </p>
       </div>
 
-      <button onclick="openRegisterModal('', '')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-extrabold text-xs shadow-sm shadow-pink-200 transition self-start lg:self-auto">
+      <button onclick="openRegisterModal('', '')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-extrabold text-xs shadow-sm transition self-start lg:self-auto">
         + Register Athlete / Squad
       </button>
     </div>
@@ -100,11 +95,11 @@
       <!-- Sport Filter + Search Bar -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-pink-100/70">
         <div class="flex flex-wrap items-center gap-2.5">
-          <select id="filterSport" onchange="renderBoard()" class="px-3.5 py-2 rounded-xl border border-pink-200 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
+          <select id="filterSport" onchange="renderBoard()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
             <option value="ALL">All Sport Events</option>
           </select>
 
-          <select id="filterGender" onchange="renderBoard()" class="px-3.5 py-2 rounded-xl border border-pink-200 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
+          <select id="filterGender" onchange="renderBoard()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
             <option value="ALL">All Genders</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
@@ -113,7 +108,7 @@
         </div>
 
         <div class="relative w-full sm:w-72">
-          <input id="searchAthlete" type="text" oninput="renderBoard()" placeholder="Search student name or @ips.ac.th..." class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-xs bg-white focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-100 font-medium">
+          <input id="searchAthlete" type="text" oninput="renderBoard()" placeholder="Search student name or @ips.ac.th..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100 font-medium">
         </div>
       </div>
     </section>
@@ -141,6 +136,7 @@
 
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
+    const SUPER_ADMIN_EMAILS = ["thepsintopskul.thananate@ips.ac.th"];
 
     const DEFAULT_HOUSES = [
       { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185" },
@@ -158,6 +154,9 @@
     let currentUser = null;
     try {
       currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      if (currentUser && SUPER_ADMIN_EMAILS.includes((currentUser.email || "").toLowerCase())) {
+        currentUser.role = "super_admin";
+      }
     } catch (e) { currentUser = null; }
 
     function normalizeHouse(h) {
@@ -191,7 +190,6 @@
       return raw.map(normalizeHouse).filter(Boolean);
     }
 
-    // Match house ID across legacy ("h-red") and new ("RED") formats
     function isSameHouse(regHouseId, houseObj) {
       if (!regHouseId || !houseObj) return false;
       const a = regHouseId.toString().toUpperCase().replace(/^H-/, "");
@@ -263,7 +261,7 @@
     }
 
     function isStaffUser(user) {
-      return user && ["admin", "pe_teacher", "teacher"].includes((user.role || "").toLowerCase());
+      return user && ["super_admin", "admin", "pe_teacher", "teacher"].includes((user.role || "").toLowerCase());
     }
 
     function canModifyRegistration(user, reg) {
@@ -283,25 +281,70 @@
       renderBoard();
     };
 
-    function renderAuthHeader() {
+    // Standard 8-Menu Navigation (Unified Rose-to-Amber Theme matching medals.html)
+    function renderStandardHeader() {
+      const publicMenus = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
+      ];
+
+      const fullMenus = [
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
+        { label: "Registration", href: "register.html", icon: "user-plus", active: true },
+        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", hover: "hover:text-purple-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
+        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
+      ];
+
+      const menus = currentUser ? fullMenus : publicMenus;
+
+      const buildLink = (m, isMobile = false) => {
+        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
+        if (m.active) {
+          return `
+            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+              <span>${m.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+            <span>${m.label}</span>
+          </a>
+        `;
+      };
+
+      document.getElementById("topNavMenu").innerHTML = menus.map(m => buildLink(m, false)).join("");
+      document.getElementById("mobileNavMenu").innerHTML = menus.map(m => buildLink(m, true)).join("");
+
       const authArea = document.getElementById("authArea");
       if (!currentUser) {
         authArea.innerHTML = `
-          <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
-            <span>Sign In on Dashboard</span>
+          <a href="index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+            <span>Sign In</span>
           </a>
         `;
       } else {
+        const roleLabel = (currentUser.role || "staff").replace("_", " ").toUpperCase();
+        const isSuper = currentUser.role === "super_admin";
         authArea.innerHTML = `
-          <div class="flex items-center gap-2 bg-pink-50 px-3 py-1.5 rounded-xl border border-pink-200">
+          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-xs font-extrabold text-slate-800 leading-none">${currentUser.name}</p>
-              <p class="text-[10px] font-bold text-pink-600 uppercase mt-0.5">${currentUser.role}</p>
+              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[100px]">${currentUser.name}</p>
+              <p class="text-[9px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <button onclick="handleSignOut()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-500 border border-pink-200 text-xs font-bold transition">Sign Out</button>
+            <button onclick="handleSignOut()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition">Exit</button>
           </div>
         `;
       }
+      if (window.lucide) lucide.createIcons();
     }
 
     function populateSportFilter() {
@@ -313,7 +356,6 @@
       if ([...select.options].some(o => o.value === prev)) select.value = prev;
     }
 
-    // Build house options for the selected sport inside the modal
     window.onModalSportChange = function() {
       const sportId = document.getElementById("modal-reg-sport").value;
       const houseSelect = document.getElementById("modal-reg-house");
@@ -339,7 +381,7 @@
           title: "Sign In Required (@ips.ac.th)",
           text: "Please sign in with your @ips.ac.th account on the Dashboard first to register athletes.",
           confirmButtonText: "Go to Dashboard Sign In",
-          confirmButtonColor: "#ec4899"
+          confirmButtonColor: "#e11d48"
         }).then(res => {
           if (res.isConfirmed) window.location.href = "index.html";
         });
@@ -388,7 +430,7 @@
       const houseSectionHtml = lockedHouseObj
         ? `
           <input type="hidden" id="modal-reg-house" value="${lockedHouseObj.id}" />
-          <div class="p-3 rounded-2xl bg-pink-50/70 border border-pink-200 flex items-center justify-between">
+          <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-4 h-4 rounded-full shrink-0 shadow-sm" style="background-color: ${lockedHouseObj.hex}"></span>
               <div>
@@ -396,7 +438,7 @@
                 <span class="font-extrabold text-slate-800 text-xs">${lockedHouseObj.colorName} — ${lockedHouseObj.name}</span>
               </div>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-white border border-pink-200 text-[10px] font-extrabold text-pink-600">Locked</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-rose-200 text-[10px] font-extrabold text-rose-600">Locked</span>
           </div>
         `
         : `
@@ -449,7 +491,7 @@
           </div>
         `,
         showCancelButton: true,
-        confirmButtonColor: "#ec4899",
+        confirmButtonColor: "#e11d48",
         confirmButtonText: "Confirm Registration",
         cancelButtonText: "Cancel",
         width: 500,
@@ -580,7 +622,7 @@
     };
 
     window.renderBoard = function() {
-      renderAuthHeader();
+      renderStandardHeader();
       const houses = getHouses();
       const regs = state.registrations || [];
 
@@ -590,7 +632,7 @@
         const isSelected = activeHouseTab !== "ALL" && isSameHouse(activeHouseTab, h);
         return `
           <button type="button" onclick="setHouseTab('${isSelected ? "ALL" : h.id}')"
-            class="soft-card p-4 text-left border-t-4 transition hover:-translate-y-0.5 ${isSelected ? "ring-2 ring-pink-400 bg-white" : ""}"
+            class="soft-card p-4 text-left border-t-4 transition hover:-translate-y-0.5 ${isSelected ? "ring-2 ring-rose-400 bg-white" : ""}"
             style="border-top-color: ${h.hex}">
             <div class="flex items-center justify-between">
               <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800">
@@ -607,14 +649,14 @@
 
       // 2. House Tabs Strip
       const tabsHtml = [
-        `<button type="button" onclick="setHouseTab('ALL')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0 transition ${activeHouseTab === "ALL" ? "bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm" : "bg-pink-50/70 text-slate-600 hover:bg-pink-100"}">
+        `<button type="button" onclick="setHouseTab('ALL')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0 transition ${activeHouseTab === "ALL" ? "bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}">
           All Houses (${houses.length})
         </button>`
       ].concat(houses.map(h => {
         const active = activeHouseTab !== "ALL" && isSameHouse(activeHouseTab, h);
         return `
           <button type="button" onclick="setHouseTab('${h.id}')"
-            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0 border transition ${active ? "bg-white border-pink-400 text-slate-900 shadow-sm ring-2 ring-pink-200" : "bg-white/70 border-pink-100 text-slate-600 hover:bg-white"}">
+            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0 border transition ${active ? "bg-white border-rose-400 text-slate-900 shadow-sm ring-2 ring-rose-200" : "bg-white/70 border-slate-200 text-slate-600 hover:bg-white"}">
             <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${h.hex}"></span>
             <span>${h.colorName} (${h.name})</span>
           </button>
@@ -664,7 +706,7 @@
               : "grid-cols-1 md:grid-cols-2 xl:grid-cols-4";
 
         const houseCardsHtml = visibleHouses.length === 0
-          ? `<div class="col-span-full py-6 text-center text-xs text-slate-400 bg-pink-50/40 rounded-2xl border border-dashed border-pink-200">The selected house is not participating in this sport event.</div>`
+          ? `<div class="col-span-full py-6 text-center text-xs text-slate-400 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200">The selected house is not participating in this sport event.</div>`
           : visibleHouses.map(h => {
               let houseRegs = regs.filter(r => r.sportId === sp.id && isSameHouse(r.houseId, h));
               if (searchQ) {
@@ -682,7 +724,7 @@
                 const canEdit = canModifyRegistration(currentUser, r);
                 const isStaff = isStaffUser(currentUser);
                 return `
-                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-pink-100/80 text-xs">
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-100 text-xs">
                     <div class="min-w-0 pr-2">
                       <div class="flex items-center gap-1.5">
                         <span class="font-extrabold text-slate-800 truncate">${r.athleteName}</span>
@@ -704,9 +746,9 @@
               }).join("");
 
               return `
-                <div class="rounded-2xl border border-pink-100 bg-pink-50/35 p-4 flex flex-col justify-between">
+                <div class="rounded-2xl border border-slate-200/80 bg-slate-50/40 p-4 flex flex-col justify-between">
                   <div>
-                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-pink-100">
+                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">
                       <div class="flex items-center gap-2 min-w-0">
                         <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: ${h.hex}"></span>
                         <div class="min-w-0">
@@ -715,7 +757,7 @@
                         </div>
                       </div>
                       <button type="button" onclick="openRegisterModal('${sp.id}', '${h.id}')"
-                        class="px-3 py-1 rounded-xl bg-white hover:bg-pink-500 text-pink-600 hover:text-white border border-pink-200 text-[11px] font-extrabold transition shrink-0 shadow-sm">
+                        class="px-3 py-1 rounded-xl bg-white hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-[11px] font-extrabold transition shrink-0 shadow-sm">
                         + Join
                       </button>
                     </div>
@@ -726,14 +768,14 @@
                         <span>Main: <strong class="text-purple-700">${mainCount}/${maxMain}</strong></span>
                         <span>Reserve: <strong class="text-amber-700">${resCount}/${maxRes}</strong></span>
                       </div>
-                      <div class="w-full h-1.5 bg-white rounded-full overflow-hidden border border-pink-100">
+                      <div class="w-full h-1.5 bg-white rounded-full overflow-hidden border border-slate-200">
                         <div class="h-full rounded-full transition-all" style="width: ${pct}%; background-color: ${h.hex}"></div>
                       </div>
                     </div>
 
                     <!-- Athlete List -->
                     <div class="space-y-1.5 max-h-52 overflow-y-auto pr-0.5">
-                      ${playerRowsHtml || `<p class="text-[11px] text-slate-400 italic py-4 text-center bg-white/60 rounded-xl border border-dashed border-pink-100">No athletes registered yet</p>`}
+                      ${playerRowsHtml || `<p class="text-[11px] text-slate-400 italic py-4 text-center bg-white/60 rounded-xl border border-dashed border-slate-200">No athletes registered yet</p>`}
                     </div>
                   </div>
                 </div>
@@ -744,7 +786,7 @@
           <div class="soft-card p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-100 via-purple-100 to-sky-100 border border-pink-200/70 flex items-center justify-center text-2xl shrink-0">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-100 via-amber-100 to-orange-100 border border-rose-200/70 flex items-center justify-center text-2xl shrink-0">
                   ${getSportIcon(sp)}
                 </div>
                 <div>
@@ -761,7 +803,7 @@
               </div>
 
               <button type="button" onclick="openRegisterModal('${sp.id}', '${activeHouseTab !== "ALL" ? activeHouseTab : ""}')"
-                class="px-4 py-2 rounded-xl bg-purple-100 hover:bg-purple-200/80 text-purple-700 border border-purple-200 text-xs font-extrabold transition">
+                class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition">
                 + Register for ${sp.name}
               </button>
             </div>
