@@ -6,6 +6,7 @@
   <title>IPS Sport Day Krungthonburi — Official Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
@@ -40,56 +41,55 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand -->
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-             onerror="this.onerror=null; this.src='IPS logo.png';"
-             alt="IPS Logo"
-             class="w-10 h-10 rounded-full object-contain border border-pink-200 bg-white p-0.5 shadow-sm" />
-        <div>
-          <span class="font-extrabold bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent text-sm sm:text-base tracking-tight block leading-tight">IPS Sport Day Krungthonburi</span>
-          <span class="text-[11px] text-slate-400 font-medium hidden sm:block">Official House Standings & Live Tournament Portal</span>
-        </div>
-      </a>
+  <!-- Top Navigation Bar (Standard 8-Menu Layout matching medals.html) -->
+  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand -->
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+               onerror="this.onerror=null; this.src='IPS logo.png';"
+               alt="IPS Logo"
+               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm" />
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-sm tracking-tight whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 1</span>
+            </div>
+            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate max-w-[200px]">Official House Standings & Live Portal</span>
+          </div>
+        </a>
 
-      <!-- Dynamic Navigation Menu -->
-      <nav id="topNavLinks" class="hidden lg:flex items-center gap-1 bg-pink-50/70 p-1 rounded-xl border border-pink-100">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm">Dashboard</a>
-        <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Results</a>
-        <a href="medals.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">Medals</a>
-        <a href="mvp.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/80">MVP</a>
-      </nav>
+        <!-- Dynamic Navigation Menu (8 Menus in Exact Order) -->
+        <nav id="topNavLinks" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+          <!-- Populated dynamically by role -->
+        </nav>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span>Staff Sheet</span>
-        </button>
-
-        <button id="btnDocsGuidelines" onclick="openDocsModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-          <span>Documents / Guidelines</span>
-        </button>
-
-        <div id="authArea">
-          <button onclick="handleSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
-            <span class="w-4 h-4 rounded-full bg-white text-pink-500 flex items-center justify-center font-black text-[10px]">G</span>
-            <span>Sign In (@ips.ac.th)</span>
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnStaffSheet" onclick="openStaffModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition whitespace-nowrap" title="Staff Directory & Duty Sheet">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+            <span class="hidden xl:inline">Staff Sheet</span>
           </button>
+
+          <button id="btnDocsGuidelines" onclick="openDocsModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition whitespace-nowrap" title="Documents & Duties Guidelines">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span class="hidden xl:inline">Docs</span>
+          </button>
+
+          <div id="authArea">
+            <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+              <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
+              <span>Sign In (@ips.ac.th)</span>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Mobile Menu Strip -->
-    <div id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs">
-      <a href="index.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white">Dashboard</a>
-      <a href="results.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Results</a>
-      <a href="medals.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">Medals</a>
-      <a href="mvp.html" class="px-3 py-1.5 rounded-lg font-bold shrink-0 bg-white text-slate-600 border border-pink-100">MVP</a>
+      <!-- Mobile Menu Strip -->
+      <nav id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
+        <!-- Populated dynamically by role -->
+      </nav>
     </div>
   </header>
 
@@ -115,7 +115,7 @@
     <!-- Access Mode & Login Portal Banner -->
     <div class="soft-card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div id="modeIconWrap" class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+        <div id="modeIconWrap" class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div>
@@ -137,8 +137,8 @@
         <a href="mvp.html" class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-pink-100 hover:bg-pink-200/80 text-pink-700 border border-pink-200 text-xs font-extrabold transition">
           👑 MVP Leaderboard
         </a>
-        <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
-          <span class="w-4 h-4 rounded-full bg-white text-pink-500 flex items-center justify-center font-black text-[10px]">G</span>
+        <button id="btnBannerSignIn" onclick="handleSignIn()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition">
+          <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
           <span>Staff / Student Sign In</span>
         </button>
       </div>
@@ -147,7 +147,7 @@
     <!-- Staff / Student Quick Module Launcher -->
     <section id="staffModulesSection" class="hidden space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Internal Tournament Modules (@ips.ac.th Authorized)</h3>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Internal Tournament Modules (@ips.ac.th Authorized)</h3>
         <div class="flex items-center gap-2 flex-wrap">
           <button onclick="openDocsModal()" class="px-3 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[11px] font-extrabold transition">
             📄 Documents & Duties Guidelines (<span id="docBadgeCount">0</span>)
@@ -165,7 +165,7 @@
             ⚠️ Reset All Data
           </button>
 
-          <span id="staffRoleTag" class="text-xs font-bold text-pink-600"></span>
+          <span id="staffRoleTag" class="text-xs font-bold text-rose-600"></span>
         </div>
       </div>
 
@@ -222,19 +222,19 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-pink-400 animate-pulse"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
             <h3 class="font-extrabold text-slate-800 text-base">Today's Matches & Live Schedule</h3>
-            <span id="todayDateBadge" class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[11px] font-bold"></span>
+            <span id="todayDateBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold"></span>
           </div>
           <p class="text-xs text-slate-500 mt-0.5">Live fixture list, venues, and real-time match scores</p>
         </div>
 
         <div class="flex items-center gap-2">
-          <div class="bg-pink-50 p-1 rounded-xl flex items-center text-xs font-bold border border-pink-100">
-            <button id="btnFilterToday" onclick="setMatchFilter('today')" class="px-3 py-1.5 rounded-lg bg-white text-pink-600 shadow-sm transition">Today</button>
-            <button id="btnFilterAll" onclick="setMatchFilter('all')" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-pink-600 transition">All Fixtures</button>
+          <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-bold border border-slate-200">
+            <button id="btnFilterToday" onclick="setMatchFilter('today')" class="px-3 py-1.5 rounded-lg bg-white text-rose-600 shadow-sm transition">Today</button>
+            <button id="btnFilterAll" onclick="setMatchFilter('all')" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 transition">All Fixtures</button>
           </div>
-          <a href="results.html" class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200/80 text-purple-700 border border-purple-200 text-xs font-extrabold transition">
+          <a href="results.html" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition">
             All Results →
           </a>
         </div>
@@ -261,7 +261,7 @@
         <div>
           <p class="text-xs font-bold uppercase tracking-wider text-amber-500">Current House Leader</p>
           <p id="kpiLeaderName" class="text-lg font-extrabold text-slate-800 mt-1">TBD</p>
-          <p id="kpiLeaderPts" class="text-xs text-pink-600 font-bold mt-0.5">0 Total Points</p>
+          <p id="kpiLeaderPts" class="text-xs text-rose-600 font-bold mt-0.5">0 Total Points</p>
         </div>
         <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-extrabold text-lg">👑</div>
       </div>
@@ -284,7 +284,7 @@
             <h3 class="font-extrabold text-slate-800 text-base">House Standings & Event Medals</h3>
             <p class="text-xs text-slate-500">Counted per Sport Event (Gold = 3 pts • Silver = 2 pts • Bronze = 1 pt)</p>
           </div>
-          <a href="medals.html" class="text-xs font-bold text-pink-600 hover:underline">Full Medal Breakdown →</a>
+          <a href="medals.html" class="text-xs font-bold text-rose-600 hover:underline">Full Medal Breakdown →</a>
         </div>
         <div class="h-72">
           <canvas id="houseBarChart"></canvas>
@@ -372,7 +372,7 @@
             <div class="flex-1">
               <input type="url" id="docUrlInput" placeholder="Or paste Google Drive / OneDrive share link (optional if file selected)" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-slate-700" />
             </div>
-            <button type="submit" id="btnSubmitDoc" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-extrabold shadow-sm shadow-pink-200 transition shrink-0">
+            <button type="submit" id="btnSubmitDoc" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-extrabold shadow-sm transition shrink-0">
               ⬆ Upload Document
             </button>
           </div>
@@ -819,38 +819,48 @@
       renderAll();
     };
 
+    // Standard 8-Menu Navigation (Unified Rose-to-Amber Theme matching medals.html)
     function renderNavigation() {
       const publicMenus = [
-        { label: "Dashboard", href: "index.html", active: true },
-        { label: "Results", href: "results.html", active: false },
-        { label: "Medals", href: "medals.html", active: false },
-        { label: "MVP", href: "mvp.html", active: false }
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", active: true },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" }
       ];
 
       const fullMenus = [
-        { label: "Dashboard", href: "index.html", active: true },
-        { label: "Sport List", href: "sports.html", active: false },
-        { label: "Registration", href: "register.html", active: false },
-        { label: "Schedule & Bracket", href: "schedule.html", active: false },
-        { label: "Results", href: "results.html", active: false },
-        { label: "Medals", href: "medals.html", active: false },
-        { label: "MVP", href: "mvp.html", active: false },
-        { label: "Medal Ceremony", href: "awards.html", active: false }
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", active: true },
+        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
+        { label: "Registration", href: "register.html", icon: "user-plus", hover: "hover:text-sky-600" },
+        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", hover: "hover:text-purple-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", hover: "hover:text-pink-600" },
+        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
       ];
 
       const menus = currentUser ? fullMenus : publicMenus;
 
-      document.getElementById("topNavLinks").innerHTML = menus.map(m => `
-        <a href="${m.href}" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${m.active ? "bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm" : "text-slate-600 hover:text-pink-600 hover:bg-white/80"}">
-          ${m.label}
-        </a>
-      `).join("");
+      const buildLink = (m, isMobile = false) => {
+        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
+        if (m.active) {
+          return `
+            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+              <span>${m.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+            <span>${m.label}</span>
+          </a>
+        `;
+      };
 
-      document.getElementById("mobileNavLinks").innerHTML = menus.map(m => `
-        <a href="${m.href}" class="px-3 py-1.5 rounded-lg font-bold shrink-0 ${m.active ? "bg-gradient-to-r from-pink-400 to-purple-400 text-white" : "bg-white text-slate-600 border border-pink-100"}">
-          ${m.label}
-        </a>
-      `).join("");
+      document.getElementById("topNavLinks").innerHTML = menus.map(m => buildLink(m, false)).join("");
+      document.getElementById("mobileNavLinks").innerHTML = menus.map(m => buildLink(m, true)).join("");
     }
 
     function renderTodayMatches() {
@@ -861,11 +871,11 @@
       const btnToday = document.getElementById("btnFilterToday");
       const btnAll = document.getElementById("btnFilterAll");
       if (matchFilterMode === "today") {
-        btnToday.className = "px-3 py-1.5 rounded-lg bg-white text-pink-600 shadow-sm transition";
-        btnAll.className = "px-3 py-1.5 rounded-lg text-slate-500 hover:text-pink-600 transition";
+        btnToday.className = "px-3 py-1.5 rounded-lg bg-white text-rose-600 shadow-sm transition";
+        btnAll.className = "px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 transition";
       } else {
-        btnAll.className = "px-3 py-1.5 rounded-lg bg-white text-pink-600 shadow-sm transition";
-        btnToday.className = "px-3 py-1.5 rounded-lg text-slate-500 hover:text-pink-600 transition";
+        btnAll.className = "px-3 py-1.5 rounded-lg bg-white text-rose-600 shadow-sm transition";
+        btnToday.className = "px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 transition";
       }
 
       const allMatches = state.matches || [];
@@ -882,7 +892,7 @@
       const grid = document.getElementById("todayMatchesGrid");
       if (!displayList || displayList.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full py-8 text-center bg-pink-50/40 rounded-2xl border border-dashed border-pink-200">
+          <div class="col-span-full py-8 text-center bg-slate-50/60 rounded-2xl border border-dashed border-slate-200">
             <p class="text-sm font-bold text-slate-600">No matches scheduled yet</p>
             <p class="text-xs text-slate-400 mt-1">Once PE teachers generate brackets in Schedule & Bracket, today's games will appear here automatically.</p>
           </div>
@@ -1013,12 +1023,12 @@
         else btnEditNotice.classList.add("hidden");
 
         authArea.innerHTML = `
-          <div class="flex items-center gap-2 bg-pink-50 px-3 py-1.5 rounded-xl border border-pink-200">
+          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-xs font-extrabold text-slate-800 leading-none">${currentUser.name}</p>
-              <p class="text-[10px] font-extrabold ${superAdmin ? "text-amber-600" : "text-pink-600"} uppercase mt-0.5">${roleLabel}</p>
+              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[100px]">${currentUser.name}</p>
+              <p class="text-[9px] font-extrabold ${superAdmin ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <button onclick="handleSignOut()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-500 border border-pink-200 text-xs font-bold transition">Sign Out</button>
+            <button onclick="handleSignOut()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition" title="Sign Out">Exit</button>
           </div>
         `;
       } else {
@@ -1038,8 +1048,8 @@
         document.getElementById("modeDesc").textContent = "Public visitors can view today's schedule, live results, house standings, and MVP rankings. Teachers & students sign in with @ips.ac.th to unlock management menus.";
 
         authArea.innerHTML = `
-          <button onclick="handleSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
-            <span class="w-4 h-4 rounded-full bg-white text-pink-500 flex items-center justify-center font-black text-[10px]">G</span>
+          <button onclick="handleSignIn()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+            <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[10px]">G</span>
             <span>Sign In (@ips.ac.th)</span>
           </button>
         `;
@@ -1105,6 +1115,7 @@
       `).join("");
 
       renderChart(rankedHouses);
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderChart(rankedHouses) {
