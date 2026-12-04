@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MVP & Athlete Leaderboard — IPS Sport Day Krungthonburi</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
@@ -20,35 +21,45 @@
       border: 1px solid rgba(251, 207, 232, 0.65);
     }
     .crown-glow {
-      box-shadow: 0 10px 30px -5px rgba(244, 114, 182, 0.22), 0 6px 16px -4px rgba(192, 132, 252, 0.18);
+      box-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.14), 0 6px 16px -4px rgba(217, 119, 6, 0.12);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
-             onerror="this.onerror=null; this.src='IPS logo.png';"
-             alt="IPS Logo"
-             class="w-10 h-10 rounded-full object-contain border border-pink-200 bg-white p-0.5 shadow-sm" />
-        <div>
-          <span class="font-extrabold bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent text-sm sm:text-base tracking-tight block leading-tight">IPS Sport Day Krungthonburi</span>
-          <span class="text-[11px] text-slate-400 font-medium hidden sm:block">MVP Rankings & Multi-Sport Athlete Analytics</span>
-        </div>
-      </a>
+  <!-- Top Navigation Bar (Standard 8-Menu Layout matching medals.html) -->
+  <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
+               onerror="this.onerror=null; this.src='IPS logo.png';"
+               alt="IPS Logo"
+               class="w-10 h-10 rounded-2xl object-contain border border-slate-200/80 bg-white p-0.5 shadow-sm" />
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-sm tracking-tight whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menu 7</span>
+            </div>
+            <span class="text-[10px] text-slate-500 font-medium hidden sm:block leading-none truncate max-w-[200px]">MVP Rankings & Multi-Sport Athlete Analytics</span>
+          </div>
+        </a>
 
-      <!-- Dynamic Navigation Menu -->
-      <nav id="topNavLinks" class="hidden lg:flex items-center gap-1 bg-pink-50/70 p-1 rounded-xl border border-pink-100"></nav>
+        <!-- Multi-Page Navigation (8 Menus in Exact Order) -->
+        <nav id="topNavLinks" class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+          <!-- Populated dynamically by role -->
+        </nav>
 
-      <!-- Auth Area -->
-      <div id="authArea" class="flex items-center gap-2 shrink-0"></div>
+        <!-- Auth Area -->
+        <div id="authArea" class="flex items-center gap-1.5 shrink-0"></div>
+      </div>
+
+      <!-- Mobile Menu Strip -->
+      <nav id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-200/70 text-xs">
+        <!-- Populated dynamically by role -->
+      </nav>
     </div>
-
-    <!-- Mobile Menu Strip -->
-    <div id="mobileNavLinks" class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-pink-100 bg-pink-50/40 text-xs"></div>
   </header>
 
   <!-- Main Content -->
@@ -67,11 +78,11 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <select id="filterHouse" onchange="renderAll()" class="px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
+        <select id="filterHouse" onchange="renderAll()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
           <option value="ALL">All Houses</option>
         </select>
 
-        <select id="filterYear" onchange="renderAll()" class="px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
+        <select id="filterYear" onchange="renderAll()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
           <option value="ALL">All Year Groups</option>
         </select>
       </div>
@@ -84,16 +95,16 @@
 
     <!-- Category Tabs -->
     <div class="soft-card p-3 flex items-center gap-2 overflow-x-auto">
-      <button type="button" id="tab_overall" onclick="setActiveTab('overall')" class="px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm transition">
+      <button type="button" id="tab_overall" onclick="setActiveTab('overall')" class="px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm transition">
         👑 Overall Grand MVP
       </button>
-      <button type="button" id="tab_year" onclick="setActiveTab('year')" class="px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-pink-50/70 text-slate-600 hover:bg-pink-100 transition">
+      <button type="button" id="tab_year" onclick="setActiveTab('year')" class="px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
         🎓 MVP by Year Group
       </button>
-      <button type="button" id="tab_house" onclick="setActiveTab('house')" class="px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-pink-50/70 text-slate-600 hover:bg-pink-100 transition">
+      <button type="button" id="tab_house" onclick="setActiveTab('house')" class="px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
         🎨 MVP by House
       </button>
-      <button type="button" id="tab_multisport" onclick="setActiveTab('multisport')" class="px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-pink-50/70 text-slate-600 hover:bg-pink-100 transition">
+      <button type="button" id="tab_multisport" onclick="setActiveTab('multisport')" class="px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
         🔥 Most Sports Entered
       </button>
     </div>
@@ -121,6 +132,7 @@
 
     const STORAGE_KEY = "ips_sportday_krungthonburi_v2";
     const USER_KEY = "ips_sportday_user_v2";
+    const SUPER_ADMIN_EMAILS = ["thepsintopskul.thananate@ips.ac.th"];
 
     const DEFAULT_HOUSES = [
       { id: "RED", name: "VASCO DA GAMA", colorName: "RED", hex: "#fb7185" },
@@ -138,6 +150,9 @@
     let currentUser = null;
     try {
       currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      if (currentUser && SUPER_ADMIN_EMAILS.includes((currentUser.email || "").toLowerCase())) {
+        currentUser.role = "super_admin";
+      }
     } catch (e) { currentUser = null; }
 
     function normalizeHouse(h, idx = 0) {
@@ -210,8 +225,8 @@
         const btn = document.getElementById(`tab_${t}`);
         if (!btn) return;
         btn.className = (t === tab)
-          ? "px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm transition"
-          : "px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-pink-50/70 text-slate-600 hover:bg-pink-100 transition";
+          ? "px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm transition"
+          : "px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
       });
       renderTabContent();
     };
@@ -222,57 +237,70 @@
       renderAll();
     };
 
+    // Standard 8-Menu Navigation (Unified Rose-to-Amber Theme matching medals.html)
     function renderNavigation() {
       const publicMenus = [
-        { label: "Dashboard", href: "index.html", active: false },
-        { label: "Results", href: "results.html", active: false },
-        { label: "Medals", href: "medals.html", active: false },
-        { label: "MVP Leaderboard", href: "mvp.html", active: true }
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", active: true }
       ];
 
       const fullMenus = [
-        { label: "Dashboard", href: "index.html", active: false },
-        { label: "Sport List", href: "sports.html", active: false },
-        { label: "Registration", href: "register.html", active: false },
-        { label: "Schedule & Bracket", href: "schedule.html", active: false },
-        { label: "Results", href: "results.html", active: false },
-        { label: "Medals", href: "medals.html", active: false },
-        { label: "MVP", href: "mvp.html", active: true },
-        { label: "Ceremony", href: "awards.html", active: false }
+        { label: "Dashboard", href: "index.html", icon: "layout-dashboard", hover: "hover:text-indigo-600" },
+        { label: "Sport List", href: "sports.html", icon: "trophy", hover: "hover:text-indigo-600" },
+        { label: "Registration", href: "register.html", icon: "user-plus", hover: "hover:text-sky-600" },
+        { label: "Schedule & Bracket", href: "schedule.html", icon: "git-fork", hover: "hover:text-purple-600" },
+        { label: "Results", href: "results.html", icon: "check-circle-2", hover: "hover:text-amber-600" },
+        { label: "Medals", href: "medals.html", icon: "medal", hover: "hover:text-rose-600" },
+        { label: "MVP", href: "mvp.html", icon: "crown", active: true },
+        { label: "Medal Ceremony", href: "awards.html", icon: "award", hover: "hover:text-emerald-600" }
       ];
 
       const menus = currentUser ? fullMenus : publicMenus;
 
-      document.getElementById("topNavLinks").innerHTML = menus.map(m => `
-        <a href="${m.href}" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${m.active ? "bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-sm" : "text-slate-600 hover:text-pink-600 hover:bg-white/80"}">
-          ${m.label}
-        </a>
-      `).join("");
+      const buildLink = (m, isMobile = false) => {
+        const sizeClass = isMobile ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-[11px] xl:text-xs";
+        if (m.active) {
+          return `
+            <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
+              <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+              <span>${m.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${m.href}" class="flex items-center gap-1.5 ${sizeClass} rounded-xl font-semibold text-slate-600 ${m.hover} hover:bg-white/80 transition whitespace-nowrap shrink-0">
+            <i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>
+            <span>${m.label}</span>
+          </a>
+        `;
+      };
 
-      document.getElementById("mobileNavLinks").innerHTML = menus.map(m => `
-        <a href="${m.href}" class="px-3 py-1.5 rounded-lg font-bold shrink-0 ${m.active ? "bg-gradient-to-r from-pink-400 to-purple-400 text-white" : "bg-white text-slate-600 border border-pink-100"}">
-          ${m.label}
-        </a>
-      `).join("");
+      document.getElementById("topNavLinks").innerHTML = menus.map(m => buildLink(m, false)).join("");
+      document.getElementById("mobileNavLinks").innerHTML = menus.map(m => buildLink(m, true)).join("");
 
       const authArea = document.getElementById("authArea");
       if (!currentUser) {
         authArea.innerHTML = `
-          <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-sm shadow-pink-200 transition">
-            <span>Sign In (@ips.ac.th)</span>
+          <a href="index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+            <span>Sign In</span>
           </a>
         `;
       } else {
+        const roleLabel = (currentUser.role || "staff").replace("_", " ").toUpperCase();
+        const isSuper = currentUser.role === "super_admin";
         authArea.innerHTML = `
-          <div class="flex items-center gap-2 bg-pink-50 px-3 py-1.5 rounded-xl border border-pink-200">
+          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-xs font-extrabold text-slate-800 leading-none">${currentUser.name}</p>
-              <p class="text-[10px] font-bold text-pink-600 uppercase mt-0.5">${currentUser.role}</p>
+              <p class="text-[10px] font-extrabold text-slate-800 leading-none truncate max-w-[100px]">${currentUser.name}</p>
+              <p class="text-[9px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <button onclick="handleSignOut()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-500 border border-pink-200 text-xs font-bold transition">Sign Out</button>
+            <button onclick="handleSignOut()" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-[10px] font-extrabold transition">Exit</button>
           </div>
         `;
       }
+      if (window.lucide) lucide.createIcons();
     }
 
     function populateFilters() {
@@ -299,15 +327,14 @@
       const sports = state.sports || [];
       const matches = (state.matches || []).filter(m => m.status === "Confirmed");
 
-      // Map sportId -> { houseId: { wins, played } }
       const sportHouseRecord = {};
       matches.forEach(m => {
         const sid = m.sportId;
         if (!sid) return;
         if (!sportHouseRecord[sid]) sportHouseRecord[sid] = {};
 
-        const hA = findHouseObj(m.teamA || m.houseA);
-        const hB = findHouseObj(m.teamB || m.houseB);
+        const hA = findHouseObj(m.teamA || m.houseA || m.houseAId);
+        const hB = findHouseObj(m.teamB || m.houseB || m.houseBId);
         const sA = parseFloat(m.scoreA);
         const sB = parseFloat(m.scoreB);
 
@@ -326,7 +353,6 @@
         }
       });
 
-      // Group registrations by athleteEmail (or fallback athleteName)
       const athleteMap = {};
 
       regs.forEach(r => {
@@ -364,15 +390,13 @@
             roleType: r.roleType || "Main"
           });
 
-          // Add match wins & played for this athlete's house in this sport
           const rec = sportHouseRecord[sportObj.id]?.[houseObj.id];
           if (rec) {
             ath.matchesPlayed += rec.played;
             ath.matchesWon += rec.wins;
           }
 
-          // Add medal standings if confirmed for this sport
-          const allowMedal = r.roleType === "Main" || sportObj.includeReserves !== false;
+          const allowMedal = r.roleType === "Main" || (sportObj.includeReserves !== false && sportObj.includeReserveMedals !== false);
           if (allowMedal && sportObj.standings) {
             if (isSameHouse(sportObj.standings.gold, houseObj)) {
               ath.goldCount += 1;
@@ -388,15 +412,12 @@
         }
       });
 
-      // Finalize scores for each athlete
       return Object.values(athleteMap).map(ath => {
         const sportsCount = ath.sportsList.length;
         const winRate = ath.matchesPlayed > 0
           ? Math.round((ath.matchesWon / ath.matchesPlayed) * 100)
           : 0;
 
-        // Weighted MVP Index:
-        // (Sports Entered * 25) + (Win Rate % * 0.5) + (Matches Won * 10) + (Medal Points * 15)
         const mvpScore = Math.round(
           (sportsCount * 25) +
           (winRate * 0.5) +
@@ -428,26 +449,22 @@
     function renderHighlightCards(athletes) {
       const grid = document.getElementById("highlightMvpGrid");
 
-      // 1. Overall Grand MVP
       const overallSorted = [...athletes].sort((a, b) => b.mvpScore - a.mvpScore || b.winRate - a.winRate || b.sportsCount - a.sportsCount);
       const grandMvp = overallSorted[0];
 
-      // 2. Most Sports Entered
       const multiSorted = [...athletes].sort((a, b) => b.sportsCount - a.sportsCount || b.winRate - a.winRate || b.mvpScore - a.mvpScore);
       const ironMvp = multiSorted[0];
 
-      // 3. Highest Win Average (min 1 match played, fallback to top overall)
       const winSorted = [...athletes].sort((a, b) => b.winRate - a.winRate || b.matchesWon - a.matchesWon || b.sportsCount - a.sportsCount);
       const winMvp = winSorted[0];
 
-      // 4. Top Medal Earner
       const medalSorted = [...athletes].sort((a, b) => b.medalPoints - a.medalPoints || b.goldCount - a.goldCount || b.mvpScore - a.mvpScore);
       const medalMvp = medalSorted[0];
 
       const cards = [
         {
           badge: "👑 Grand Overall MVP",
-          badgeCls: "bg-gradient-to-r from-pink-400 to-purple-400 text-white",
+          badgeCls: "bg-gradient-to-r from-rose-600 to-amber-600 text-white",
           athlete: grandMvp,
           metric: grandMvp ? `${grandMvp.mvpScore} MVP Pts` : "0 Pts",
           subMetric: grandMvp ? `${grandMvp.sportsCount} Sports • ${grandMvp.winRate}% Win Avg` : "No athletes yet"
@@ -494,8 +511,8 @@
               `}
             </div>
 
-            <div class="pt-3 border-t border-pink-100">
-              <p class="text-lg font-black text-purple-600 leading-tight">${c.metric}</p>
+            <div class="pt-3 border-t border-slate-100">
+              <p class="text-lg font-black text-rose-600 leading-tight">${c.metric}</p>
               <p class="text-[11px] font-semibold text-slate-500 mt-0.5 truncate">${c.subMetric}</p>
             </div>
           </div>
@@ -510,18 +527,18 @@
         : `#${rank}`;
 
       const sportTags = a.sportsList.map(s =>
-        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-pink-50 border border-pink-100 text-[10px] font-bold text-slate-700">${s.icon} ${s.name}</span>`
+        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50/70 border border-rose-100 text-[10px] font-bold text-slate-700">${s.icon} ${s.name}</span>`
       ).join(" ");
 
       return `
-        <tr class="hover:bg-pink-50/40 transition">
+        <tr class="hover:bg-rose-50/30 transition">
           <td class="py-3 px-4 font-extrabold text-slate-700 whitespace-nowrap">${rankBadge}</td>
           <td class="py-3 px-4">
             <p class="font-extrabold text-slate-800 text-xs">${a.name}</p>
             <p class="text-[10px] text-slate-400">${a.email || a.yearGroup}</p>
           </td>
           <td class="py-3 px-4 whitespace-nowrap">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-pink-100 text-[11px] font-extrabold text-slate-700">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-slate-700">
               <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${a.house.hex}"></span>
               <span>${a.house.colorName}</span>
             </span>
@@ -539,7 +556,7 @@
             🥇${a.goldCount} 🥈${a.silverCount} 🥉${a.bronzeCount}
           </td>
           <td class="py-3 px-4 text-right whitespace-nowrap">
-            <span class="px-3 py-1 rounded-xl bg-purple-100 text-purple-700 font-black text-xs">${a.mvpScore} pts</span>
+            <span class="px-3 py-1 rounded-xl bg-rose-100 text-rose-700 font-black text-xs">${a.mvpScore} pts</span>
           </td>
         </tr>
       `;
@@ -560,22 +577,21 @@
         return;
       }
 
-      // TAB 1: OVERALL GRAND MVP
       if (activeTab === "overall") {
         const sorted = [...athletes].sort((a, b) => b.mvpScore - a.mvpScore || b.winRate - a.winRate || b.sportsCount - a.sportsCount);
         area.innerHTML = `
           <div class="soft-card overflow-hidden">
-            <div class="p-5 border-b border-pink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-pink-50/40">
+            <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-rose-50/40">
               <div>
                 <h2 class="font-extrabold text-slate-800 text-base">👑 Overall Grand MVP Leaderboard</h2>
                 <p class="text-xs text-slate-500">Ranked by combined multi-sport participation, overall win rate, and medal points</p>
               </div>
-              <span class="text-xs font-extrabold text-purple-600">${sorted.length} Ranked Athletes</span>
+              <span class="text-xs font-extrabold text-rose-600">${sorted.length} Ranked Athletes</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr class="border-b border-pink-100 text-[10px] font-extrabold uppercase text-slate-400 bg-white">
+                  <tr class="border-b border-slate-100 text-[10px] font-extrabold uppercase text-slate-400 bg-white">
                     <th class="py-3 px-4">Rank</th>
                     <th class="py-3 px-4">Athlete</th>
                     <th class="py-3 px-4">House</th>
@@ -587,7 +603,7 @@
                     <th class="py-3 px-4 text-right">MVP Score</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-pink-50">
+                <tbody class="divide-y divide-slate-100">
                   ${sorted.map((a, idx) => renderAthleteRow(a, idx + 1, "mvpScore")).join("")}
                 </tbody>
               </table>
@@ -597,7 +613,6 @@
         return;
       }
 
-      // TAB 2: MVP BY YEAR GROUP
       if (activeTab === "year") {
         const groups = {};
         athletes.forEach(a => {
@@ -620,14 +635,13 @@
               return `
                 <div class="soft-card p-5 space-y-4">
                   <div class="flex items-center justify-between">
-                    <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold">🎓 ${y} MVP</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">🎓 ${y} MVP</span>
                     <span class="text-xs font-bold text-slate-400">${list.length} Athletes</span>
                   </div>
 
-                  <!-- Year Champion Box -->
-                  <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-purple-50 to-amber-50 border border-pink-200/80 flex items-center justify-between gap-3">
+                  <div class="p-4 rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50 to-orange-50 border border-rose-200/80 flex items-center justify-between gap-3">
                     <div>
-                      <span class="text-[10px] font-extrabold uppercase text-pink-600">👑 ${y} Champion</span>
+                      <span class="text-[10px] font-extrabold uppercase text-rose-600">👑 ${y} Champion</span>
                       <h3 class="font-extrabold text-slate-800 text-base mt-0.5">${top.name}</h3>
                       <div class="flex items-center gap-1.5 mt-1 text-xs font-bold text-slate-600">
                         <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${top.house.hex}"></span>
@@ -636,15 +650,14 @@
                       </div>
                     </div>
                     <div class="text-right shrink-0">
-                      <span class="text-lg font-black text-purple-600 block">${top.mvpScore}</span>
+                      <span class="text-lg font-black text-rose-600 block">${top.mvpScore}</span>
                       <span class="text-[10px] font-bold text-slate-400 uppercase">MVP Pts</span>
                     </div>
                   </div>
 
-                  <!-- Top 5 in this Year -->
                   <div class="space-y-1.5">
                     ${list.slice(0, 5).map((item, i) => `
-                      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-pink-100/80 text-xs">
+                      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-100 text-xs">
                         <div class="flex items-center gap-2 min-w-0">
                           <span class="font-extrabold text-slate-400 w-5">#${i + 1}</span>
                           <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${item.house.hex}"></span>
@@ -652,7 +665,7 @@
                         </div>
                         <div class="flex items-center gap-3 shrink-0 text-[11px]">
                           <span class="text-slate-500">${item.sportsCount} Sports • ${item.winRate}%</span>
-                          <span class="font-extrabold text-purple-600">${item.mvpScore} pts</span>
+                          <span class="font-extrabold text-rose-600">${item.mvpScore} pts</span>
                         </div>
                       </div>
                     `).join("")}
@@ -665,7 +678,6 @@
         return;
       }
 
-      // TAB 3: MVP BY HOUSE (Supports 4, 5, 6+ Houses dynamically)
       if (activeTab === "house") {
         const houses = getHouses();
         area.innerHTML = `
@@ -687,9 +699,9 @@
                   </div>
 
                   ${top ? `
-                    <div class="p-4 rounded-2xl bg-pink-50/50 border border-pink-100 flex items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex items-center justify-between gap-3">
                       <div>
-                        <span class="text-[10px] font-extrabold uppercase text-purple-600">👑 House MVP</span>
+                        <span class="text-[10px] font-extrabold uppercase text-rose-600">👑 House MVP</span>
                         <h4 class="font-extrabold text-slate-800 text-base mt-0.5">${top.name} <span class="text-xs font-semibold text-slate-400">(${top.yearGroup})</span></h4>
                         <p class="text-xs text-slate-500 mt-1">${top.sportsList.map(s => s.icon + " " + s.name).join(" • ")}</p>
                       </div>
@@ -701,7 +713,7 @@
 
                     <div class="space-y-1.5">
                       ${list.slice(0, 5).map((item, i) => `
-                        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-pink-100/80 text-xs">
+                        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-100 text-xs">
                           <div class="flex items-center gap-2 min-w-0">
                             <span class="font-extrabold text-slate-400 w-5">#${i + 1}</span>
                             <span class="font-bold text-slate-800 truncate">${item.name}</span>
@@ -709,13 +721,13 @@
                           </div>
                           <div class="flex items-center gap-3 shrink-0 text-[11px]">
                             <span class="text-slate-500">${item.sportsCount} Sports • ${item.winRate}% Win</span>
-                            <span class="font-extrabold text-purple-600">${item.mvpScore} pts</span>
+                            <span class="font-extrabold text-rose-600">${item.mvpScore} pts</span>
                           </div>
                         </div>
                       `).join("")}
                     </div>
                   ` : `
-                    <div class="py-8 text-center text-xs text-slate-400 bg-pink-50/30 rounded-2xl border border-dashed border-pink-100">
+                    <div class="py-8 text-center text-xs text-slate-400 bg-slate-50/40 rounded-2xl border border-dashed border-slate-200">
                       No athletes registered for ${h.colorName} yet.
                     </div>
                   `}
@@ -727,12 +739,11 @@
         return;
       }
 
-      // TAB 4: MOST SPORTS ENTERED (IRON ATHLETE)
       if (activeTab === "multisport") {
         const sorted = [...athletes].sort((a, b) => b.sportsCount - a.sportsCount || b.winRate - a.winRate || b.mvpScore - a.mvpScore);
         area.innerHTML = `
           <div class="soft-card overflow-hidden">
-            <div class="p-5 border-b border-pink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50/40">
+            <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50/40">
               <div>
                 <h2 class="font-extrabold text-slate-800 text-base">🔥 Most Sports Entered (Multi-Sport Iron Athletes)</h2>
                 <p class="text-xs text-slate-500">Ranked by total number of different sport events entered, tie-broken by win average</p>
@@ -742,7 +753,7 @@
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr class="border-b border-pink-100 text-[10px] font-extrabold uppercase text-slate-400 bg-white">
+                  <tr class="border-b border-slate-100 text-[10px] font-extrabold uppercase text-slate-400 bg-white">
                     <th class="py-3 px-4">Rank</th>
                     <th class="py-3 px-4">Athlete</th>
                     <th class="py-3 px-4">House</th>
@@ -754,7 +765,7 @@
                     <th class="py-3 px-4 text-right">MVP Score</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-pink-50">
+                <tbody class="divide-y divide-slate-100">
                   ${sorted.map((a, idx) => renderAthleteRow(a, idx + 1, "sportsCount")).join("")}
                 </tbody>
               </table>
