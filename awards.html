@@ -3,13 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPS Sport Day Krungthonburi — Medal Ceremony & Athlete Roll Call</title>
+  <title>Medal Ceremony & Athlete Roll Call — IPS Sport Day Krungthonburi</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SweetAlert2 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
     html {
       overflow-y: scroll;
@@ -17,17 +26,16 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: linear-gradient(135deg, #fff5f7 0%, #f5f3ff 50%, #f0fdf9 100%);
-      color: #334155;
       min-height: 100vh;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(251, 207, 232, 0.65);
       box-shadow: 0 8px 24px -4px rgba(244, 114, 182, 0.08), 0 4px 12px -2px rgba(167, 139, 250, 0.06);
     }
 
-    /* Official Medal Ceremony Roll Call Print Layout */
     @media print {
       @page {
         size: A4 portrait;
@@ -45,35 +53,18 @@
       .print-only {
         display: block !important;
       }
-      .print-ceremony-block {
+      .glass-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
         page-break-inside: avoid;
-        margin-bottom: 16px;
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
-        padding: 10px 12px;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 11px;
-        margin-top: 6px;
-      }
-      th, td {
-        border: 1px solid #cbd5e1;
-        padding: 5px 8px;
-        text-align: left;
-      }
-      th {
-        background-color: #f1f5f9 !important;
-        font-weight: 800;
-        color: #1e293b;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col text-slate-800 antialiased selection:bg-rose-100 selection:text-rose-700">
+<body class="text-slate-800 antialiased selection:bg-rose-100 selection:text-rose-700">
 
-  <!-- Top Navigation Bar (Locked Width Left & Right so Center 9-Slot Menu NEVER shifts & matches index.html) -->
+  <!-- Top Navigation Bar (Locked Width Left & Right so Center 9-Slot Menu NEVER shifts & matches all pages) -->
   <header class="no-print bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
     <div class="w-full px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-3">
@@ -84,89 +75,119 @@
             <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png"
                  onerror="this.onerror=null; this.src='IPS logo.png';"
                  alt="IPS Logo"
-                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-contain border border-slate-200/80 bg-white p-1 shadow-sm shrink-0" />
+                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-contain border border-slate-200/80 bg-white p-1 shadow-sm shrink-0">
             <div class="min-w-0">
-              <span class="font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent text-base sm:text-lg tracking-tight block whitespace-nowrap">IPS Sport Day Krungthonburi</span>
+              <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-blue-700 bg-clip-text text-transparent block whitespace-nowrap">IPS Sport Day Krungthonburi</span>
               <span class="text-xs text-slate-500 font-semibold hidden sm:block leading-tight whitespace-nowrap">Official House Standings & Live Portal</span>
             </div>
           </a>
         </div>
 
         <!-- Center: Fixed-Position 9-Slot Navigation Grid -->
-        <nav id="nav-links" class="hidden xl:grid grid-cols-9 gap-1 w-[920px] shrink-0 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
+        <nav id="topNavMenu" class="hidden xl:grid grid-cols-9 gap-1 w-[920px] shrink-0 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
           <!-- Populated in fixed slots -->
         </nav>
 
-        <!-- Far Right: Fixed-Width Auth Status Pill -->
-        <div id="auth-pill-area" class="flex items-center justify-end gap-2 xl:w-[340px] shrink-0 ml-auto xl:ml-0"></div>
+        <!-- Far Right: Fixed-Width Auth Area -->
+        <div id="auth-area" class="flex items-center justify-end gap-2 xl:w-[340px] shrink-0 ml-auto xl:ml-0">
+          <!-- Populated dynamically -->
+        </div>
 
       </div>
 
       <!-- Tablet & Mobile Menu Strip -->
-      <nav id="mobile-nav-links" class="xl:hidden flex items-center gap-1.5 overflow-x-auto py-2.5 border-t border-slate-200/70 text-xs">
+      <nav id="mobileNavMenu" class="xl:hidden flex items-center gap-1.5 overflow-x-auto py-2.5 border-t border-slate-200/70 text-xs">
         <!-- Populated dynamically -->
       </nav>
     </div>
   </header>
 
-  <!-- Restricted Access Lock Screen (Shown when NOT signed in) -->
-  <div id="lock-screen" class="no-print hidden max-w-lg mx-auto my-16 px-4">
-    <div class="glass-card rounded-3xl p-8 text-center space-y-4">
-      <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
-        <i data-lucide="lock" class="w-7 h-7"></i>
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Read-Only Guest Notice -->
+    <div id="guestReadOnlyBanner" class="no-print hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs text-amber-900">
+        <span class="text-lg">🔒</span>
+        <div>
+          <p class="font-extrabold">Read-Only View Mode</p>
+          <p class="text-amber-700">Only authorized IPS Staff & Admins (@ips.ac.th) can check off medals or lock ceremony records.</p>
+        </div>
       </div>
-      <h2 class="text-xl font-black text-slate-900">Restricted Staff & Student Area</h2>
-      <p class="text-xs sm:text-sm text-slate-500">Please sign in with your <b>@ips.ac.th</b> account to view registered student names and manage medal ceremony check-ins.</p>
-      <div class="pt-2 flex items-center justify-center gap-3">
-        <a href="index.html" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Back to Dashboard</a>
-        <button onclick="window.googleSignIn()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs font-extrabold shadow-md">Sign In (@ips.ac.th)</button>
+      <button onclick="window.triggerSignIn()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition shrink-0">
+        Sign In (@ips.ac.th)
+      </button>
+    </div>
+
+    <!-- Official Print Header (Shown ONLY when printing) -->
+    <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png" onerror="this.style.display='none'" class="w-12 h-12 object-contain" />
+          <div>
+            <h1 class="text-lg font-extrabold text-slate-900">IPS Sport Day Krungthonburi — Medal Ceremony Roll Call</h1>
+            <p class="text-xs text-slate-500">Official Athlete Medal Presentation & Collection Record</p>
+          </div>
+        </div>
+        <div class="text-right text-xs text-slate-600">
+          <p class="font-bold">Official Roll Call Sheet</p>
+          <p id="printTimestamp"></p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Main Content (Shown when signed in) -->
-  <main id="main-content" class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- Header & Summary Banner -->
-    <div class="glass-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <!-- Header & Filter Control Card -->
+    <section class="no-print glass-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2">
           <i data-lucide="award" class="w-6 h-6 text-rose-600"></i>
           <span>Medal Ceremony & Athlete Roll Call</span>
         </h1>
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          Announcers can read registered student names by House & tick each athlete as they collect their medal (tracks athletes still competing in other events).
+          Announcers can read registered student names by House, tick each athlete as they collect their medal, and <strong>Save & Lock</strong> to prevent accidental edits.
         </p>
       </div>
 
-      <!-- Filter & Print Controls -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="window.printCeremonyRollCall()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition whitespace-nowrap">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <button type="button" onclick="window.printRollCall()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
           <i data-lucide="printer" class="w-4 h-4"></i>
           <span>Print Roll Call</span>
         </button>
 
-        <select id="filter-award-status" onchange="renderAwardsBoard()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold bg-white">
-          <option value="all">All Sports Events</option>
-          <option value="Pending">🔴 Not Fully Awarded (Pending)</option>
-          <option value="Awarded">🟢 Fully Awarded (Completed)</option>
-        </select>
-        <input id="search-award-sport" type="text" oninput="renderAwardsBoard()" placeholder="Search sport, year, or student..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-rose-500">
+        <div class="flex flex-col gap-2">
+          <select id="filter-ceremony-sport" onchange="window.renderCeremonyBoard()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
+            <option value="all">All Sports Events</option>
+          </select>
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="search-ceremony-input" oninput="window.renderCeremonyBoard()" placeholder="Search sport, year, or student..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300" />
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Summary KPI Counters -->
-    <div id="award-kpi-bar" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    <!-- 3 Summary KPI Cards -->
+    <section class="no-print grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-indigo-500">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Sport Events</p>
+        <p id="kpi-total-events" class="text-3xl font-black text-slate-800 mt-1">0</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Medals Awarded (Locked / Completed)</p>
+        <p id="kpi-completed-events" class="text-3xl font-black text-emerald-600 mt-1">0</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-500">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">Pending Medal Presentation</p>
+        <p id="kpi-pending-events" class="text-3xl font-black text-rose-600 mt-1">0</p>
+      </div>
+    </section>
 
-    <!-- Sports Award Status Cards Grid -->
-    <div id="awards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    <!-- Ceremony Sport Cards Grid -->
+    <section id="ceremony-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Populated dynamically -->
+    </section>
 
   </main>
-
-  <!-- Printable Ceremony Roll Call Sheet (Shown ONLY when printing) -->
-  <section id="printCeremonySheet" class="hidden print-only p-2">
-    <!-- Populated dynamically by printCeremonyRollCall() -->
-  </section>
 
   <!-- Firebase Modular SDK + Application Logic -->
   <script type="module">
@@ -187,6 +208,13 @@
     const USER_KEY = "ips_sportday_user_v2";
     const SUPER_ADMIN_EMAILS = ["thepsintopskul.thananate@ips.ac.th"];
 
+    const DEFAULT_HOUSES = [
+      { id: "RED", code: "RED", colorName: "RED", name: "VASCO DA GAMA", fullName: "RED — VASCO DA GAMA", hex: "#fb7185" },
+      { id: "BLUE", code: "BLUE", colorName: "BLUE", name: "MARCO POLO", fullName: "BLUE — MARCO POLO", hex: "#60a5fa" },
+      { id: "GREEN", code: "GREEN", colorName: "GREEN", name: "CHRISTOPHER COLUMBUS", fullName: "GREEN — CHRISTOPHER COLUMBUS", hex: "#34d399" },
+      { id: "YELLOW", code: "YELLOW", colorName: "YELLOW", name: "AMERIGO VESPUCCI", fullName: "YELLOW — AMERIGO VESPUCCI", hex: "#fbbf24" }
+    ];
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -196,24 +224,26 @@
     const PUBLIC_STATE_DOC = doc(db, "sportday_public", "ips_krungthonburi_state");
     let firebaseOnline = false;
 
-    const HOUSE_META = {
-      RED: { label: "RED — VASCO DA GAMA", badge: "bg-rose-500 text-white", border: "border-rose-200", bg: "bg-rose-50/70", hex: "#fb7185" },
-      BLUE: { label: "BLUE — MARCO POLO", badge: "bg-blue-500 text-white", border: "border-blue-200", bg: "bg-blue-50/70", hex: "#60a5fa" },
-      GREEN: { label: "GREEN — CHRISTOPHER COLUMBUS", badge: "bg-emerald-500 text-white", border: "border-emerald-200", bg: "bg-emerald-50/70", hex: "#34d399" },
-      YELLOW: { label: "YELLOW — AMERIGO VESPUCCI", badge: "bg-amber-400 text-slate-950", border: "border-amber-200", bg: "bg-amber-50/70", hex: "#fbbf24" }
-    };
-
     function normalizeRole(email, rawRole) {
       const clean = (email || "").toLowerCase().trim();
       if (SUPER_ADMIN_EMAILS.includes(clean)) return "super_admin";
-      const r = (rawRole || "teacher").toString().toLowerCase().trim().replace(/\s+/g, "_");
-      if (r === "superadmin" || r === "super_admin") return "super_admin";
-      if (r.includes("judge") || r.includes("committee")) return "judge";
-      return r;
+      return (rawRole || "teacher").toLowerCase().trim();
     }
 
-    function normalizeHouseCode(raw) {
-      return (raw || "RED").toString().toUpperCase().replace(/^H-/, "").trim();
+    function normalizeHouse(h) {
+      if (!h) return null;
+      const colorName = (h.colorName || h.code || h.id || "HOUSE").toString().toUpperCase().replace(/^H-/, "");
+      const explorer = (h.name || h.explorer || colorName).toString().toUpperCase();
+      const hex = h.hex || h.color || "#c084fc";
+      return {
+        ...h,
+        id: h.id || colorName,
+        code: colorName,
+        colorName,
+        name: explorer,
+        fullName: `${colorName} — ${explorer}`,
+        hex
+      };
     }
 
     function loadLocalState() {
@@ -221,22 +251,59 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.houses) || parsed.houses.length === 0) parsed.houses = [...DEFAULT_HOUSES];
           if (!Array.isArray(parsed.sports)) parsed.sports = [];
+          if (!Array.isArray(parsed.matches)) parsed.matches = [];
           if (!Array.isArray(parsed.registrations)) parsed.registrations = [];
           return parsed;
         }
       } catch (e) {}
-      return { currentUser: null, staffDirectory: [], sports: [], registrations: [] };
+      return {
+        currentUser: null,
+        staffDirectory: [],
+        houses: [...DEFAULT_HOUSES],
+        sports: [],
+        matches: [],
+        registrations: []
+      };
     }
 
     let appState = loadLocalState();
-    let currentUser = null;
     try {
-      currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null") || appState.currentUser || null;
-      if (currentUser) {
-        currentUser.role = normalizeRole(currentUser.email, currentUser.role);
+      const storedUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      if (storedUser) {
+        storedUser.role = normalizeRole(storedUser.email, storedUser.role);
+        appState.currentUser = storedUser;
+      } else if (appState.currentUser) {
+        appState.currentUser.role = normalizeRole(appState.currentUser.email, appState.currentUser.role);
       }
-    } catch (e) { currentUser = null; }
+    } catch (e) {}
+
+    function canManageCeremony() {
+      const user = appState.currentUser;
+      if (!user || !user.email) return false;
+      const email = user.email.toLowerCase().trim();
+      if (!email.endsWith("@ips.ac.th")) return false;
+      const role = normalizeRole(email, user.role);
+      return ["super_admin", "admin", "pe_teacher", "teacher", "staff"].includes(role);
+    }
+
+    function getHouses() {
+      const list = Array.isArray(appState.houses) && appState.houses.length > 0 ? appState.houses : DEFAULT_HOUSES;
+      return list.map(normalizeHouse).filter(Boolean);
+    }
+
+    function isSameHouse(idA, idB) {
+      if (!idA || !idB) return false;
+      const a = idA.toString().toUpperCase().replace(/^H-/, "").trim();
+      const b = idB.toString().toUpperCase().replace(/^H-/, "").trim();
+      return a === b;
+    }
+
+    function getHouseById(houseId) {
+      if (!houseId) return null;
+      return getHouses().find(h => isSameHouse(h.id, houseId) || isSameHouse(h.colorName, houseId)) || null;
+    }
 
     function sanitizeForFirestore(val) {
       if (val === undefined) return null;
@@ -250,24 +317,25 @@
     }
 
     function saveLocalState() {
-      appState.currentUser = currentUser;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      if (currentUser) {
-        localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      if (appState.currentUser) {
+        localStorage.setItem(USER_KEY, JSON.stringify(appState.currentUser));
       } else {
         localStorage.removeItem(USER_KEY);
       }
     }
 
     async function pushStateToFirestore() {
-      if (!firebaseOnline) return;
+      if (!firebaseOnline || !canManageCeremony()) return;
       try {
         const payload = sanitizeForFirestore({
           sports: appState.sports || [],
           registrations: appState.registrations || []
         });
         await setDoc(PUBLIC_STATE_DOC, payload, { merge: true });
-      } catch (e) {}
+      } catch (e) {
+        console.warn("Firestore sync skipped:", e);
+      }
     }
 
     async function initFirestoreSync() {
@@ -278,303 +346,275 @@
           if (docSnap.exists()) {
             const remote = docSnap.data();
             if (Array.isArray(remote.sports)) appState.sports = remote.sports;
-            if (Array.isArray(remote.registrations)) appState.registrations = remote.registrations;
+            if (Array.isArray(remote.houses) && remote.houses.length > 0) appState.houses = remote.houses;
             if (Array.isArray(remote.staffDirectory)) appState.staffDirectory = remote.staffDirectory;
+            if (Array.isArray(remote.matches)) appState.matches = remote.matches;
+            if (Array.isArray(remote.registrations)) appState.registrations = remote.registrations;
             saveLocalState();
-            renderAwardsBoard();
+            populateSportDropdown();
+            window.renderCeremonyBoard();
           }
         });
       } catch (e) {}
     }
 
-    function canManageSportAward(user, sport) {
-      if (!user) return false;
-      const role = normalizeRole(user.email, user.role);
-      if (role === "super_admin" || role === "admin" || role === "pe_teacher") return true;
+    // Determine medal-winning houses for a sport (from standings or confirmed Final / 3rd Place matches)
+    function getMedalWinnersForSport(sp) {
+      const winners = []; // { rank: 'GOLD' | 'SILVER' | 'BRONZE', house: HouseObj }
 
-      const sheetDuty = (user.duty || "").toLowerCase();
-      if (sheetDuty.includes("award") || sheetDuty.includes("medal") || sheetDuty.includes("ceremony") || sheetDuty.includes("announcer")) {
+      if (sp.standings) {
+        if (sp.standings.gold) {
+          const h = getHouseById(sp.standings.gold);
+          if (h) winners.push({ rank: "GOLD", house: h });
+        }
+        if (sp.standings.silver) {
+          const h = getHouseById(sp.standings.silver);
+          if (h) winners.push({ rank: "SILVER", house: h });
+        }
+        if (sp.standings.bronze) {
+          const h = getHouseById(sp.standings.bronze);
+          if (h) winners.push({ rank: "BRONZE", house: h });
+        }
+        if (sp.standings.bronze2) {
+          const h = getHouseById(sp.standings.bronze2);
+          if (h) winners.push({ rank: "BRONZE", house: h });
+        }
+      }
+
+      if (winners.length === 0) {
+        const confirmed = (appState.matches || []).filter(m => m.sportId === sp.id && m.status === "Confirmed" && m.winnerHouseId);
+        const finalM = confirmed.find(m => m.round === "Final");
+        const thirdM = confirmed.find(m => (m.round || "").includes("3rd Place"));
+        if (finalM) {
+          const gH = getHouseById(finalM.winnerHouseId);
+          const idA = finalM.houseAId || finalM.teamA;
+          const idB = finalM.houseBId || finalM.teamB;
+          const sId = isSameHouse(idA, finalM.winnerHouseId) ? idB : idA;
+          const sH = getHouseById(sId);
+          if (gH) winners.push({ rank: "GOLD", house: gH });
+          if (sH) winners.push({ rank: "SILVER", house: sH });
+        }
+        if (thirdM) {
+          const bH = getHouseById(thirdM.winnerHouseId);
+          if (bH) winners.push({ rank: "BRONZE", house: bH });
+        }
+      }
+
+      return winners;
+    }
+
+    // Check if student is competing in another active sport event
+    function getAthleteOtherActiveSports(studentName, currentSportId) {
+      if (!studentName) return [];
+      const cleanName = studentName.trim().toLowerCase();
+      const otherRegs = (appState.registrations || []).filter(r =>
+        r.sportId !== currentSportId &&
+        ((r.studentName || r.name || r.fullName || "").trim().toLowerCase() === cleanName)
+      );
+      const activeNames = [];
+      otherRegs.forEach(r => {
+        const sp = (appState.sports || []).find(s => s.id === r.sportId);
+        if (sp && sp.status !== "Completed") {
+          activeNames.push(sp.name);
+        }
+      });
+      return [...new Set(activeNames)];
+    }
+
+    // Step 1: Toggle individual athlete medal collection (ONLY allowed when sport is NOT locked)
+    window.toggleAthleteMedal = async function(sportId, regIndexOrId) {
+      if (!canManageCeremony()) {
+        Swal.fire("Permission Required", "Only authorized IPS Staff & Admins (@ips.ac.th) can check off medals.", "warning");
+        return;
+      }
+
+      const sp = (appState.sports || []).find(s => s.id === sportId);
+      if (!sp) return;
+
+      if (sp.ceremonyLocked) {
+        Swal.fire({
+          icon: "info",
+          title: "รายการนี้ถูกบันทึกปิดแล้ว (Locked)",
+          text: "ป้องกันการกดซ้ำโดยไม่ตั้งใจ หากต้องการแก้ไขกรุณากดปุ่ม 'ปลดล็อกเพื่อแก้ไข' ด้านล่างการ์ดก่อนครับ"
+        });
+        return;
+      }
+
+      const reg = (appState.registrations || []).find((r, idx) => (r.id ? r.id === regIndexOrId : String(idx) === String(regIndexOrId)));
+      if (!reg) return;
+
+      const isCollected = Boolean(reg.medalCollected || reg.awarded);
+      const nowTime = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      const staffName = appState.currentUser?.name || appState.currentUser?.email || "Staff";
+
+      if (!isCollected) {
+        reg.medalCollected = true;
+        reg.awarded = true;
+        reg.collectedAt = nowTime;
+        reg.collectedBy = staffName;
+      } else {
+        reg.medalCollected = false;
+        reg.awarded = false;
+        reg.collectedAt = null;
+        reg.collectedBy = null;
+      }
+
+      saveLocalState();
+      await pushStateToFirestore();
+      window.renderCeremonyBoard();
+    };
+
+    // Step 2: SAVE & LOCK CEREMONY (บันทึกปิดรายการ ป้องกันการกดซ้ำแล้วสถานะหลุด)
+    window.lockCeremonyEvent = async function(sportId) {
+      if (!canManageCeremony()) {
+        Swal.fire("Permission Required", "Only authorized IPS Staff & Admins (@ips.ac.th) can lock ceremony records.", "warning");
+        return;
+      }
+
+      const sp = (appState.sports || []).find(s => s.id === sportId);
+      if (!sp) return;
+
+      const winners = getMedalWinnersForSport(sp);
+      const winningHouseIds = winners.map(w => w.house.colorName);
+      const eligibleRegs = (appState.registrations || []).filter(r => {
+        if (r.sportId !== sp.id) return false;
+        const hObj = getHouseById(r.houseId || r.house || r.houseCode);
+        if (!hObj || !winningHouseIds.includes(hObj.colorName)) return false;
+        const isRes = (r.role || r.squad || "").toLowerCase().includes("reserve");
+        if (isRes && (sp.includeReserves === false || sp.includeReserveMedals === false)) return false;
         return true;
-      }
-
-      if (sport && Array.isArray(sport.assignments)) {
-        return sport.assignments.some(a => (a.email || "").toLowerCase() === (user.email || "").toLowerCase());
-      }
-      return false;
-    }
-
-    function getRegisteredStudentsForSport(sport) {
-      const list = [];
-      (appState.registrations || []).forEach((reg, idx) => {
-        if (reg.sportId === sport.id) {
-          list.push({
-            uid: reg.id || `${sport.id}_reg_${idx}`,
-            source: "global",
-            refIndex: idx,
-            name: reg.athleteName || reg.studentName || reg.name || reg.athleteEmail || reg.email || "Unknown Student",
-            email: reg.athleteEmail || reg.studentEmail || reg.email || "",
-            house: normalizeHouseCode(reg.houseId || reg.house),
-            roleType: reg.roleType || reg.squadRole || "Main",
-            medalReceived: Boolean(reg.medalReceived),
-            receivedBy: reg.receivedBy || "",
-            receivedAt: reg.receivedAt || ""
-          });
-        }
       });
 
-      if (Array.isArray(sport.roster)) {
-        sport.roster.forEach((r, idx) => {
-          list.push({
-            uid: r.id || `${sport.id}_roster_${idx}`,
-            source: "roster",
-            refIndex: idx,
-            name: r.athleteName || r.name || r.studentName || "Student",
-            email: r.athleteEmail || r.email || "",
-            house: normalizeHouseCode(r.houseId || r.house),
-            roleType: r.roleType || "Main",
-            medalReceived: Boolean(r.medalReceived),
-            receivedBy: r.receivedBy || "",
-            receivedAt: r.receivedAt || ""
-          });
-        });
-      }
+      const collectedCount = eligibleRegs.filter(r => Boolean(r.medalCollected || r.awarded)).length;
+      const totalCount = eligibleRegs.length;
 
-      return list;
-    }
-
-    // Print Official Ceremony Roll Call Sheet
-    window.printCeremonyRollCall = function() {
-      const allSports = appState.sports || [];
-      const statusFilter = document.getElementById("filter-award-status").value;
-      const query = document.getElementById("search-award-sport").value.trim().toLowerCase();
-
-      const filtered = allSports.filter(sp => {
-        const spAward = sp.awardStatus === "Awarded" ? "Awarded" : "Pending";
-        const matchStatus = statusFilter === "all" || spAward === statusFilter;
-        const students = getRegisteredStudentsForSport(sp);
-        const matchStudent = students.some(st => st.name.toLowerCase().includes(query) || st.email.toLowerCase().includes(query));
-        const matchQuery = !query || (sp.name || "").toLowerCase().includes(query) || (sp.yearKeyStage || sp.yearGroup || "").toLowerCase().includes(query) || matchStudent;
-        return matchStatus && matchQuery;
+      const confirmRes = await Swal.fire({
+        icon: collectedCount === totalCount ? "question" : "warning",
+        title: "บันทึกปิดรายการมอบเหรียญ?",
+        html: `
+          <div class="text-xs text-slate-600 space-y-1.5">
+            <p>รายการ: <strong>${sp.name}</strong></p>
+            <p>รับเหรียญแล้ว: <strong class="text-emerald-700">${collectedCount} / ${totalCount} คน</strong></p>
+            <p class="text-slate-500 mt-1">เมื่อกดบันทึกปิดแล้ว ช่องติ๊กถูกทั้งหมดจะถูกล็อก เพื่อป้องกันมือไปกดโดนซ้ำจนสถานะหลุด</p>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonColor: "#059669",
+        confirmButtonText: "🔒 ยืนยันบันทึกปิดรายการ",
+        cancelButtonText: "ยกเลิก"
       });
 
-      if (filtered.length === 0) {
-        Swal.fire("No Data", "No sport events match your current filter to print.", "info");
-        return;
-      }
+      if (!confirmRes.isConfirmed) return;
 
-      const blocksHtml = filtered.map(sp => {
-        const isAwarded = sp.awardStatus === "Awarded";
-        const students = getRegisteredStudentsForSport(sp);
-        const receivedCount = students.filter(st => st.medalReceived).length;
-        const houseOrder = ["RED", "BLUE", "GREEN", "YELLOW"];
-
-        const housesHtml = houseOrder.map(hKey => {
-          const hStudents = students.filter(st => st.house === hKey);
-          if (hStudents.length === 0) return "";
-          const meta = HOUSE_META[hKey] || HOUSE_META.RED;
-
-          let medalLabel = "";
-          if (sp.standings) {
-            if (normalizeHouseCode(sp.standings.gold) === hKey) medalLabel = " — 🥇 GOLD";
-            else if (normalizeHouseCode(sp.standings.silver) === hKey) medalLabel = " — 🥈 SILVER";
-            else if (normalizeHouseCode(sp.standings.bronze) === hKey) medalLabel = " — 🥉 BRONZE";
-          }
-
-          const rows = hStudents.map((st, idx) => `
-            <tr>
-              <td style="width:32px; text-align:center;">${idx + 1}</td>
-              <td><strong>${st.name}</strong></td>
-              <td style="width:75px;">${st.roleType}</td>
-              <td style="width:165px;">${st.medalReceived ? `✓ Received (${st.receivedAt || "Ceremony"})` : "Pending Pickup"}</td>
-              <td style="width:65px; text-align:center; font-size:13px;">${st.medalReceived ? "☑" : "☐"}</td>
-            </tr>
-          `).join("");
-
-          return `
-            <div style="margin-top:8px;">
-              <div style="font-size:11px; font-weight:800; color:#1e293b; background:#f8fafc; padding:4px 8px; border:1px solid #cbd5e1; border-bottom:none;">
-                <span style="display:inline-block; width:9px; height:9px; border-radius:999px; background:${meta.hex}; margin-right:6px;"></span>
-                ${meta.label}${medalLabel}
-              </div>
-              <table style="margin-top:0;">
-                <thead>
-                  <tr>
-                    <th style="width:32px; text-align:center;">#</th>
-                    <th>Athlete Full Name</th>
-                    <th style="width:75px;">Squad Slot</th>
-                    <th style="width:165px;">Medal Status</th>
-                    <th style="width:65px; text-align:center;">Collected</th>
-                  </tr>
-                </thead>
-                <tbody>${rows}</tbody>
-              </table>
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="print-ceremony-block">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">
-              <div style="font-size:14px; font-weight:800; color:#0f172a;">
-                ${sp.name} <span style="font-size:11px; font-weight:700; color:#475569;">(${sp.sex || sp.gender || "Mixed"} • ${sp.yearKeyStage || sp.yearGroup || "All Years"})</span>
-              </div>
-              <div style="font-size:10px; color:#475569;">
-                Status: <strong>${isAwarded ? "ALL AWARDED" : "PENDING"}</strong> • Picked Up: <strong>${receivedCount} / ${students.length}</strong> • Venue: <strong>${sp.venue || "Main Field"}</strong>
-              </div>
-            </div>
-            ${students.length > 0 ? housesHtml : `<p style="font-size:11px; color:#64748b; font-style:italic; margin-top:6px;">No student athletes registered for this sport yet.</p>`}
-          </div>
-        `;
-      }).join("");
-
-      const statusLabel = statusFilter === "all" ? "All Sports Events" : statusFilter === "Pending" ? "Pending Medal Presentation" : "Fully Awarded";
-      const printedDate = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-
-      document.getElementById("printCeremonySheet").innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #1e293b; padding-bottom:8px; margin-bottom:14px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <img src="https://raw.githubusercontent.com/thananate/SportDay-IPS1/main/IPS%20logo.png" onerror="this.style.display='none'" style="width:42px; height:42px; object-fit:contain;" />
-            <div>
-              <h1 style="font-size:16px; font-weight:800; margin:0; color:#0f172a;">IPS Sport Day Krungthonburi — Medal Ceremony & Athlete Roll Call</h1>
-              <p style="font-size:11px; color:#475569; margin:2px 0 0 0;">Filter: ${statusLabel}${query ? ` • Search: "${query}"` : ""}</p>
-            </div>
-          </div>
-          <div style="text-align:right; font-size:10px; color:#475569;">
-            <div><strong>Printed:</strong> ${printedDate}</div>
-            <div><strong>Total Events:</strong> ${filtered.length}</div>
-          </div>
-        </div>
-        ${blocksHtml}
-      `;
-
-      window.print();
-    };
-
-    window.toggleStudentMedal = async function(sportId, source, refIndex) {
-      const sport = appState.sports.find(s => s.id === sportId);
-      if (!sport) return;
-
-      if (!canManageSportAward(currentUser, sport)) {
-        Swal.fire({
-          icon: "warning",
-          title: "Permission Required",
-          text: "Only Super Admin, Admin, PE Teachers, Announcers, or Staff assigned to Medal Ceremony can tick student medal pickup."
-        });
-        renderAwardsBoard();
-        return;
-      }
-
-      const targetObj = source === "global"
-        ? appState.registrations[refIndex]
-        : (sport.roster && sport.roster[refIndex]);
-
-      if (!targetObj) return;
-
-      const nextChecked = !Boolean(targetObj.medalReceived);
-      const timeStr = new Date().toTimeString().slice(0, 5);
-
-      targetObj.medalReceived = nextChecked;
-      targetObj.receivedBy = nextChecked ? currentUser.name : "";
-      targetObj.receivedAt = nextChecked ? timeStr : "";
-
-      const students = getRegisteredStudentsForSport(sport);
-      if (students.length > 0) {
-        const allReceived = students.every(st => st.medalReceived);
-        if (allReceived) {
-          sport.awardStatus = "Awarded";
-          sport.awardedBy = currentUser.name;
-          sport.awardedAt = `Today ${timeStr}`;
-        } else if (sport.awardStatus === "Awarded") {
-          sport.awardStatus = "Pending";
-        }
-      }
+      sp.ceremonyLocked = true;
+      sp.ceremonyLockedAt = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      sp.ceremonyLockedBy = appState.currentUser?.name || appState.currentUser?.email || "Staff";
 
       saveLocalState();
       await pushStateToFirestore();
-      renderAwardsBoard();
-    };
-
-    window.toggleAwardStatus = async function(sportId) {
-      const sport = appState.sports.find(s => s.id === sportId);
-      if (!sport) return;
-
-      if (!canManageSportAward(currentUser, sport)) {
-        Swal.fire({
-          icon: "warning",
-          title: "Permission Required",
-          text: "Only Super Admin, Admin, PE Teachers, or Staff assigned to Medal Ceremony / this sport can update the award status."
-        });
-        return;
-      }
-
-      const currentlyAwarded = sport.awardStatus === "Awarded";
-      const nextStatus = currentlyAwarded ? "Pending" : "Awarded";
-      const timeStr = new Date().toTimeString().slice(0, 5);
-
-      sport.awardStatus = nextStatus;
-      sport.awardedBy = nextStatus === "Awarded" ? currentUser.name : "";
-      sport.awardedAt = nextStatus === "Awarded" ? `Today ${timeStr}` : "";
-
-      (appState.registrations || []).forEach(reg => {
-        if (reg.sportId === sport.id) {
-          reg.medalReceived = (nextStatus === "Awarded");
-          reg.receivedBy = nextStatus === "Awarded" ? currentUser.name : "";
-          reg.receivedAt = nextStatus === "Awarded" ? timeStr : "";
-        }
-      });
-      if (Array.isArray(sport.roster)) {
-        sport.roster.forEach(r => {
-          r.medalReceived = (nextStatus === "Awarded");
-          r.receivedBy = nextStatus === "Awarded" ? currentUser.name : "";
-          r.receivedAt = nextStatus === "Awarded" ? timeStr : "";
-        });
-      }
-
-      saveLocalState();
-      await pushStateToFirestore();
-      renderAwardsBoard();
+      window.renderCeremonyBoard();
 
       Swal.fire({
         toast: true,
         position: "top-end",
-        icon: nextStatus === "Awarded" ? "success" : "info",
-        title: nextStatus === "Awarded" ? `Marked "${sport.name}" as AWARDED (Green)` : `Reverted "${sport.name}" to NOT AWARDED (Red)`,
+        icon: "success",
+        title: "บันทึกปิดและล็อกรายการเรียบร้อย!",
         showConfirmButton: false,
         timer: 2000
       });
     };
 
-    window.googleSignIn = async function() {
+    // Step 3: UNLOCK / REOPEN CEREMONY (ปลดล็อกเพื่อแก้ไข พร้อมหน้าต่างยืนยันป้องกันการกดพลาด)
+    window.unlockCeremonyEvent = async function(sportId) {
+      if (!canManageCeremony()) {
+        Swal.fire("Permission Required", "Only authorized IPS Staff & Admins (@ips.ac.th) can unlock ceremony records.", "warning");
+        return;
+      }
+
+      const sp = (appState.sports || []).find(s => s.id === sportId);
+      if (!sp) return;
+
+      const confirmRes = await Swal.fire({
+        icon: "warning",
+        title: "ปลดล็อกเพื่อแก้ไขการรับเหรียญ?",
+        text: `รายการ "${sp.name}" ถูกบันทึกปิดไว้แล้ว ต้องการปลดล็อกเพื่อแก้ไขการติ๊กชื่อใช่หรือไม่?`,
+        showCancelButton: true,
+        confirmButtonColor: "#d97706",
+        confirmButtonText: "🔓 ใช่, ปลดล็อกเพื่อแก้ไข",
+        cancelButtonText: "ปิด"
+      });
+
+      if (!confirmRes.isConfirmed) return;
+
+      sp.ceremonyLocked = false;
+      saveLocalState();
+      await pushStateToFirestore();
+      window.renderCeremonyBoard();
+    };
+
+    window.triggerSignIn = async function() {
+      if (window.location.protocol === "file:") {
+        openQuickStaffSignIn();
+        return;
+      }
       try {
-        const result = await signInWithPopup(auth, googleProvider);
-        const email = (result.user.email || "").toLowerCase().trim();
-        const st = (appState.staffDirectory || appState.staff || []).find(s => (s.email || "").toLowerCase() === email);
-        const isSuper = SUPER_ADMIN_EMAILS.includes(email);
-        const isStudent = /^[a-z0-9._-]+\.[a-z]{3}@ips\.ac\.th$/i.test(email);
-        if (!st && !isStudent && !isSuper) {
+        const res = await signInWithPopup(auth, googleProvider);
+        const email = (res.user.email || "").toLowerCase();
+        if (!email.endsWith("@ips.ac.th")) {
           await signOut(auth);
-          Swal.fire({ icon: "error", title: "Access Denied", text: "Email not found in IPS Staff Directory and does not match @ips.ac.th student format." });
+          Swal.fire("Access Denied", "Only @ips.ac.th accounts are allowed.", "error");
           return;
         }
-        currentUser = st
-          ? { email, name: st.name || st.fullName, role: normalizeRole(email, st.systemRole || st.role), duty: st.duty || "" }
-          : { email, name: result.user.displayName || email.split("@")[0], role: normalizeRole(email, "student"), duty: isSuper ? "Super Admin" : "Athlete" };
+        const staff = (appState.staffDirectory || []).find(s => (s.email || "").toLowerCase() === email);
+        appState.currentUser = staff
+          ? { email: staff.email, name: staff.name || staff.fullName, role: normalizeRole(staff.email, staff.systemRole || staff.role), duty: staff.duty }
+          : { email, name: res.user.displayName || email.split("@")[0], role: normalizeRole(email, "student"), duty: "Viewer" };
         saveLocalState();
-        renderAwardsBoard();
+        window.renderCeremonyBoard();
       } catch (e) {
-        Swal.fire({ icon: "error", title: "Sign In Error", text: e.message });
+        openQuickStaffSignIn();
       }
     };
 
-    window.signOutStaff = async function() {
-      try { await signOut(auth); } catch (e) {}
-      currentUser = null;
-      saveLocalState();
-      renderAwardsBoard();
+    function openQuickStaffSignIn() {
+      const staffBtns = (appState.staffDirectory || []).map(st => `
+        <button type="button" onclick="window.setMockStaff('${st.email}')" class="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/60 transition text-left">
+          <div>
+            <p class="text-xs font-bold text-slate-800">${st.name || st.fullName}</p>
+            <p class="text-[11px] text-slate-500">${st.email} • ${st.duty || "Official"}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-rose-100 text-rose-700">${st.systemRole || st.role}</span>
+        </button>
+      `).join("");
+
+      Swal.fire({
+        title: "Staff Sign In (@ips.ac.th)",
+        html: `<div class="space-y-2 text-left max-h-64 overflow-y-auto">${staffBtns || '<p class="text-xs text-slate-500">Sync Google Sheet on Dashboard first.</p>'}</div>`,
+        showConfirmButton: false,
+        showCloseButton: true
+      });
+    }
+
+    window.setMockStaff = function(email) {
+      const st = (appState.staffDirectory || []).find(s => (s.email || "").toLowerCase() === email.toLowerCase());
+      if (st) {
+        appState.currentUser = { email: st.email, name: st.name || st.fullName, role: normalizeRole(st.email, st.systemRole || st.role), duty: st.duty };
+        saveLocalState();
+        Swal.close();
+        window.renderCeremonyBoard();
+      }
     };
 
-    // Fixed-Slot 9-Menu Navigation (Exact match with index.html & activities.html)
+    window.logoutUser = async function() {
+      try { await signOut(auth); } catch (e) {}
+      appState.currentUser = null;
+      saveLocalState();
+      window.renderCeremonyBoard();
+    };
+
+    // Fixed-Slot 9-Menu Navigation (Exact match with all pages)
     function renderStandardHeader() {
+      const user = appState.currentUser;
       const ALL_SLOTS = [
         { label: "Dashboard", href: "index.html", icon: "layout-dashboard", public: true },
         { label: "Sport List", href: "sports.html", icon: "trophy", public: false },
@@ -587,8 +627,8 @@
         { label: "Ceremony", href: "awards.html", icon: "award", public: false, active: true }
       ];
 
-      document.getElementById("nav-links").innerHTML = ALL_SLOTS.map(slot => {
-        const allowed = Boolean(currentUser) || slot.public;
+      document.getElementById("topNavMenu").innerHTML = ALL_SLOTS.map(slot => {
+        const allowed = Boolean(user) || slot.public;
         if (!allowed) {
           return `
             <span title="Sign in with @ips.ac.th to access ${slot.label}" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-medium text-slate-300 select-none cursor-not-allowed truncate">
@@ -613,8 +653,8 @@
         `;
       }).join("");
 
-      const mobileVisible = ALL_SLOTS.filter(s => Boolean(currentUser) || s.public);
-      document.getElementById("mobile-nav-links").innerHTML = mobileVisible.map(slot => {
+      const mobileVisible = ALL_SLOTS.filter(s => Boolean(user) || s.public);
+      document.getElementById("mobileNavMenu").innerHTML = mobileVisible.map(slot => {
         if (slot.active) {
           return `
             <a href="${slot.href}" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm whitespace-nowrap shrink-0">
@@ -631,206 +671,272 @@
         `;
       }).join("");
 
-      const authArea = document.getElementById("auth-pill-area");
-      if (!currentUser) {
+      const authArea = document.getElementById("auth-area");
+      const guestBanner = document.getElementById("guestReadOnlyBanner");
+
+      if (!user) {
+        if (guestBanner) guestBanner.classList.remove("hidden");
         authArea.innerHTML = `
-          <button onclick="window.googleSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition whitespace-nowrap">
+          <button onclick="window.triggerSignIn()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition whitespace-nowrap">
             <span class="w-4 h-4 rounded-full bg-white text-rose-600 flex items-center justify-center font-black text-[11px]">G</span>
             <span>Sign In (@ips.ac.th)</span>
           </button>
         `;
       } else {
-        const roleLabel = normalizeRole(currentUser.email, currentUser.role).replace("_", " ").toUpperCase();
+        if (guestBanner) guestBanner.classList.add("hidden");
+        const roleLabel = normalizeRole(user.email, user.role).replace("_", " ").toUpperCase();
         const isSuper = roleLabel === "SUPER ADMIN";
         authArea.innerHTML = `
           <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
             <div class="text-right hidden sm:block">
-              <p class="text-xs font-extrabold text-slate-800 leading-none truncate max-w-[110px]">${currentUser.name}</p>
+              <p class="text-xs font-extrabold text-slate-800 leading-none truncate max-w-[110px]">${user.name}</p>
               <p class="text-[10px] font-extrabold ${isSuper ? "text-amber-600" : "text-indigo-600"} uppercase mt-0.5">${roleLabel}</p>
             </div>
-            <button onclick="window.signOutStaff()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-extrabold transition" title="Sign Out">Exit</button>
+            <button onclick="window.logoutUser()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-extrabold transition" title="Sign Out">Exit</button>
           </div>
         `;
       }
     }
 
-    window.renderAwardsBoard = function() {
+    window.printRollCall = function() {
+      const tsEl = document.getElementById("printTimestamp");
+      if (tsEl) {
+        tsEl.textContent = "Printed: " + new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+      }
+      window.print();
+    };
+
+    function populateSportDropdown() {
+      const select = document.getElementById("filter-ceremony-sport");
+      if (!select) return;
+      const currentVal = select.value;
+      const ceremonySports = (appState.sports || []).filter(sp => getMedalWinnersForSport(sp).length > 0 || sp.status === "Completed");
+      select.innerHTML = `<option value="all">All Sports Events (${ceremonySports.length})</option>` +
+        ceremonySports.map(sp => `<option value="${sp.id}">${sp.name} (${sp.gender || sp.sex || "Mixed"} • ${sp.yearKeyStage || sp.yearGroup || "All"})</option>`).join("");
+      if ([...select.options].some(o => o.value === currentVal)) select.value = currentVal;
+    }
+
+    window.renderCeremonyBoard = function() {
       renderStandardHeader();
 
-      const lockScreen = document.getElementById("lock-screen");
-      const mainContent = document.getElementById("main-content");
+      const sportFilter = document.getElementById("filter-ceremony-sport").value;
+      const searchQuery = (document.getElementById("search-ceremony-input").value || "").trim().toLowerCase();
+      const allowEdit = canManageCeremony();
 
-      if (!currentUser) {
-        lockScreen.classList.remove("hidden");
-        mainContent.classList.add("hidden");
-        if (window.lucide) lucide.createIcons();
-        return;
-      }
+      // Sports that have confirmed results / medal winners
+      const readySports = (appState.sports || []).filter(sp => getMedalWinnersForSport(sp).length > 0 || sp.status === "Completed");
 
-      lockScreen.classList.add("hidden");
-      mainContent.classList.remove("hidden");
+      let completedEventsCount = 0;
+      let pendingEventsCount = 0;
 
-      const allSports = appState.sports || [];
-      const awardedCount = allSports.filter(s => s.awardStatus === "Awarded").length;
-      const pendingCount = allSports.length - awardedCount;
+      const cardsHtml = readySports.map(sp => {
+        const winners = getMedalWinnersForSport(sp);
+        const winningHouseIds = winners.map(w => w.house.colorName);
 
-      document.getElementById("award-kpi-bar").innerHTML = `
-        <div class="glass-card rounded-2xl p-4 border-l-4 border-indigo-600">
-          <p class="text-xs font-bold uppercase text-slate-400">Total Sport Events</p>
-          <p class="text-3xl font-black text-slate-800 mt-1">${allSports.length}</p>
-        </div>
-        <div class="glass-card rounded-2xl p-4 border-l-4 border-emerald-600 bg-emerald-50/40">
-          <p class="text-xs font-bold uppercase text-emerald-700">🟢 Medals Awarded (Completed)</p>
-          <p class="text-3xl font-black text-emerald-700 mt-1">${awardedCount}</p>
-        </div>
-        <div class="glass-card rounded-2xl p-4 border-l-4 border-rose-600 bg-rose-50/40">
-          <p class="text-xs font-bold uppercase text-rose-700">🔴 Pending Medal Presentation</p>
-          <p class="text-3xl font-black text-rose-700 mt-1">${pendingCount}</p>
-        </div>
-      `;
+        // Attach original index for fallback lookup
+        const indexedRegs = (appState.registrations || []).map((r, idx) => ({ ...r, _origIdx: idx }));
 
-      const statusFilter = document.getElementById("filter-award-status").value;
-      const query = document.getElementById("search-award-sport").value.trim().toLowerCase();
+        const eligibleRegs = indexedRegs.filter(r => {
+          if (r.sportId !== sp.id) return false;
+          const hObj = getHouseById(r.houseId || r.house || r.houseCode);
+          if (!hObj || !winningHouseIds.includes(hObj.colorName)) return false;
+          const isRes = (r.role || r.squad || "").toLowerCase().includes("reserve");
+          if (isRes && (sp.includeReserves === false || sp.includeReserveMedals === false)) return false;
+          return true;
+        });
 
-      const filtered = allSports.filter(sp => {
-        const spAward = sp.awardStatus === "Awarded" ? "Awarded" : "Pending";
-        const matchStatus = statusFilter === "all" || spAward === statusFilter;
-        const students = getRegisteredStudentsForSport(sp);
-        const matchStudent = students.some(st => st.name.toLowerCase().includes(query) || st.email.toLowerCase().includes(query));
-        const matchQuery = !query || (sp.name || "").toLowerCase().includes(query) || (sp.yearKeyStage || sp.yearGroup || "").toLowerCase().includes(query) || matchStudent;
-        return matchStatus && matchQuery;
-      });
+        const totalAthletes = eligibleRegs.length;
+        const pickedUpCount = eligibleRegs.filter(r => Boolean(r.medalCollected || r.awarded)).length;
+        const isLocked = Boolean(sp.ceremonyLocked);
+        const allPickedUp = totalAthletes > 0 && pickedUpCount === totalAthletes;
 
-      const grid = document.getElementById("awards-grid");
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-slate-500 text-sm">No sports or registered students match your filter.</div>`;
-        if (window.lucide) lucide.createIcons();
-        return;
-      }
+        if (isLocked || allPickedUp) {
+          completedEventsCount++;
+        } else {
+          pendingEventsCount++;
+        }
 
-      grid.innerHTML = filtered.map(sp => {
-        const isAwarded = sp.awardStatus === "Awarded";
-        const canToggle = canManageSportAward(currentUser, sp);
-        const students = getRegisteredStudentsForSport(sp);
-        const receivedCount = students.filter(st => st.medalReceived).length;
-        const pendingStudentCount = students.length - receivedCount;
+        // Apply dropdown & search filter
+        if (sportFilter !== "all" && sp.id !== sportFilter) return "";
 
-        const houseOrder = ["RED", "BLUE", "GREEN", "YELLOW"];
-        const groupedHtml = houseOrder.map(hKey => {
-          const hStudents = students.filter(st => st.house === hKey);
-          if (hStudents.length === 0) return "";
-          const meta = HOUSE_META[hKey] || HOUSE_META.RED;
+        if (searchQuery) {
+          const matchSport = (sp.name || "").toLowerCase().includes(searchQuery) ||
+                             (sp.yearKeyStage || sp.yearGroup || "").toLowerCase().includes(searchQuery);
+          const matchStudent = eligibleRegs.some(r =>
+            (r.studentName || r.name || r.fullName || "").toLowerCase().includes(searchQuery)
+          );
+          if (!matchSport && !matchStudent) return "";
+        }
 
-          let medalRankBadge = "";
-          if (sp.standings) {
-            if (normalizeHouseCode(sp.standings.gold) === hKey) medalRankBadge = `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-extrabold text-[10px]">🥇 GOLD</span>`;
-            else if (normalizeHouseCode(sp.standings.silver) === hKey) medalRankBadge = `<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-extrabold text-[10px]">🥈 SILVER</span>`;
-            else if (normalizeHouseCode(sp.standings.bronze) === hKey) medalRankBadge = `<span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-extrabold text-[10px]">🥉 BRONZE</span>`;
-          }
+        // Group athletes by Medal Rank / House
+        const houseSectionsHtml = winners.map(w => {
+          const houseRegs = eligibleRegs.filter(r => {
+            const hObj = getHouseById(r.houseId || r.house || r.houseCode);
+            return hObj && hObj.colorName === w.house.colorName;
+          });
 
-          return `
-            <div class="rounded-xl border ${meta.border} ${meta.bg} p-3 space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${meta.badge}">${meta.label}</span>
-                ${medalRankBadge}
-              </div>
-              <div class="divide-y divide-slate-200/70 bg-white rounded-lg border border-slate-200/70">
-                ${hStudents.map(st => `
-                  <label class="flex items-center justify-between gap-3 px-3 py-2 cursor-pointer hover:bg-slate-50 transition">
-                    <div class="min-w-0">
-                      <p class="text-xs font-bold ${st.medalReceived ? "text-emerald-800 line-through decoration-emerald-500/70" : "text-slate-900"} truncate">
-                        ${st.name}
-                        <span class="ml-1 text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 text-slate-500">${st.roleType}</span>
-                      </p>
-                      <p class="text-[10px] text-slate-400 truncate">
-                        ${st.medalReceived ? `✓ Collected at ${st.receivedAt || "ceremony"} (by ${st.receivedBy || "Staff"})` : "⏳ Not collected yet (check if competing elsewhere)"}
-                      </p>
+          const rankEmoji = w.rank === "GOLD" ? "🥇" : w.rank === "SILVER" ? "🥈" : "🥉";
+
+          const athleteRowsHtml = houseRegs.length === 0
+            ? `<p class="text-xs text-slate-400 italic py-2 px-3">No registered athletes listed for this house.</p>`
+            : houseRegs.map(r => {
+                const sName = r.studentName || r.name || r.fullName || "Unnamed Athlete";
+                const squadRole = r.role || r.squad || "Main";
+                const isCollected = Boolean(r.medalCollected || r.awarded);
+                const regIdentifier = r.id || r._origIdx;
+                const otherSports = getAthleteOtherActiveSports(sName, sp.id);
+
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${isCollected ? "bg-emerald-50/50 border-emerald-200" : "bg-white border-slate-200"} transition">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-extrabold text-sm text-slate-800">${sName}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">${squadRole}</span>
+                        ${otherSports.length > 0 ? `
+                          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800" title="Also competing in: ${otherSports.join(", ")}">
+                            ⏱ Competing in ${otherSports[0]}
+                          </span>
+                        ` : ""}
+                      </div>
+                      ${isCollected ? `
+                        <p class="text-[11px] text-emerald-700 font-semibold mt-0.5">
+                          ✓ Collected${r.collectedAt ? ` at ${r.collectedAt}` : ""}${r.collectedBy ? ` by ${r.collectedBy}` : ""}
+                        </p>
+                      ` : `
+                        <p class="text-[11px] text-slate-400 mt-0.5">Awaiting presentation</p>
+                      `}
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                      <span class="text-[10px] font-extrabold ${st.medalReceived ? "text-emerald-600" : "text-rose-500"}">
-                        ${st.medalReceived ? "RECEIVED" : "PENDING"}
+
+                    <label class="inline-flex items-center gap-2 select-none ${isLocked || !allowEdit ? "cursor-not-allowed opacity-85" : "cursor-pointer"}">
+                      <span class="text-[11px] font-extrabold uppercase tracking-wide ${isCollected ? "text-emerald-700" : "text-slate-400"}">
+                        ${isCollected ? "RECEIVED" : "PENDING"}
                       </span>
                       <input type="checkbox"
-                             ${st.medalReceived ? "checked" : ""}
-                             ${!canToggle ? "disabled" : ""}
-                             onchange="window.toggleStudentMedal('${sp.id}', '${st.source}', ${st.refIndex})"
-                             class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
-                    </div>
-                  </label>
-                `).join("")}
+                             ${isCollected ? "checked" : ""}
+                             ${isLocked || !allowEdit ? "disabled" : ""}
+                             onchange="window.toggleAthleteMedal('${sp.id}', '${regIdentifier}')"
+                             class="w-5 h-5 rounded-md accent-emerald-600 border-slate-300 disabled:cursor-not-allowed" />
+                    </label>
+                  </div>
+                `;
+              }).join("");
+
+          return `
+            <div class="p-3.5 rounded-2xl border border-rose-100 bg-rose-50/30 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-white text-xs font-extrabold shadow-xs" style="background-color: ${w.house.hex}">
+                  <span>${rankEmoji} ${w.rank}</span>
+                  <span>•</span>
+                  <span>${w.house.fullName}</span>
+                </span>
+                <span class="text-[11px] font-bold text-slate-500">${houseRegs.length} Athlete${houseRegs.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="space-y-2">
+                ${athleteRowsHtml}
               </div>
             </div>
           `;
         }).join("");
 
+        const headerBg = isLocked
+          ? "bg-emerald-600 text-white"
+          : allPickedUp
+          ? "bg-teal-600 text-white"
+          : "bg-amber-500 text-white";
+
+        const headerStatusLabel = isLocked
+          ? "🔒 CEREMONY SAVED & LOCKED"
+          : allPickedUp
+          ? "✓ ALL MEDALS TICKED (READY TO LOCK)"
+          : "⏳ PENDING MEDAL PRESENTATION";
+
         return `
-          <div class="rounded-2xl overflow-hidden shadow-lg transition border-2 flex flex-col justify-between ${
-            isAwarded
-              ? "bg-emerald-50/90 border-emerald-500 shadow-emerald-500/10"
-              : "bg-rose-50/90 border-rose-500 shadow-rose-500/10"
-          }">
-            <!-- Top Color Status Header -->
-            <div class="px-5 py-3 flex items-center justify-between text-white font-extrabold text-xs uppercase tracking-wider ${
-              isAwarded ? "bg-emerald-600" : "bg-rose-600"
-            }">
-              <span class="flex items-center gap-1.5">
-                <i data-lucide="${isAwarded ? "check-circle-2" : "clock"}" class="w-4 h-4"></i>
-                <span>${isAwarded ? "ALL MEDALS AWARDED" : "PENDING MEDAL PRESENTATION"}</span>
-              </span>
-              <span>${sp.sex || sp.gender || "Mixed"}</span>
-            </div>
-
-            <!-- Sport & Registered Athletes Roll Call -->
-            <div class="p-5 space-y-4 bg-white/95 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="text-lg font-black text-slate-800 leading-snug">${sp.name}</h3>
-                  <p class="text-xs font-semibold text-rose-600 mt-0.5">${sp.yearKeyStage || sp.yearGroup || ""} • ${sp.venue || "Main Field"}</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-extrabold">
-                    Picked up: ${receivedCount} / ${students.length}
-                  </span>
-                  ${pendingStudentCount > 0 && receivedCount > 0 ? `<p class="text-[10px] font-bold text-amber-600 mt-0.5">${pendingStudentCount} still pending</p>` : ""}
-                </div>
+          <div class="glass-card rounded-3xl overflow-hidden border ${isLocked ? "border-emerald-300" : "border-amber-200"} flex flex-col justify-between">
+            <div>
+              <!-- Card Top Status Ribbon -->
+              <div class="px-5 py-2.5 ${headerBg} flex items-center justify-between text-xs font-extrabold tracking-wide">
+                <span>${headerStatusLabel}</span>
+                <span class="uppercase">${sp.gender || sp.sex || "MIXED"}</span>
               </div>
 
-              <!-- Registered Athletes List with Individual Checkboxes -->
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Registered Athletes Roll Call (${students.length})</span>
-                  <span class="text-[10px] text-slate-400">Tick box after presenting medal</span>
-                </div>
-
-                ${students.length > 0 ? groupedHtml : `
-                  <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">
-                    No student athletes registered in <b>Registration</b> for this sport yet.
+              <!-- Sport Info & Picked Up Counter -->
+              <div class="p-5 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-slate-800">${sp.name}</h2>
+                    <p class="text-xs font-bold text-rose-600 mt-0.5">${sp.yearKeyStage || sp.yearGroup || "All Years"} • ${sp.venue || "Main Field"}</p>
                   </div>
-                `}
+                  <div class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-700 shrink-0">
+                    Picked up: <span class="${allPickedUp ? "text-emerald-600" : "text-rose-600"}">${pickedUpCount}/${totalAthletes}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] border-b border-slate-100 pb-2">
+                  <span class="font-extrabold uppercase tracking-wider text-slate-400">Registered Athletes Roll Call (${totalAthletes})</span>
+                  <span class="text-slate-400 font-semibold">${isLocked ? "🔒 Locked against accidental taps" : "Tick box after presenting medal"}</span>
+                </div>
+
+                <!-- House Sections -->
+                <div class="space-y-3">
+                  ${houseSectionsHtml}
+                </div>
               </div>
             </div>
 
-            <!-- Action Button Footer -->
-            <div class="p-4 bg-white border-t border-slate-100">
-              <button onclick="window.toggleAwardStatus('${sp.id}')" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md ${
-                isAwarded
-                  ? "bg-slate-100 hover:bg-rose-600 text-slate-700 hover:text-white border border-slate-300"
-                  : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/25"
-              }">
-                <i data-lucide="${isAwarded ? "rotate-ccw" : "check-circle"}" class="w-4 h-4"></i>
-                <span>${isAwarded ? "Reopen / Mark Not Awarded (Red)" : "Confirm All Medals Awarded (Green)"}</span>
-              </button>
-              ${!canToggle ? `<p class="text-[10px] text-center text-slate-400 mt-1.5">View Only (Requires Super Admin / Admin / PE / Announcer / Award Duty)</p>` : ""}
+            <!-- Footer Action Area: Save & Lock OR Unlock to Edit -->
+            <div class="no-print px-5 pb-5 pt-2">
+              ${isLocked ? `
+                <div class="space-y-2">
+                  ${sp.ceremonyLockedBy ? `
+                    <p class="text-[11px] text-center text-emerald-700 font-bold">
+                      🔒 บันทึกปิดรายการแล้ว${sp.ceremonyLockedAt ? ` เวลา ${sp.ceremonyLockedAt}` : ""} โดย ${sp.ceremonyLockedBy}
+                    </p>
+                  ` : ""}
+                  ${allowEdit ? `
+                    <button type="button" onclick="window.unlockCeremonyEvent('${sp.id}')" class="w-full py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                      <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+                      <span>ปลดล็อกเพื่อแก้ไข (Unlock / Reopen)</span>
+                    </button>
+                  ` : ""}
+                </div>
+              ` : `
+                ${allowEdit ? `
+                  <button type="button" onclick="window.lockCeremonyEvent('${sp.id}')" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>บันทึกปิดรายการ (Save & Lock Ceremony)</span>
+                  </button>
+                ` : `
+                  <p class="text-center text-[11px] font-bold text-slate-400 py-1">View Only — Staff Sign-In Required to Record</p>
+                `}
+              `}
             </div>
           </div>
         `;
-      }).join("");
+      }).filter(Boolean);
+
+      document.getElementById("kpi-total-events").textContent = readySports.length;
+      document.getElementById("kpi-completed-events").textContent = completedEventsCount;
+      document.getElementById("kpi-pending-events").textContent = pendingEventsCount;
+
+      const grid = document.getElementById("ceremony-grid");
+      if (cardsHtml.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-card rounded-3xl p-10 text-center space-y-2">
+            <div class="text-4xl">🎖️</div>
+            <h3 class="text-base font-extrabold text-slate-800">No Completed Events Ready for Ceremony</h3>
+            <p class="text-xs text-slate-500">Confirm final match results in the <strong>Results</strong> tab first, and medal-winning athletes will appear here automatically.</p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = cardsHtml.join("");
+      }
 
       if (window.lucide) lucide.createIcons();
     };
 
     window.addEventListener("DOMContentLoaded", async () => {
-      renderAwardsBoard();
+      populateSportDropdown();
+      window.renderCeremonyBoard();
       await initFirestoreSync();
     });
   </script>
