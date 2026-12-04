@@ -84,14 +84,14 @@
           <span>Match Results & Official Score Recording</span>
         </h1>
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          Referees & Assigned Officials can <strong>Save</strong> live scores, <strong>Confirm</strong> final results (auto-advances winners to Finals & updates House Medals), <strong>Edit</strong> scores, or <strong>Cancel</strong> matches.
+          Referees & Assigned Officials can <strong>Save</strong> live scores, <strong>Confirm</strong> final results (auto-advances Winners to Finals, Losers to 3rd Place Playoff & updates House Medals), <strong>Edit</strong> scores, or <strong>Cancel</strong> matches.
         </p>
       </div>
 
       <div class="flex items-center gap-2">
         <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>Auto-Updates House Leaderboard</span>
+          <span>Auto-Updates Bracket & Medals</span>
         </span>
       </div>
     </div>
@@ -293,7 +293,7 @@
       return false;
     }
 
-    // Recalculate Event Medals (Gold/Silver/Bronze) & sync sport.standings across all pages
+    // Recalculate Event Medals (Gold/Silver/Bronze) supporting 1 Bronze (3rd Place Playoff) & 2 Bronze (Semi-Final Losers)
     function recalculateHouseMedalsFromMatches() {
       const houses = getHouses();
       const medalMap = {};
@@ -307,9 +307,12 @@
 
         let goldHouse = null;
         let silverHouse = null;
-        let bronzeHouse = null;
+        let bronzeHouses = [];
+        const bronzeLimit = parseInt(sp.bronzeCount ?? 1, 10) === 2 ? 2 : 1;
 
         const finalMatch = confirmedMatches.find(m => m.round === "Final");
+        const thirdPlaceMatch = confirmedMatches.find(m => (m.round || "").includes("3rd Place"));
+
         if (finalMatch && finalMatch.winnerHouseId) {
           const idA = finalMatch.houseAId || finalMatch.teamA;
           const idB = finalMatch.houseBId || finalMatch.teamB;
@@ -319,10 +322,18 @@
 
           if (goldHouse && medalMap[goldHouse.colorName]) medalMap[goldHouse.colorName].gold += 1;
           if (silverHouse && medalMap[silverHouse.colorName]) medalMap[silverHouse.colorName].silver += 1;
+        }
 
-          // Semi-final losers receive Bronze
-          const semis = confirmedMatches.filter(m => m.round === "Semi-Final" && m.winnerHouseId);
-          const bronzeLimit = sp.bronzeCount || 1;
+        // Case A: 1 Bronze Rule with explicit 3rd Place Playoff match
+        if (bronzeLimit === 1 && thirdPlaceMatch && thirdPlaceMatch.winnerHouseId) {
+          const bHouse = getHouseById(thirdPlaceMatch.winnerHouseId);
+          if (bHouse && medalMap[bHouse.colorName]) {
+            medalMap[bHouse.colorName].bronze += 1;
+            bronzeHouses.push(bHouse);
+          }
+        } else if (finalMatch && finalMatch.winnerHouseId) {
+          // Case B: 2 Bronze Rule (or legacy bracket without 3rd place match) -> Semi-Final losers get Bronze
+          const semis = confirmedMatches.filter(m => (m.round || "").startsWith("Semi-Final") && m.winnerHouseId);
           let bronzeAwarded = 0;
           semis.forEach(sm => {
             if (bronzeAwarded >= bronzeLimit) return;
@@ -332,11 +343,11 @@
             const bHouse = getHouseById(loserId);
             if (bHouse && medalMap[bHouse.colorName]) {
               medalMap[bHouse.colorName].bronze += 1;
-              if (!bronzeHouse) bronzeHouse = bHouse;
+              bronzeHouses.push(bHouse);
               bronzeAwarded++;
             }
           });
-        } else if (sp.format === "Round Robin" || sp.format === "PvP") {
+        } else if ((sp.format || "").toLowerCase().includes("round") || (sp.format || "").toLowerCase() === "pvp") {
           const allSportMatches = (appState.matches || []).filter(m => m.sportId === sp.id && m.status !== "Cancelled");
           if (allSportMatches.length > 0 && allSportMatches.every(m => m.status === "Confirmed" && m.winnerHouseId)) {
             const winCounts = {};
@@ -354,18 +365,23 @@
               silverHouse = getHouseById(ranked[1][0]);
               if (silverHouse) medalMap[silverHouse.colorName].silver += 1;
             }
-            if (ranked[2]) {
-              bronzeHouse = getHouseById(ranked[2][0]);
-              if (bronzeHouse) medalMap[bronzeHouse.colorName].bronze += 1;
+            if (ranked[2] && ranked[2][1] > 0) {
+              const b1 = getHouseById(ranked[2][0]);
+              if (b1) { medalMap[b1.colorName].bronze += 1; bronzeHouses.push(b1); }
+            }
+            if (bronzeLimit === 2 && ranked[3] && ranked[3][1] > 0) {
+              const b2 = getHouseById(ranked[3][0]);
+              if (b2) { medalMap[b2.colorName].bronze += 1; bronzeHouses.push(b2); }
             }
           }
         }
 
-        if (goldHouse || silverHouse || bronzeHouse) {
+        if (goldHouse || silverHouse || bronzeHouses.length > 0) {
           sp.standings = {
             gold: goldHouse ? goldHouse.colorName : (sp.standings?.gold || ""),
             silver: silverHouse ? silverHouse.colorName : (sp.standings?.silver || ""),
-            bronze: bronzeHouse ? bronzeHouse.colorName : (sp.standings?.bronze || "")
+            bronze: bronzeHouses[0] ? bronzeHouses[0].colorName : (sp.standings?.bronze || ""),
+            bronze2: bronzeHouses[1] ? bronzeHouses[1].colorName : (sp.standings?.bronze2 || "")
           };
         }
       });
@@ -394,9 +410,9 @@
         return;
       }
 
-      const idA = m.houseAId || m.teamA;
-      const idB = m.houseBId || m.teamB;
-      if (!idA || !idB) {
+      const hA = getHouseById(m.houseAId || m.teamA);
+      const hB = getHouseById(m.houseBId || m.teamB);
+      if (!hA || !hB) {
         Swal.fire("Teams Not Ready", "Both houses must be assigned before recording scores.", "info");
         return;
       }
@@ -424,7 +440,7 @@
       });
     };
 
-    // Action 2: CONFIRM (Official Final Result + Advance Bracket Winner + Update Medals)
+    // Action 2: CONFIRM (Official Final Result + Advance Winner to Final & Loser to 3rd Place Playoff + Update Medals)
     window.confirmMatchResult = async function(matchId) {
       const m = (appState.matches || []).find(item => item.id === matchId);
       if (!m) return;
@@ -435,9 +451,9 @@
         return;
       }
 
-      const idA = m.houseAId || m.teamA;
-      const idB = m.houseBId || m.teamB;
-      if (!idA || !idB) {
+      const hA = getHouseById(m.houseAId || m.teamA);
+      const hB = getHouseById(m.houseBId || m.teamB);
+      if (!hA || !hB) {
         Swal.fire("Teams Not Ready", "Cannot confirm match until both houses are determined.", "warning");
         return;
       }
@@ -454,12 +470,14 @@
         return;
       }
 
-      const winnerId = sA > sB ? idA : idB;
-      const winnerHouse = getHouseById(winnerId);
+      const winnerHouse = sA > sB ? hA : hB;
+      const loserHouse = sA > sB ? hB : hA;
+      const winnerId = winnerHouse.colorName;
+      const loserId = loserHouse.colorName;
 
       const confirmDialog = await Swal.fire({
         title: "Confirm Official Match Result?",
-        html: `<p class="text-xs text-slate-600">Final Score: <strong>${sA} - ${sB}</strong><br>Winner: <strong class="text-emerald-700">${winnerHouse?.fullName || winnerId}</strong></p>`,
+        html: `<p class="text-xs text-slate-600">Final Score: <strong>${sA} - ${sB}</strong><br>Winner: <strong class="text-emerald-700">${winnerHouse.fullName}</strong></p>`,
         icon: "question",
         showCancelButton: true,
         confirmButtonColor: "#10b981",
@@ -471,9 +489,11 @@
       m.scoreA = sA;
       m.scoreB = sB;
       m.winnerHouseId = winnerId;
+      m.loserHouseId = loserId;
       m.status = "Confirmed";
       m.recordedBy = appState.currentUser.name;
 
+      // 1. Auto-advance WINNER to next match (e.g. Final)
       if (m.nextMatchId && m.nextSlot) {
         const nextMatch = (appState.matches || []).find(nm => nm.id === m.nextMatchId);
         if (nextMatch) {
@@ -483,8 +503,22 @@
         }
       }
 
-      if (sport && m.round === "Final") {
-        sport.status = "Completed";
+      // 2. Auto-advance LOSER to 3rd Place Playoff (for 1 Bronze rule)
+      if (m.loserNextMatchId && m.loserNextSlot) {
+        const thirdMatch = (appState.matches || []).find(nm => nm.id === m.loserNextMatchId);
+        if (thirdMatch) {
+          thirdMatch[m.loserNextSlot] = loserId;
+          if (m.loserNextSlot === "houseAId") thirdMatch.teamA = loserId;
+          if (m.loserNextSlot === "houseBId") thirdMatch.teamB = loserId;
+        }
+      }
+
+      // Check if all matches in this sport are completed
+      if (sport) {
+        const allSpMatches = (appState.matches || []).filter(item => item.sportId === sport.id && item.status !== "Cancelled");
+        if (allSpMatches.length > 0 && allSpMatches.every(item => item.status === "Confirmed")) {
+          sport.status = "Completed";
+        }
       }
 
       recalculateHouseMedalsFromMatches();
@@ -495,7 +529,7 @@
       Swal.fire({
         icon: "success",
         title: "Result Confirmed!",
-        text: `${winnerHouse?.fullName || winnerId} declared winner. Bracket & House Leaderboard updated automatically.`,
+        text: `${winnerHouse.fullName} declared winner. Bracket & House Leaderboard updated automatically.`,
         timer: 2400,
         showConfirmButton: false
       });
@@ -514,6 +548,7 @@
 
       m.status = "In Progress";
       m.winnerHouseId = null;
+      m.loserHouseId = null;
       recalculateHouseMedalsFromMatches();
       saveLocalState();
       await pushStateToFirestore();
@@ -543,6 +578,7 @@
       if (res.isConfirmed) {
         m.status = "Cancelled";
         m.winnerHouseId = null;
+        m.loserHouseId = null;
         recalculateHouseMedalsFromMatches();
         saveLocalState();
         await pushStateToFirestore();
@@ -710,14 +746,18 @@
 
       grid.innerHTML = filtered.map(m => {
         const sport = (appState.sports || []).find(s => s.id === m.sportId);
-        const idA = m.houseAId || m.teamA;
-        const idB = m.houseBId || m.teamB;
-        const hA = getHouseById(idA);
-        const hB = getHouseById(idB);
+        const rawA = m.houseAId || m.teamA;
+        const rawB = m.houseBId || m.teamB;
+        const hA = getHouseById(rawA);
+        const hB = getHouseById(rawB);
+        const labelA = hA ? hA.fullName : (rawA || "TBD");
+        const labelB = hB ? hB.fullName : (rawB || "TBD");
+
         const canEdit = canRecordScore(appState.currentUser, sport);
-        const isLocked = m.status === "Confirmed" || m.status === "Cancelled";
-        const isWinnerA = m.winnerHouseId && isSameHouse(m.winnerHouseId, idA);
-        const isWinnerB = m.winnerHouseId && isSameHouse(m.winnerHouseId, idB);
+        const teamsReady = Boolean(hA && hB);
+        const isLocked = m.status === "Confirmed" || m.status === "Cancelled" || !teamsReady;
+        const isWinnerA = m.winnerHouseId && hA && isSameHouse(m.winnerHouseId, hA.colorName);
+        const isWinnerB = m.winnerHouseId && hB && isSameHouse(m.winnerHouseId, hB.colorName);
 
         const badgeClass = m.status === "Confirmed"
           ? "bg-emerald-100 text-emerald-800"
@@ -744,7 +784,7 @@
                 <!-- House A -->
                 <div class="col-span-5 p-3 rounded-2xl border ${isWinnerA ? "bg-emerald-50 border-emerald-400" : "bg-slate-50 border-slate-200"} text-center">
                   <div class="w-4 h-4 rounded-full mx-auto mb-1" style="background:${hA ? hA.hex : "#cbd5e1"}"></div>
-                  <p class="text-xs font-extrabold text-slate-800 truncate">${hA ? hA.fullName : "TBD"}</p>
+                  <p class="text-xs font-extrabold ${hA ? "text-slate-800" : "text-slate-400"} truncate" title="${labelA}">${labelA}</p>
                   <input id="scoreA-${m.id}" type="number" min="0" value="${m.scoreA !== null && m.scoreA !== undefined ? m.scoreA : 0}" ${isLocked || !canEdit ? "disabled" : ""} class="mt-2 w-20 text-center text-2xl font-black py-1.5 rounded-xl border border-slate-300 bg-white disabled:bg-slate-100">
                 </div>
 
@@ -754,7 +794,7 @@
                 <!-- House B -->
                 <div class="col-span-5 p-3 rounded-2xl border ${isWinnerB ? "bg-emerald-50 border-emerald-400" : "bg-slate-50 border-slate-200"} text-center">
                   <div class="w-4 h-4 rounded-full mx-auto mb-1" style="background:${hB ? hB.hex : "#cbd5e1"}"></div>
-                  <p class="text-xs font-extrabold text-slate-800 truncate">${hB ? hB.fullName : "TBD"}</p>
+                  <p class="text-xs font-extrabold ${hB ? "text-slate-800" : "text-slate-400"} truncate" title="${labelB}">${labelB}</p>
                   <input id="scoreB-${m.id}" type="number" min="0" value="${m.scoreB !== null && m.scoreB !== undefined ? m.scoreB : 0}" ${isLocked || !canEdit ? "disabled" : ""} class="mt-2 w-20 text-center text-2xl font-black py-1.5 rounded-xl border border-slate-300 bg-white disabled:bg-slate-100">
                 </div>
               </div>
@@ -764,12 +804,12 @@
 
             <!-- 4 Referee Action Buttons: Save / Confirm / Edit / Cancel -->
             <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
-              ${!isLocked ? `
-                <button onclick="window.saveLiveMatchScore('${m.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white font-bold text-xs transition flex items-center gap-1">
+              ${(m.status !== "Confirmed" && m.status !== "Cancelled") ? `
+                <button onclick="window.saveLiveMatchScore('${m.id}')" ${!teamsReady ? "disabled" : ""} class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white disabled:opacity-40 font-bold text-xs transition flex items-center gap-1">
                   <i data-lucide="save" class="w-3.5 h-3.5"></i>
                   <span>Save</span>
                 </button>
-                <button onclick="window.confirmMatchResult('${m.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1">
+                <button onclick="window.confirmMatchResult('${m.id}')" ${!teamsReady ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-40 font-bold text-xs shadow-sm transition flex items-center gap-1">
                   <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
                   <span>Confirm</span>
                 </button>
